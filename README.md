@@ -71,6 +71,8 @@ Both environments are implemented, unit-tested, and empirically profiled on `dgx
 | [`docs/primer_for_cs.md`](docs/primer_for_cs.md) | Concise neural dynamics primer for CS/AI contributors (models, ill-posedness, glossary) | CS / AI engineers |
 | [`docs/gate0_report.md`](docs/gate0_report.md) | Gate 0 empirical profiling on `dgx2felis`: timings, 32-core scaling, variance, and G1 baseline | Engineering & benchmark devs |
 | [`docs/gate1_cert_report.md`](docs/gate1_cert_report.md) | Gate 1 certification report: dual-track harness, 8/8 certified tasks, 3a/3b proofs, and G1/G2 screening | All contributors & paper |
+| [`docs/blueprint_review_and_contamination_audit.md`](docs/blueprint_review_and_contamination_audit.md) | Critical review of the 100-task proposal (`review.pdf` & `P01–P92`): memorization audit & harness upgrades | Core team & task authors |
+| [`docs/curated_56_task_plan.md`](docs/curated_56_task_plan.md) | Revised 56-task de-contaminated blueprint (`N01–N56`), 6 modern model families (`F1–F6`), and full `P01–P92` ledger | Core team & task authors |
 
 ---
 
