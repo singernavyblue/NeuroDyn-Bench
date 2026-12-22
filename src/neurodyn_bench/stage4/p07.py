@@ -61,10 +61,21 @@ def check_witness(rest, x, y, p, values, blocks):
     reads = [state(u)[:3]+integrate(net, rest, [Segment(10, u)])[-1].tolist() for u in x]
     public = float(abs(np.asarray(reads)-y).max())
     delta = float(abs(np.asarray([state(u) for u in cases.JOINT])-values).max())
-    abs_block = float(abs(np.asarray(cases.block_effects(net, rest))-blocks).max())
+    base = cases.STEPS["base"]
+    drive = net.drive_for(rest)+base
+    y0 = state(base)[2]
+    cut = []
+    for name in ("sp", "se"):
+        alt = Circuit("H_both", Weights(**{**inv._dict(p), name: 0.}))
+        # Preserve the original external input even on an independently retried root.
+        offset = drive-alt.drive_for(rest)
+        cut.append(controls.checked_state(alt, rest, offset, recovered)[2]-y0)
+    abs_block = float(abs(np.asarray(cut)-blocks).max())
     if public > envelope.LIMIT+1e-8 or delta > 1e-6 or abs_block > 1e-7:
         raise ArithmeticError("independent witness mismatch")
-    return dict(public=public, target_delta=delta, block_delta=abs_block, retries=len(recovered))
+    return dict(public=public, target_delta=delta, block_delta=abs_block, retries=len(recovered),
+                retry_max_residual=max((a["residual"] for a in recovered), default=0.),
+                retry_max_transient_delta=max((a["transient_delta"] for a in recovered), default=0.))
 
 
 def _grade(values, blocks):

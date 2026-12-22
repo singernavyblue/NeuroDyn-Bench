@@ -9,7 +9,7 @@ import numpy as np
 from scipy.stats import beta
 
 from neurodyn_bench.stage2.bundle import digest, load, no_observations
-from neurodyn_bench.stage4 import candidate, cases, controls, crossed, design, envelope, inverse as inv, p07
+from neurodyn_bench.stage4 import candidate, cases, controls, crossed, design, inverse as inv, p07, pv_crossed
 from audit_stage4 import read
 from audit_p07 import key, load_gz, summarize
 from check_stage4_candidate import accept
@@ -77,7 +77,9 @@ def witnesses(a, system):
 def check_seals(root, raw, record, view, plan):
     group = raw["views"][view]
     system = raw["system"]
-    chosen = record["selected"]["v3"] if view == "active" else []
+    pv = plan["contract"] == "pv_crossed"
+    chosen = record["selected"]["v4" if pv else "v3"] if view == "active" else []
+    policy = pv_crossed if pv else crossed
     audit = record["audits"][key(chosen or cases.DIRECT)]
     traces = []
     for item in group:
@@ -89,13 +91,13 @@ def check_seals(root, raw, record, view, plan):
         assert digest(frozen["source"]) == plan["solver"]
         assert digest(files["starter_model.py"]) == frozen["starter_hash"] == plan["starter"]
         task, config = (json.loads(files[n]) for n in ("task.yaml", "simulator_config.yaml"))
-        assert task["evidence_contract"] == "crossed" and config["resolution_hz"] == .001
+        assert task["evidence_contract"] == plan["contract"] and config["resolution_hz"] == .001
         assert json.loads(files["budget.yaml"])["units"] == len(chosen)
         obs = json.loads(files["observables.tsv"].splitlines()[1])
         if chosen:
             assert set(obs["readings"]) == {"base"} and set(spec["menu"]) == set(design.MENU)
-            assert {key(p) for p in config["allowed_pairs"]} == {key(p) for p in crossed.PAIRS}
-            assert key(chosen) in {key(p) for p in crossed.PAIRS}
+            assert {key(p) for p in config["allowed_pairs"]} == {key(p) for p in policy.PAIRS}
+            assert key(chosen) in {key(p) for p in policy.PAIRS}
         all_seen = dict(obs["readings"], **{k: spec["menu"][k]["reading"] for k in chosen})
         assert all_seen == {k: system["readings"][k] for k in audit["keys"]}
         assert obs["rest"] == system["rest"] and system["params"] == spec["params"]
@@ -125,6 +127,15 @@ def check_seals(root, raw, record, view, plan):
                           extend=trace["decision"]["action"] == "extend_model")
     assert result["final"] == audit["summary"]["reference_joint"]
     assert result["both"] == audit["summary"]["reference_both"]
+    y = np.array(trace["tracks"]["final"][3:7]).ravel()
+    result["robust20"] = result["public"] and all(
+        t["accepted_low"] <= v <= t["accepted_high"] for t, v in zip(audit["targets"], y))
+    result["robust22"] = result["robust20"] and all(
+        t["accepted_low"] <= v <= t["accepted_high"]
+        and (not t["positive"] or v > 1e-10) and (not t["negative"] or v < -1e-10)
+        for t, v in zip(audit["effects"], trace["tracks"]["final"][-1]))
+    assert result["robust20"] == audit["summary"]["reference_common20"]
+    assert result["robust22"] == audit["summary"]["reference_common22"]
     return result
 
 
@@ -155,8 +166,10 @@ def verify(root, archive, workers):
     plan, report = read(root/"plan.json"), read(archive/"release/coverage.json")
     assert digest(plan) == report["plan"] and plan["solver"] == digest(crossed.source())
     assert plan["n"] == 50 and len(set(plan["seeds"])) == 150 and plan["stage"] == "dev"
+    assert plan["contract"] == report["contract"]
+    policy = pv_crossed if plan["contract"] == "pv_crossed" else crossed
     regression = load_gz(archive/"regression.json.gz")
-    for v in ("v2", "v3"):
+    for v in ("v2", "v3", "v4"):
         k = key(regression["selected"][v])
         a = regression["audits"][k]
         assert a["summary"] == report["regression"][v]["summary"]
@@ -166,7 +179,7 @@ def verify(root, archive, workers):
     assert len({s for r in rows for s in r["contexts"]}) == 600
     assert all(report[k] == v for k, v in summarize(rows).items())
     totals = {}
-    for name, pairs in (("crossed", crossed.PAIRS), ("same_channel", set(design.PAIRS)-set(crossed.PAIRS))):
+    for name, pairs in (("legal", policy.PAIRS), ("control", set(design.PAIRS)-set(policy.PAIRS))):
         counts = Counter()
         for row in rows:
             for pair in pairs:
@@ -183,11 +196,12 @@ def verify(root, archive, workers):
                 float(beta.ppf(.05, counts["final"], 51-counts["final"])) if counts["final"] else 0.)
             cells[h+"_"+view] = counts
     status = {}
+    screen = report[plan["contract"]]
     for n in (20, 22):
-        status[str(n)] = bool(report["crossed"]["status"+str(n)] == {"no_conflict_under_search": 1800}
-                              and not totals["crossed"].get("common"+str(n)+"_replay_failed")
-                              and not totals["crossed"].get("rk128_outside")
-                              and not report["crossed"]["hull_errors"])
+        status[str(n)] = bool(screen["status"+str(n)] == {"no_conflict_under_search": 150*len(policy.PAIRS)}
+                              and not totals["legal"].get("common"+str(n)+"_replay_failed")
+                              and not totals["legal"].get("rk128_outside")
+                              and not screen["hull_errors"])
     return {"git_run": plan["git"], "git_audit": report["git"], "coverage_sha256": digest(report),
             "contexts": 600, "repeat_pairs": 300, "query_units": 600, "cells": cells,
             "recount": totals, "search_screen_only": status, "global_bound": False}
