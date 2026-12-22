@@ -1,0 +1,116 @@
+{
+  "archive": "71c14a1821005493b8d6eb1d512ce1d32afbea4646f944bbd0cfe5808369a45e",
+  "models": {
+    "A": {
+      "attempts": 10,
+      "both": 5,
+      "criteria": {
+        "coarse": 10,
+        "convergence": 10,
+        "fine": 10,
+        "physical": 10,
+        "valid": 10
+      },
+      "errors": {},
+      "original_median_seconds_per_completed_call": 0.9292,
+      "passed": 10,
+      "seconds": [
+        1.0373,
+        1.2027,
+        2.9797
+      ],
+      "stable": 10
+    },
+    "B": {
+      "attempts": 10,
+      "both": 5,
+      "criteria": {
+        "coarse": 10,
+        "convergence": 10,
+        "fine": 10,
+        "physical": 10,
+        "valid": 10
+      },
+      "errors": {},
+      "original_median_seconds_per_completed_call": 2.91655,
+      "passed": 10,
+      "seconds": [
+        2.9269,
+        3.23825,
+        4.0393
+      ],
+      "stable": 10
+    },
+    "C": {
+      "attempts": 10,
+      "both": 5,
+      "criteria": {
+        "coarse": 10,
+        "convergence": 10,
+        "fine": 10,
+        "physical": 10,
+        "valid": 10
+      },
+      "errors": {},
+      "original_median_seconds_per_completed_call": 2.87275,
+      "passed": 10,
+      "seconds": [
+        0.9476,
+        3.28055,
+        3.9369
+      ],
+      "stable": 10
+    }
+  },
+  "original_completed_calls": {
+    "9": 21,
+    "10": 19,
+    "16": 20
+  },
+  "plan": {
+    "answers": "7fc150e80a00bd9f98f3b4bb9dcfe50b38017434201dd8c6525eae2f8de02f8a",
+    "case_budget": 30,
+    "image": "sha256:2323a2ca38fd6cb3febaa628b8b85a22667f1b4731efc332faac598613aded09",
+    "n": 30,
+    "order": "36d400b95bc89fd592d1fcdc5b96f7192e0a13f8955fb3bf241c8ed8662ddecd",
+    "reference": "26e452bd3363eb628f1470985dd21130ad95c7023687fd2506cffe714746f076",
+    "repeat": 2,
+    "workers": 5
+  },
+  "reference_16_containers": {
+    "attempts": 1,
+    "criteria": {
+      "coarse": 1,
+      "convergence": 1,
+      "fine": 1,
+      "physical": 1,
+      "valid": 1
+    },
+    "errors": {},
+    "passed": 1,
+    "seconds": [
+      14.7463,
+      14.756,
+      14.7657
+    ],
+    "stable": 1
+  },
+  "reference_1_container": {
+    "attempts": 1,
+    "criteria": {
+      "coarse": 1,
+      "convergence": 1,
+      "fine": 1,
+      "physical": 1,
+      "valid": 1
+    },
+    "errors": {},
+    "passed": 1,
+    "seconds": [
+      0.9851,
+      0.9990999999999999,
+      1.0131
+    ],
+    "stable": 1
+  }
+}

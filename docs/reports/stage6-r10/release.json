@@ -1,0 +1,2619 @@
+{
+  "attempts": 240,
+  "independent_systems": 25,
+  "models": {
+    "A": {
+      "ND22": {
+        "active": {
+          "attempts": 10,
+          "both": 5,
+          "buying": {
+            "attempts": 10,
+            "one": 0,
+            "pairs": {
+              "E+,PV+": 0,
+              "E+,PV-": 0,
+              "E-,PV+": 0,
+              "E-,PV-": 0,
+              "PV+,SOM+": 1,
+              "PV+,SOM-": 0,
+              "PV-,SOM+": 9,
+              "PV-,SOM-": 0
+            },
+            "probes": {
+              "E+": 0,
+              "E-": 0,
+              "PV+": 1,
+              "PV-": 9,
+              "SOM+": 10,
+              "SOM-": 0
+            },
+            "two": 10,
+            "zero": 0
+          },
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.05378135578072207,
+              "median": 0.034960641798043035,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.00012487500430236054,
+              "median": 0.00011376951156738535,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 30,
+            "input_tokens": 51134,
+            "median_replay_seconds": 88.78720000000001,
+            "median_seconds": 64.9018,
+            "median_solve_seconds": 3.35335,
+            "output_tokens": 26737,
+            "replay_seconds": 894.3826,
+            "seconds": 658.5664,
+            "solve_seconds": 34.9681,
+            "units": 20
+          }
+        },
+        "direct": {
+          "attempts": 10,
+          "both": 5,
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.17902702146295635,
+              "median": 0.07236305618131933,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.0001172352129699128,
+              "median": 9.591903916406075e-05,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 17370,
+            "median_replay_seconds": 89.3375,
+            "median_seconds": 52.246399999999994,
+            "median_solve_seconds": 3.238,
+            "output_tokens": 23764,
+            "replay_seconds": 886.2786,
+            "seconds": 512.7176,
+            "solve_seconds": 32.0541,
+            "units": 0
+          }
+        }
+      },
+      "actions": {
+        "attempts": 60,
+        "extend_model": 40,
+        "keep_original": 20,
+        "original_passed": 20,
+        "regressed": 0,
+        "rescued": 40,
+        "undeclared": 0
+      },
+      "attempts": 80,
+      "buying": {
+        "attempts": 30,
+        "one": 0,
+        "pairs": {
+          "E+,PV+": 0,
+          "E+,PV-": 0,
+          "E-,PV+": 0,
+          "E-,PV-": 0,
+          "PV+,SOM+": 5,
+          "PV+,SOM-": 0,
+          "PV-,SOM+": 25,
+          "PV-,SOM-": 0
+        },
+        "probes": {
+          "E+": 0,
+          "E-": 0,
+          "PV+": 5,
+          "PV-": 25,
+          "SOM+": 30,
+          "SOM-": 0
+        },
+        "two": 30,
+        "zero": 0
+      },
+      "cells": {
+        "ND01": {
+          "attempts": 10,
+          "both": 4,
+          "ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "discordant": 1,
+          "discordant_ci95": [
+            0.005050763379468062,
+            0.7164179361180895
+          ],
+          "errors": {
+            "worst_ratio": {
+              "max": 5.850719470947834e-05,
+              "median": 4.24794820716029e-06,
+              "n": 9
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.3425916819988613,
+          "n": 5,
+          "pass_rate": 0.8,
+          "passed_attempts": 9,
+          "second": 4,
+          "second_ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 8172,
+            "median_replay_seconds": 30.29945,
+            "median_seconds": 13.60065,
+            "median_solve_seconds": 0.95435,
+            "output_tokens": 5046,
+            "replay_seconds": 330.4045,
+            "seconds": 135.1365,
+            "solve_seconds": 11.3899,
+            "units": 0
+          }
+        },
+        "ND09": {
+          "attempts": 10,
+          "both": 4,
+          "ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "max_error_hz": {
+              "max": 0.03166763201501688,
+              "median": 1.0039968856290216e-11,
+              "n": 9
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 4,
+          "first_ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.3425916819988613,
+          "n": 5,
+          "pass_rate": 0.8,
+          "passed_attempts": 8,
+          "second": 4,
+          "second_ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 6600,
+            "median_replay_seconds": 2.0073,
+            "median_seconds": 64.01495,
+            "median_solve_seconds": 0.98305,
+            "output_tokens": 29130,
+            "replay_seconds": 22.7982,
+            "seconds": 624.2279,
+            "solve_seconds": 11.0709,
+            "units": 0
+          }
+        },
+        "ND28_H0_active": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 0,
+            "keep_original": 10,
+            "original_passed": 10,
+            "regressed": 0,
+            "rescued": 0,
+            "undeclared": 0
+          },
+          "attempts": 10,
+          "both": 5,
+          "buying": {
+            "attempts": 10,
+            "one": 0,
+            "pairs": {
+              "E+,PV+": 0,
+              "E+,PV-": 0,
+              "E-,PV+": 0,
+              "E-,PV-": 0,
+              "PV+,SOM+": 1,
+              "PV+,SOM-": 0,
+              "PV-,SOM+": 9,
+              "PV-,SOM-": 0
+            },
+            "probes": {
+              "E+": 0,
+              "E-": 0,
+              "PV+": 1,
+              "PV-": 9,
+              "SOM+": 10,
+              "SOM-": 0
+            },
+            "two": 10,
+            "zero": 0
+          },
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.05378135578072207,
+              "median": 0.034960641798043035,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.00012487500430236054,
+              "median": 0.00011376951156738535,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 30,
+            "input_tokens": 51134,
+            "median_replay_seconds": 88.78720000000001,
+            "median_seconds": 64.9018,
+            "median_solve_seconds": 3.35335,
+            "output_tokens": 26737,
+            "replay_seconds": 894.3826,
+            "seconds": 658.5664,
+            "solve_seconds": 34.9681,
+            "units": 20
+          }
+        },
+        "ND28_H0_direct": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 0,
+            "keep_original": 10,
+            "original_passed": 10,
+            "regressed": 0,
+            "rescued": 0,
+            "undeclared": 0
+          },
+          "attempts": 10,
+          "both": 5,
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.17902702146295635,
+              "median": 0.07236305618131933,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.0001172352129699128,
+              "median": 9.591903916406075e-05,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 17370,
+            "median_replay_seconds": 89.3375,
+            "median_seconds": 52.246399999999994,
+            "median_solve_seconds": 3.238,
+            "output_tokens": 23764,
+            "replay_seconds": 886.2786,
+            "seconds": 512.7176,
+            "solve_seconds": 32.0541,
+            "units": 0
+          }
+        },
+        "ND28_HE_active": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 10,
+            "keep_original": 0,
+            "original_passed": 0,
+            "regressed": 0,
+            "rescued": 10,
+            "undeclared": 0
+          },
+          "attempts": 10,
+          "both": 5,
+          "buying": {
+            "attempts": 10,
+            "one": 0,
+            "pairs": {
+              "E+,PV+": 0,
+              "E+,PV-": 0,
+              "E-,PV+": 0,
+              "E-,PV-": 0,
+              "PV+,SOM+": 2,
+              "PV+,SOM-": 0,
+              "PV-,SOM+": 8,
+              "PV-,SOM-": 0
+            },
+            "probes": {
+              "E+": 0,
+              "E-": 0,
+              "PV+": 2,
+              "PV-": 8,
+              "SOM+": 10,
+              "SOM-": 0
+            },
+            "two": 10,
+            "zero": 0
+          },
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.06347942475906532,
+              "median": 0.02861268521829219,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.00012500006550109077,
+              "median": 0.00011594962626659822,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 30,
+            "input_tokens": 51130,
+            "median_replay_seconds": 91.91210000000001,
+            "median_seconds": 68.01060000000001,
+            "median_solve_seconds": 3.7061,
+            "output_tokens": 27712,
+            "replay_seconds": 918.7057,
+            "seconds": 684.9272,
+            "solve_seconds": 51.167699999999996,
+            "units": 20
+          }
+        },
+        "ND28_HE_direct": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 10,
+            "keep_original": 0,
+            "original_passed": 0,
+            "regressed": 0,
+            "rescued": 10,
+            "undeclared": 0
+          },
+          "attempts": 10,
+          "both": 5,
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.06495904566415964,
+              "median": 0.028075536258294065,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.0001248913321423295,
+              "median": 0.0001171335963524589,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 17352,
+            "median_replay_seconds": 91.34774999999999,
+            "median_seconds": 71.0664,
+            "median_solve_seconds": 4.57225,
+            "output_tokens": 31550,
+            "replay_seconds": 912.584,
+            "seconds": 675.9528,
+            "solve_seconds": 46.6735,
+            "units": 0
+          }
+        },
+        "ND28_HP_active": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 10,
+            "keep_original": 0,
+            "original_passed": 0,
+            "regressed": 0,
+            "rescued": 10,
+            "undeclared": 0
+          },
+          "attempts": 10,
+          "both": 5,
+          "buying": {
+            "attempts": 10,
+            "one": 0,
+            "pairs": {
+              "E+,PV+": 0,
+              "E+,PV-": 0,
+              "E-,PV+": 0,
+              "E-,PV-": 0,
+              "PV+,SOM+": 2,
+              "PV+,SOM-": 0,
+              "PV-,SOM+": 8,
+              "PV-,SOM-": 0
+            },
+            "probes": {
+              "E+": 0,
+              "E-": 0,
+              "PV+": 2,
+              "PV-": 8,
+              "SOM+": 10,
+              "SOM-": 0
+            },
+            "two": 10,
+            "zero": 0
+          },
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.05779152809224364,
+              "median": 0.038173917470534224,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.0001250057633570556,
+              "median": 0.00011185452228590353,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 30,
+            "input_tokens": 51076,
+            "median_replay_seconds": 91.69105,
+            "median_seconds": 64.79745,
+            "median_solve_seconds": 4.225899999999999,
+            "output_tokens": 26219,
+            "replay_seconds": 905.3245,
+            "seconds": 651.0787,
+            "solve_seconds": 40.205999999999996,
+            "units": 20
+          }
+        },
+        "ND28_HP_direct": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 10,
+            "keep_original": 0,
+            "original_passed": 0,
+            "regressed": 0,
+            "rescued": 10,
+            "undeclared": 0
+          },
+          "attempts": 10,
+          "both": 5,
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.05385186818544163,
+              "median": 0.026920476423758333,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.00012363183409958012,
+              "median": 0.00011901291019555948,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 17338,
+            "median_replay_seconds": 89.8827,
+            "median_seconds": 71.7089,
+            "median_solve_seconds": 4.30025,
+            "output_tokens": 33381,
+            "replay_seconds": 891.2031,
+            "seconds": 709.2483,
+            "solve_seconds": 47.5655,
+            "units": 0
+          }
+        }
+      },
+      "diagnostics": {
+        "region_counts_miss": 1,
+        "region_miss": 2,
+        "trajectory_miss": 1
+      },
+      "failures": {
+        "api": 0,
+        "budget": 0,
+        "execution": 0,
+        "format": 0,
+        "invalid_declaration": 0,
+        "query": 0,
+        "timeout": 0
+      },
+      "graded_attempts": 80,
+      "passed_attempts": 77,
+      "usage": {
+        "calls": 140,
+        "input_tokens": 220172,
+        "median_replay_seconds": 88.7809,
+        "median_seconds": 62.022499999999994,
+        "median_solve_seconds": 3.3462,
+        "output_tokens": 203539,
+        "replay_seconds": 5761.6812,
+        "seconds": 4651.8554,
+        "solve_seconds": 275.0957,
+        "units": 60
+      },
+      "view_differences": {
+        "ND22": {
+          "active_only": 0,
+          "ci95": [
+            -0.5837233962990633,
+            0.5837233962990633
+          ],
+          "delta": 0.0,
+          "direct_only": 0,
+          "n": 5
+        },
+        "ND28_H0": {
+          "active_only": 0,
+          "ci95": [
+            -0.5837233962990633,
+            0.5837233962990633
+          ],
+          "delta": 0.0,
+          "direct_only": 0,
+          "n": 5
+        },
+        "ND28_HE": {
+          "active_only": 0,
+          "ci95": [
+            -0.5837233962990633,
+            0.5837233962990633
+          ],
+          "delta": 0.0,
+          "direct_only": 0,
+          "n": 5
+        },
+        "ND28_HP": {
+          "active_only": 0,
+          "ci95": [
+            -0.5837233962990633,
+            0.5837233962990633
+          ],
+          "delta": 0.0,
+          "direct_only": 0,
+          "n": 5
+        }
+      }
+    },
+    "B": {
+      "ND22": {
+        "active": {
+          "attempts": 10,
+          "both": 5,
+          "buying": {
+            "attempts": 10,
+            "one": 0,
+            "pairs": {
+              "E+,PV+": 0,
+              "E+,PV-": 0,
+              "E-,PV+": 0,
+              "E-,PV-": 0,
+              "PV+,SOM+": 0,
+              "PV+,SOM-": 0,
+              "PV-,SOM+": 10,
+              "PV-,SOM-": 0
+            },
+            "probes": {
+              "E+": 0,
+              "E-": 0,
+              "PV+": 0,
+              "PV-": 10,
+              "SOM+": 10,
+              "SOM-": 0
+            },
+            "two": 10,
+            "zero": 0
+          },
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.09785409977863146,
+              "median": 0.04188765880044798,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.0001172352129699128,
+              "median": 0.00011249054518547297,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 30,
+            "input_tokens": 51136,
+            "median_replay_seconds": 90.11455000000001,
+            "median_seconds": 85.35835,
+            "median_solve_seconds": 3.2306,
+            "output_tokens": 35654,
+            "replay_seconds": 897.1123,
+            "seconds": 839.2003,
+            "solve_seconds": 32.580799999999996,
+            "units": 20
+          }
+        },
+        "direct": {
+          "attempts": 10,
+          "both": 5,
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.17874406630074446,
+              "median": 0.07134001302994353,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.0001172352129699128,
+              "median": 0.00010420952122203175,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 17370,
+            "median_replay_seconds": 89.55069999999999,
+            "median_seconds": 72.5599,
+            "median_solve_seconds": 3.20085,
+            "output_tokens": 37262,
+            "replay_seconds": 884.1147,
+            "seconds": 778.3016,
+            "solve_seconds": 32.4569,
+            "units": 0
+          }
+        }
+      },
+      "actions": {
+        "attempts": 60,
+        "extend_model": 40,
+        "keep_original": 20,
+        "original_passed": 20,
+        "regressed": 0,
+        "rescued": 40,
+        "undeclared": 0
+      },
+      "attempts": 80,
+      "buying": {
+        "attempts": 30,
+        "one": 0,
+        "pairs": {
+          "E+,PV+": 0,
+          "E+,PV-": 0,
+          "E-,PV+": 0,
+          "E-,PV-": 0,
+          "PV+,SOM+": 1,
+          "PV+,SOM-": 0,
+          "PV-,SOM+": 29,
+          "PV-,SOM-": 0
+        },
+        "probes": {
+          "E+": 0,
+          "E-": 0,
+          "PV+": 1,
+          "PV-": 29,
+          "SOM+": 30,
+          "SOM-": 0
+        },
+        "two": 30,
+        "zero": 0
+      },
+      "cells": {
+        "ND01": {
+          "attempts": 10,
+          "both": 0,
+          "ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "worst_ratio": {
+              "max": null,
+              "median": null,
+              "n": 0
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 0,
+          "first_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.0,
+          "n": 5,
+          "pass_rate": 0.0,
+          "passed_attempts": 0,
+          "second": 0,
+          "second_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 8172,
+            "median_replay_seconds": 59.0881,
+            "median_seconds": 15.93795,
+            "median_solve_seconds": 2.8821000000000003,
+            "output_tokens": 6505,
+            "replay_seconds": 590.942,
+            "seconds": 161.9309,
+            "solve_seconds": 28.8194,
+            "units": 0
+          }
+        },
+        "ND09": {
+          "attempts": 10,
+          "both": 4,
+          "ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "discordant": 1,
+          "discordant_ci95": [
+            0.005050763379468062,
+            0.7164179361180895
+          ],
+          "errors": {
+            "max_error_hz": {
+              "max": 1.4656897917575407e-10,
+              "median": 5.6621374255882984e-14,
+              "n": 9
+            }
+          },
+          "failures": {
+            "api": 1,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 4,
+          "first_ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "graded_attempts": 9,
+          "lower95": 0.3425916819988613,
+          "n": 5,
+          "pass_rate": 0.8,
+          "passed_attempts": 9,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 5943,
+            "median_replay_seconds": 4.0575,
+            "median_seconds": 90.187,
+            "median_solve_seconds": 1.9673,
+            "output_tokens": 40406,
+            "replay_seconds": 35.4445,
+            "seconds": 958.8041,
+            "solve_seconds": 17.6406,
+            "units": 0
+          }
+        },
+        "ND28_H0_active": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 0,
+            "keep_original": 10,
+            "original_passed": 10,
+            "regressed": 0,
+            "rescued": 0,
+            "undeclared": 0
+          },
+          "attempts": 10,
+          "both": 5,
+          "buying": {
+            "attempts": 10,
+            "one": 0,
+            "pairs": {
+              "E+,PV+": 0,
+              "E+,PV-": 0,
+              "E-,PV+": 0,
+              "E-,PV-": 0,
+              "PV+,SOM+": 0,
+              "PV+,SOM-": 0,
+              "PV-,SOM+": 10,
+              "PV-,SOM-": 0
+            },
+            "probes": {
+              "E+": 0,
+              "E-": 0,
+              "PV+": 0,
+              "PV-": 10,
+              "SOM+": 10,
+              "SOM-": 0
+            },
+            "two": 10,
+            "zero": 0
+          },
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.09785409977863146,
+              "median": 0.04188765880044798,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.0001172352129699128,
+              "median": 0.00011249054518547297,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 30,
+            "input_tokens": 51136,
+            "median_replay_seconds": 90.11455000000001,
+            "median_seconds": 85.35835,
+            "median_solve_seconds": 3.2306,
+            "output_tokens": 35654,
+            "replay_seconds": 897.1123,
+            "seconds": 839.2003,
+            "solve_seconds": 32.580799999999996,
+            "units": 20
+          }
+        },
+        "ND28_H0_direct": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 0,
+            "keep_original": 10,
+            "original_passed": 10,
+            "regressed": 0,
+            "rescued": 0,
+            "undeclared": 0
+          },
+          "attempts": 10,
+          "both": 5,
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.17874406630074446,
+              "median": 0.07134001302994353,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.0001172352129699128,
+              "median": 0.00010420952122203175,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 17370,
+            "median_replay_seconds": 89.55069999999999,
+            "median_seconds": 72.5599,
+            "median_solve_seconds": 3.20085,
+            "output_tokens": 37262,
+            "replay_seconds": 884.1147,
+            "seconds": 778.3016,
+            "solve_seconds": 32.4569,
+            "units": 0
+          }
+        },
+        "ND28_HE_active": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 10,
+            "keep_original": 0,
+            "original_passed": 0,
+            "regressed": 0,
+            "rescued": 10,
+            "undeclared": 0
+          },
+          "attempts": 10,
+          "both": 5,
+          "buying": {
+            "attempts": 10,
+            "one": 0,
+            "pairs": {
+              "E+,PV+": 0,
+              "E+,PV-": 0,
+              "E-,PV+": 0,
+              "E-,PV-": 0,
+              "PV+,SOM+": 1,
+              "PV+,SOM-": 0,
+              "PV-,SOM+": 9,
+              "PV-,SOM-": 0
+            },
+            "probes": {
+              "E+": 0,
+              "E-": 0,
+              "PV+": 1,
+              "PV-": 9,
+              "SOM+": 10,
+              "SOM-": 0
+            },
+            "two": 10,
+            "zero": 0
+          },
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.07385442313599722,
+              "median": 0.03327297075325086,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.00012296059470262577,
+              "median": 0.00011362697365080443,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 30,
+            "input_tokens": 51138,
+            "median_replay_seconds": 92.0023,
+            "median_seconds": 84.74080000000001,
+            "median_solve_seconds": 4.547549999999999,
+            "output_tokens": 37607,
+            "replay_seconds": 911.0377,
+            "seconds": 862.3838,
+            "solve_seconds": 44.8789,
+            "units": 20
+          }
+        },
+        "ND28_HE_direct": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 10,
+            "keep_original": 0,
+            "original_passed": 0,
+            "regressed": 0,
+            "rescued": 10,
+            "undeclared": 0
+          },
+          "attempts": 10,
+          "both": 5,
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.06495908049603176,
+              "median": 0.02864808755308701,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.00012500000000459366,
+              "median": 0.00011364500105015551,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 17352,
+            "median_replay_seconds": 91.36385,
+            "median_seconds": 68.04315,
+            "median_solve_seconds": 5.1106,
+            "output_tokens": 33965,
+            "replay_seconds": 906.5248,
+            "seconds": 711.9644,
+            "solve_seconds": 53.9359,
+            "units": 0
+          }
+        },
+        "ND28_HP_active": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 10,
+            "keep_original": 0,
+            "original_passed": 0,
+            "regressed": 0,
+            "rescued": 10,
+            "undeclared": 0
+          },
+          "attempts": 10,
+          "both": 5,
+          "buying": {
+            "attempts": 10,
+            "one": 0,
+            "pairs": {
+              "E+,PV+": 0,
+              "E+,PV-": 0,
+              "E-,PV+": 0,
+              "E-,PV-": 0,
+              "PV+,SOM+": 0,
+              "PV+,SOM-": 0,
+              "PV-,SOM+": 10,
+              "PV-,SOM-": 0
+            },
+            "probes": {
+              "E+": 0,
+              "E-": 0,
+              "PV+": 0,
+              "PV-": 10,
+              "SOM+": 10,
+              "SOM-": 0
+            },
+            "two": 10,
+            "zero": 0
+          },
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.11185585460873337,
+              "median": 0.04004251912923529,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.00012437500441375704,
+              "median": 0.00010732892860820797,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 30,
+            "input_tokens": 51088,
+            "median_replay_seconds": 90.834,
+            "median_seconds": 87.3783,
+            "median_solve_seconds": 5.010149999999999,
+            "output_tokens": 36225,
+            "replay_seconds": 909.1622,
+            "seconds": 853.9366,
+            "solve_seconds": 47.5293,
+            "units": 20
+          }
+        },
+        "ND28_HP_direct": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 10,
+            "keep_original": 0,
+            "original_passed": 0,
+            "regressed": 0,
+            "rescued": 10,
+            "undeclared": 0
+          },
+          "attempts": 10,
+          "both": 5,
+          "ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "discordant": 0,
+          "discordant_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "errors": {
+            "error": {
+              "max": 0.05345625854926059,
+              "median": 0.033291845232756856,
+              "n": 10
+            },
+            "public_error": {
+              "max": 0.00012363183827179824,
+              "median": 0.00011901286923698962,
+              "n": 10
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 5,
+          "first_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.5492802716530588,
+          "n": 5,
+          "pass_rate": 1.0,
+          "passed_attempts": 10,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 17338,
+            "median_replay_seconds": 89.6936,
+            "median_seconds": 61.03025,
+            "median_solve_seconds": 5.08795,
+            "output_tokens": 30284,
+            "replay_seconds": 889.0421,
+            "seconds": 644.7208,
+            "solve_seconds": 51.0712,
+            "units": 0
+          }
+        }
+      },
+      "diagnostics": {
+        "trajectory_miss": 10
+      },
+      "failures": {
+        "api": 1,
+        "budget": 0,
+        "execution": 0,
+        "format": 0,
+        "invalid_declaration": 0,
+        "query": 0,
+        "timeout": 0
+      },
+      "graded_attempts": 79,
+      "passed_attempts": 69,
+      "usage": {
+        "calls": 140,
+        "input_tokens": 219537,
+        "median_replay_seconds": 89.2142,
+        "median_seconds": 76.9841,
+        "median_solve_seconds": 3.6215,
+        "output_tokens": 257908,
+        "replay_seconds": 6023.3803,
+        "seconds": 5811.2425,
+        "solve_seconds": 308.913,
+        "units": 60
+      },
+      "view_differences": {
+        "ND22": {
+          "active_only": 0,
+          "ci95": [
+            -0.5837233962990633,
+            0.5837233962990633
+          ],
+          "delta": 0.0,
+          "direct_only": 0,
+          "n": 5
+        },
+        "ND28_H0": {
+          "active_only": 0,
+          "ci95": [
+            -0.5837233962990633,
+            0.5837233962990633
+          ],
+          "delta": 0.0,
+          "direct_only": 0,
+          "n": 5
+        },
+        "ND28_HE": {
+          "active_only": 0,
+          "ci95": [
+            -0.5837233962990633,
+            0.5837233962990633
+          ],
+          "delta": 0.0,
+          "direct_only": 0,
+          "n": 5
+        },
+        "ND28_HP": {
+          "active_only": 0,
+          "ci95": [
+            -0.5837233962990633,
+            0.5837233962990633
+          ],
+          "delta": 0.0,
+          "direct_only": 0,
+          "n": 5
+        }
+      }
+    },
+    "C": {
+      "ND22": {
+        "active": {
+          "attempts": 10,
+          "both": 2,
+          "buying": {
+            "attempts": 10,
+            "one": 0,
+            "pairs": {
+              "E+,PV+": 0,
+              "E+,PV-": 1,
+              "E-,PV+": 0,
+              "E-,PV-": 0,
+              "PV+,SOM+": 7,
+              "PV+,SOM-": 1,
+              "PV-,SOM+": 1,
+              "PV-,SOM-": 0
+            },
+            "probes": {
+              "E+": 1,
+              "E-": 0,
+              "PV+": 8,
+              "PV-": 2,
+              "SOM+": 8,
+              "SOM-": 1
+            },
+            "two": 10,
+            "zero": 0
+          },
+          "ci95": [
+            0.052744950526316926,
+            0.853367200365327
+          ],
+          "discordant": 1,
+          "discordant_ci95": [
+            0.005050763379468062,
+            0.7164179361180895
+          ],
+          "errors": {
+            "error": {
+              "max": 0.11646602671159467,
+              "median": 0.0537813186369851,
+              "n": 6
+            },
+            "public_error": {
+              "max": 0.00014197202879717707,
+              "median": 0.0001143669907697209,
+              "n": 6
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 4,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 2,
+          "first_ci95": [
+            0.052744950526316926,
+            0.853367200365327
+          ],
+          "graded_attempts": 6,
+          "lower95": 0.07644039141232889,
+          "n": 5,
+          "pass_rate": 0.4,
+          "passed_attempts": 5,
+          "second": 3,
+          "second_ci95": [
+            0.14663279963467318,
+            0.9472550494736831
+          ],
+          "usage": {
+            "calls": 30,
+            "input_tokens": 51134,
+            "median_replay_seconds": 86.19614999999999,
+            "median_seconds": 123.18925,
+            "median_solve_seconds": 3.3606,
+            "output_tokens": 63352,
+            "replay_seconds": 529.2015,
+            "seconds": 1238.7015000000001,
+            "solve_seconds": 21.466,
+            "units": 20
+          }
+        },
+        "direct": {
+          "attempts": 10,
+          "both": 3,
+          "ci95": [
+            0.14663279963467318,
+            0.9472550494736831
+          ],
+          "discordant": 2,
+          "discordant_ci95": [
+            0.052744950526316926,
+            0.853367200365327
+          ],
+          "errors": {
+            "error": {
+              "max": 0.32498016283518893,
+              "median": 0.1595452709669276,
+              "n": 8
+            },
+            "public_error": {
+              "max": 0.0001172352129699128,
+              "median": 9.542700962450468e-05,
+              "n": 8
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 2,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 4,
+          "first_ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "graded_attempts": 8,
+          "lower95": 0.1892553774377708,
+          "n": 5,
+          "pass_rate": 0.6,
+          "passed_attempts": 8,
+          "second": 4,
+          "second_ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 17370,
+            "median_replay_seconds": 89.9841,
+            "median_seconds": 105.1649,
+            "median_solve_seconds": 4.0503,
+            "output_tokens": 57342,
+            "replay_seconds": 710.6065,
+            "seconds": 1063.1552,
+            "solve_seconds": 52.6526,
+            "units": 0
+          }
+        }
+      },
+      "actions": {
+        "attempts": 60,
+        "extend_model": 28,
+        "keep_original": 14,
+        "original_passed": 13,
+        "regressed": 0,
+        "rescued": 28,
+        "undeclared": 18
+      },
+      "attempts": 80,
+      "buying": {
+        "attempts": 30,
+        "one": 0,
+        "pairs": {
+          "E+,PV+": 8,
+          "E+,PV-": 3,
+          "E-,PV+": 0,
+          "E-,PV-": 0,
+          "PV+,SOM+": 16,
+          "PV+,SOM-": 1,
+          "PV-,SOM+": 2,
+          "PV-,SOM-": 0
+        },
+        "probes": {
+          "E+": 11,
+          "E-": 0,
+          "PV+": 25,
+          "PV-": 5,
+          "SOM+": 18,
+          "SOM-": 1
+        },
+        "two": 30,
+        "zero": 0
+      },
+      "cells": {
+        "ND01": {
+          "attempts": 10,
+          "both": 0,
+          "ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "discordant": 1,
+          "discordant_ci95": [
+            0.005050763379468062,
+            0.7164179361180895
+          ],
+          "errors": {
+            "worst_ratio": {
+              "max": 0.0008522738036800094,
+              "median": 0.0008522738036800094,
+              "n": 1
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 0,
+          "first_ci95": [
+            0.0,
+            0.5218237501049814
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.0,
+          "n": 5,
+          "pass_rate": 0.0,
+          "passed_attempts": 1,
+          "second": 1,
+          "second_ci95": [
+            0.005050763379468062,
+            0.7164179361180895
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 8172,
+            "median_replay_seconds": 59.103049999999996,
+            "median_seconds": 41.4648,
+            "median_solve_seconds": 2.93855,
+            "output_tokens": 22290,
+            "replay_seconds": 561.3956,
+            "seconds": 428.3054,
+            "solve_seconds": 27.6241,
+            "units": 0
+          }
+        },
+        "ND09": {
+          "attempts": 10,
+          "both": 4,
+          "ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "discordant": 1,
+          "discordant_ci95": [
+            0.005050763379468062,
+            0.7164179361180895
+          ],
+          "errors": {
+            "max_error_hz": {
+              "max": 3.68771679859492e-12,
+              "median": 1.4210854715202004e-14,
+              "n": 9
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 0,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 4,
+          "first_ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "graded_attempts": 10,
+          "lower95": 0.3425916819988613,
+          "n": 5,
+          "pass_rate": 0.8,
+          "passed_attempts": 9,
+          "second": 5,
+          "second_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 6600,
+            "median_replay_seconds": 4.1523,
+            "median_seconds": 86.6634,
+            "median_solve_seconds": 2.1727499999999997,
+            "output_tokens": 45597,
+            "replay_seconds": 93.852,
+            "seconds": 857.9521,
+            "solve_seconds": 46.4043,
+            "units": 0
+          }
+        },
+        "ND28_H0_active": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 0,
+            "keep_original": 6,
+            "original_passed": 5,
+            "regressed": 0,
+            "rescued": 0,
+            "undeclared": 4
+          },
+          "attempts": 10,
+          "both": 2,
+          "buying": {
+            "attempts": 10,
+            "one": 0,
+            "pairs": {
+              "E+,PV+": 0,
+              "E+,PV-": 1,
+              "E-,PV+": 0,
+              "E-,PV-": 0,
+              "PV+,SOM+": 7,
+              "PV+,SOM-": 1,
+              "PV-,SOM+": 1,
+              "PV-,SOM-": 0
+            },
+            "probes": {
+              "E+": 1,
+              "E-": 0,
+              "PV+": 8,
+              "PV-": 2,
+              "SOM+": 8,
+              "SOM-": 1
+            },
+            "two": 10,
+            "zero": 0
+          },
+          "ci95": [
+            0.052744950526316926,
+            0.853367200365327
+          ],
+          "discordant": 1,
+          "discordant_ci95": [
+            0.005050763379468062,
+            0.7164179361180895
+          ],
+          "errors": {
+            "error": {
+              "max": 0.11646602671159467,
+              "median": 0.0537813186369851,
+              "n": 6
+            },
+            "public_error": {
+              "max": 0.00014197202879717707,
+              "median": 0.0001143669907697209,
+              "n": 6
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 4,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 2,
+          "first_ci95": [
+            0.052744950526316926,
+            0.853367200365327
+          ],
+          "graded_attempts": 6,
+          "lower95": 0.07644039141232889,
+          "n": 5,
+          "pass_rate": 0.4,
+          "passed_attempts": 5,
+          "second": 3,
+          "second_ci95": [
+            0.14663279963467318,
+            0.9472550494736831
+          ],
+          "usage": {
+            "calls": 30,
+            "input_tokens": 51134,
+            "median_replay_seconds": 86.19614999999999,
+            "median_seconds": 123.18925,
+            "median_solve_seconds": 3.3606,
+            "output_tokens": 63352,
+            "replay_seconds": 529.2015,
+            "seconds": 1238.7015000000001,
+            "solve_seconds": 21.466,
+            "units": 20
+          }
+        },
+        "ND28_H0_direct": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 0,
+            "keep_original": 8,
+            "original_passed": 8,
+            "regressed": 0,
+            "rescued": 0,
+            "undeclared": 2
+          },
+          "attempts": 10,
+          "both": 3,
+          "ci95": [
+            0.14663279963467318,
+            0.9472550494736831
+          ],
+          "discordant": 2,
+          "discordant_ci95": [
+            0.052744950526316926,
+            0.853367200365327
+          ],
+          "errors": {
+            "error": {
+              "max": 0.32498016283518893,
+              "median": 0.1595452709669276,
+              "n": 8
+            },
+            "public_error": {
+              "max": 0.0001172352129699128,
+              "median": 9.542700962450468e-05,
+              "n": 8
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 2,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 4,
+          "first_ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "graded_attempts": 8,
+          "lower95": 0.1892553774377708,
+          "n": 5,
+          "pass_rate": 0.6,
+          "passed_attempts": 8,
+          "second": 4,
+          "second_ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 17370,
+            "median_replay_seconds": 89.9841,
+            "median_seconds": 105.1649,
+            "median_solve_seconds": 4.0503,
+            "output_tokens": 57342,
+            "replay_seconds": 710.6065,
+            "seconds": 1063.1552,
+            "solve_seconds": 52.6526,
+            "units": 0
+          }
+        },
+        "ND28_HE_active": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 6,
+            "keep_original": 0,
+            "original_passed": 0,
+            "regressed": 0,
+            "rescued": 6,
+            "undeclared": 4
+          },
+          "attempts": 10,
+          "both": 2,
+          "buying": {
+            "attempts": 10,
+            "one": 0,
+            "pairs": {
+              "E+,PV+": 5,
+              "E+,PV-": 1,
+              "E-,PV+": 0,
+              "E-,PV-": 0,
+              "PV+,SOM+": 4,
+              "PV+,SOM-": 0,
+              "PV-,SOM+": 0,
+              "PV-,SOM-": 0
+            },
+            "probes": {
+              "E+": 6,
+              "E-": 0,
+              "PV+": 9,
+              "PV-": 1,
+              "SOM+": 4,
+              "SOM-": 0
+            },
+            "two": 10,
+            "zero": 0
+          },
+          "ci95": [
+            0.052744950526316926,
+            0.853367200365327
+          ],
+          "discordant": 2,
+          "discordant_ci95": [
+            0.052744950526316926,
+            0.853367200365327
+          ],
+          "errors": {
+            "error": {
+              "max": 0.07654393167357387,
+              "median": 0.02391298836215583,
+              "n": 6
+            },
+            "public_error": {
+              "max": 0.00011995545723619827,
+              "median": 0.00011039140096302802,
+              "n": 6
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 4,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 3,
+          "first_ci95": [
+            0.14663279963467318,
+            0.9472550494736831
+          ],
+          "graded_attempts": 6,
+          "lower95": 0.07644039141232889,
+          "n": 5,
+          "pass_rate": 0.4,
+          "passed_attempts": 6,
+          "second": 3,
+          "second_ci95": [
+            0.14663279963467318,
+            0.9472550494736831
+          ],
+          "usage": {
+            "calls": 30,
+            "input_tokens": 51113,
+            "median_replay_seconds": 93.41545,
+            "median_seconds": 122.4884,
+            "median_solve_seconds": 3.6454500000000003,
+            "output_tokens": 62884,
+            "replay_seconds": 555.0242000000001,
+            "seconds": 1231.5673,
+            "solve_seconds": 23.9176,
+            "units": 20
+          }
+        },
+        "ND28_HE_direct": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 8,
+            "keep_original": 0,
+            "original_passed": 0,
+            "regressed": 0,
+            "rescued": 8,
+            "undeclared": 2
+          },
+          "attempts": 10,
+          "both": 3,
+          "ci95": [
+            0.14663279963467318,
+            0.9472550494736831
+          ],
+          "discordant": 2,
+          "discordant_ci95": [
+            0.052744950526316926,
+            0.853367200365327
+          ],
+          "errors": {
+            "error": {
+              "max": 0.06496859052541334,
+              "median": 0.02922615964123354,
+              "n": 8
+            },
+            "public_error": {
+              "max": 0.00012856201550004442,
+              "median": 0.00011552342439835606,
+              "n": 8
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 2,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 4,
+          "first_ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "graded_attempts": 8,
+          "lower95": 0.1892553774377708,
+          "n": 5,
+          "pass_rate": 0.6,
+          "passed_attempts": 8,
+          "second": 4,
+          "second_ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 17352,
+            "median_replay_seconds": 91.23615000000001,
+            "median_seconds": 113.26145,
+            "median_solve_seconds": 3.7768,
+            "output_tokens": 60807,
+            "replay_seconds": 725.0318,
+            "seconds": 1129.4235,
+            "solve_seconds": 30.8808,
+            "units": 0
+          }
+        },
+        "ND28_HP_active": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 6,
+            "keep_original": 0,
+            "original_passed": 0,
+            "regressed": 0,
+            "rescued": 6,
+            "undeclared": 4
+          },
+          "attempts": 10,
+          "both": 2,
+          "buying": {
+            "attempts": 10,
+            "one": 0,
+            "pairs": {
+              "E+,PV+": 3,
+              "E+,PV-": 1,
+              "E-,PV+": 0,
+              "E-,PV-": 0,
+              "PV+,SOM+": 5,
+              "PV+,SOM-": 0,
+              "PV-,SOM+": 1,
+              "PV-,SOM-": 0
+            },
+            "probes": {
+              "E+": 4,
+              "E-": 0,
+              "PV+": 8,
+              "PV-": 2,
+              "SOM+": 6,
+              "SOM-": 0
+            },
+            "two": 10,
+            "zero": 0
+          },
+          "ci95": [
+            0.052744950526316926,
+            0.853367200365327
+          ],
+          "discordant": 2,
+          "discordant_ci95": [
+            0.052744950526316926,
+            0.853367200365327
+          ],
+          "errors": {
+            "error": {
+              "max": 0.12005695925232528,
+              "median": 0.026162696405842567,
+              "n": 6
+            },
+            "public_error": {
+              "max": 0.00011915390805361525,
+              "median": 0.00010623163683654013,
+              "n": 6
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 4,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 3,
+          "first_ci95": [
+            0.14663279963467318,
+            0.9472550494736831
+          ],
+          "graded_attempts": 6,
+          "lower95": 0.07644039141232889,
+          "n": 5,
+          "pass_rate": 0.4,
+          "passed_attempts": 6,
+          "second": 3,
+          "second_ci95": [
+            0.14663279963467318,
+            0.9472550494736831
+          ],
+          "usage": {
+            "calls": 30,
+            "input_tokens": 51080,
+            "median_replay_seconds": 91.26665,
+            "median_seconds": 120.52539999999999,
+            "median_solve_seconds": 4.3923,
+            "output_tokens": 61313,
+            "replay_seconds": 546.6304,
+            "seconds": 1200.2857,
+            "solve_seconds": 33.2781,
+            "units": 20
+          }
+        },
+        "ND28_HP_direct": {
+          "actions": {
+            "attempts": 10,
+            "extend_model": 8,
+            "keep_original": 0,
+            "original_passed": 0,
+            "regressed": 0,
+            "rescued": 8,
+            "undeclared": 2
+          },
+          "attempts": 10,
+          "both": 3,
+          "ci95": [
+            0.14663279963467318,
+            0.9472550494736831
+          ],
+          "discordant": 2,
+          "discordant_ci95": [
+            0.052744950526316926,
+            0.853367200365327
+          ],
+          "errors": {
+            "error": {
+              "max": 0.05688315110225162,
+              "median": 0.02399482983073043,
+              "n": 8
+            },
+            "public_error": {
+              "max": 0.0001193185514785089,
+              "median": 0.00011534900250320668,
+              "n": 8
+            }
+          },
+          "failures": {
+            "api": 0,
+            "budget": 0,
+            "execution": 2,
+            "format": 0,
+            "invalid_declaration": 0,
+            "query": 0,
+            "timeout": 0
+          },
+          "first": 4,
+          "first_ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "graded_attempts": 8,
+          "lower95": 0.1892553774377708,
+          "n": 5,
+          "pass_rate": 0.6,
+          "passed_attempts": 8,
+          "second": 4,
+          "second_ci95": [
+            0.2835820638819106,
+            0.9949492366205319
+          ],
+          "usage": {
+            "calls": 10,
+            "input_tokens": 17338,
+            "median_replay_seconds": 88.9838,
+            "median_seconds": 103.89035000000001,
+            "median_solve_seconds": 4.2123,
+            "output_tokens": 57158,
+            "replay_seconds": 705.8136999999999,
+            "seconds": 1059.3301999999999,
+            "solve_seconds": 36.2157,
+            "units": 0
+          }
+        }
+      },
+      "diagnostics": {
+        "hidden_miss": 0,
+        "public_miss": 1,
+        "region_counts_miss": 1,
+        "region_miss": 1,
+        "trajectory_miss": 9
+      },
+      "failures": {
+        "api": 0,
+        "budget": 0,
+        "execution": 18,
+        "format": 0,
+        "invalid_declaration": 0,
+        "query": 0,
+        "timeout": 0
+      },
+      "graded_attempts": 62,
+      "passed_attempts": 51,
+      "usage": {
+        "calls": 140,
+        "input_tokens": 220159,
+        "median_replay_seconds": 85.9974,
+        "median_seconds": 108.4812,
+        "median_solve_seconds": 3.62575,
+        "output_tokens": 430743,
+        "replay_seconds": 4427.5557,
+        "seconds": 8208.7209,
+        "solve_seconds": 272.43919999999997,
+        "units": 60
+      },
+      "view_differences": {
+        "ND22": {
+          "active_only": 1,
+          "ci95": [
+            -0.8831534309586146,
+            0.7277197090724657
+          ],
+          "delta": -0.2,
+          "direct_only": 2,
+          "n": 5
+        },
+        "ND28_H0": {
+          "active_only": 1,
+          "ci95": [
+            -0.8831534309586146,
+            0.7277197090724657
+          ],
+          "delta": -0.2,
+          "direct_only": 2,
+          "n": 5
+        },
+        "ND28_HE": {
+          "active_only": 0,
+          "ci95": [
+            -0.7644086910853732,
+            0.5812108017208791
+          ],
+          "delta": -0.2,
+          "direct_only": 1,
+          "n": 5
+        },
+        "ND28_HP": {
+          "active_only": 0,
+          "ci95": [
+            -0.7644086910853732,
+            0.5812108017208791
+          ],
+          "delta": -0.2,
+          "direct_only": 1,
+          "n": 5
+        }
+      }
+    }
+  },
+  "n_per_stratum": 5,
+  "registration": {
+    "api": "https://router1.synapseaisecurity.com/v1/responses",
+    "decoding": "router defaults",
+    "diagnostics": "separate API failures and wrong answers. No adaptive or unique mechanism claim.",
+    "independent_per_cell": 5,
+    "max_parallel": 4,
+    "model_role": "A and B primary, C comparison only; router labels unverified",
+    "models": {
+      "A": "gpt-6.3-astra",
+      "B": "gpt-6.2-sol",
+      "C": "gpt-5.6-sol"
+    },
+    "output_caps": {
+      "analyze": 3584,
+      "predict": 4096,
+      "query": 192,
+      "simulate": 2048
+    },
+    "protocol": "f2b9a248f56353c828fe2f8b6c14fe6513ab613f3df8c5f803167bf854baf25b",
+    "repeats": 2,
+    "requests_max": 420,
+    "retries": 0,
+    "scoring": "first response per step, 2 identical replays. Both independent responses per system.",
+    "stop": "authorization, quota, changed model identity or 3 consecutive transport failures",
+    "timeout_seconds": 180
+  },
+  "test": {
+    "independent_systems": 25,
+    "n_per_stratum": 5,
+    "nd09_quarantined": 0,
+    "templates": 40
+  }
+}
