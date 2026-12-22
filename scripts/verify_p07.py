@@ -1,0 +1,203 @@
+"""Read-only P07 recount of ledger seals, common submissions and disjoint witnesses."""
+import argparse
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+import json
+from pathlib import Path
+
+import numpy as np
+from scipy.stats import beta
+
+from neurodyn_bench.stage2.bundle import digest, load, no_observations
+from neurodyn_bench.stage4 import candidate, cases, controls, crossed, design, envelope, inverse as inv, p07
+from audit_stage4 import read
+from audit_p07 import key, load_gz, summarize
+from check_stage4_candidate import accept
+from verify_stage4 import ledger
+
+
+def witnesses(a, system):
+    """Recompute every retained endpoint at twice the RK4 resolution."""
+    r = np.array(system["rest"])
+    steps = [cases.STEPS[k] for k in a["keys"]]
+    readings = np.asarray([system["readings"][k] for k in a["keys"]])
+    ids = list(a["witnesses"])
+    ps = np.array([inv._vector(a["witnesses"][i]) for i in ids])
+    assert len(a["targets"]) == 20 and len(a["effects"]) == 2
+    low, high = inv.bounds("H_both")
+    assert np.all((ps >= low) & (ps <= high))
+    errors = abs(inv.observations(r, ps, steps, n=128)-readings).max(axis=(1, 2))
+    assert np.isfinite(errors).all()
+    v = inv.predict_targets(r, ps, cases.JOINT)
+    b = p07.block_values(r, ps)
+    t, effects, ok20, ok22 = p07.ranges(v, b)
+    for i, (replayed, old) in enumerate(zip(t+effects, a["targets"]+a["effects"])):
+        assert replayed["field"] == old["field"] and replayed["conflict"] == old["conflict"]
+        for side in ("low", "high"):
+            pos = ids.index(str(old[side+"_id"]))
+            endpoint = v.reshape(len(ps), 20)[pos, i] if i < 20 else b[pos, i-20]
+            assert abs(endpoint-old[side]) < 1e-8 and abs(replayed[side]-old[side]) < 1e-8
+            assert abs(replayed["accepted_"+side]-old["accepted_"+side]) < 1e-8
+    assert inv._dict(ps[ids.index(str(a["truth_id"]))]) == system["params"]
+    summary = a["summary"]
+    assert summary["blind_n"] == a["truth_id"] == a["search"]["compatible"]
+    assert not a["search"]["global_bound"] and a["search"]["limit_hz"] == .00051
+    assert summary["conflicts"] == dict(Counter(k["field"] for k in t if k["conflict"]))
+    assert summary["support_ambiguous"] == (len({inv._support(p) for p in ps}) > 1)
+    checks = Counter(points=len(ids), rk128_outside=int((errors > .00051).sum()),
+                     independent=len(a["rechecks"]))
+    # Test each recorded blind common candidate as ONE executable model, without
+    # adding the integration guard to the actual admissibility or score threshold.
+    replay = {}
+    for name, ok in (("common20", ok20), ("common22", ok22)):
+        k = a[name+"_id"]
+        assert summary[name] == (k is not None)
+        if k is None:
+            continue
+        pos = ids.index(str(k))
+        assert k < a["truth_id"] and ok[pos]
+        if k not in replay:
+            replay[k] = controls.simulate(system, a["keys"], inv._dict(ps[pos]))
+        out = replay[k]
+        visible = abs(np.array(out[:3])-readings).max() <= .00051
+        y = np.array(out[3:7]).ravel()
+        all20 = all(rec["accepted_low"] <= val <= rec["accepted_high"] for rec, val in zip(t, y))
+        cut = all(rec["accepted_low"] <= val <= rec["accepted_high"]
+                  and (not rec["positive"] or val > 0) and (not rec["negative"] or val < 0)
+                  for rec, val in zip(effects, out[-1]))
+        if not (visible and all20 and (name == "common20" or cut)):
+            checks[name+"_replay_failed"] += 1
+    for j, flag in enumerate((ok20, ok22)):
+        ref = a["reference_id"]
+        assert summary[("reference_common20", "reference_common22")[j]] == (
+            ref is not None and flag[ids.index(str(ref))])
+    return checks
+
+
+def check_seals(root, raw, record, view, plan):
+    group = raw["views"][view]
+    system = raw["system"]
+    chosen = record["selected"]["v3"] if view == "active" else []
+    audit = record["audits"][key(chosen or cases.DIRECT)]
+    traces = []
+    for item in group:
+        path = root/"dev"/item["case"]
+        files, spec = load(path)
+        frozen, _ = ledger(path)
+        assert item["metadata"] == digest(no_observations(files))
+        assert frozen["purchased"] == chosen and frozen["image"] == plan["image"]
+        assert digest(frozen["source"]) == plan["solver"]
+        assert digest(files["starter_model.py"]) == frozen["starter_hash"] == plan["starter"]
+        task, config = (json.loads(files[n]) for n in ("task.yaml", "simulator_config.yaml"))
+        assert task["evidence_contract"] == "crossed" and config["resolution_hz"] == .001
+        assert json.loads(files["budget.yaml"])["units"] == len(chosen)
+        obs = json.loads(files["observables.tsv"].splitlines()[1])
+        if chosen:
+            assert set(obs["readings"]) == {"base"} and set(spec["menu"]) == set(design.MENU)
+            assert {key(p) for p in config["allowed_pairs"]} == {key(p) for p in crossed.PAIRS}
+            assert key(chosen) in {key(p) for p in crossed.PAIRS}
+        all_seen = dict(obs["readings"], **{k: spec["menu"][k]["reading"] for k in chosen})
+        assert all_seen == {k: system["readings"][k] for k in audit["keys"]}
+        assert obs["rest"] == system["rest"] and system["params"] == spec["params"]
+        trace = read(path/"private/replay.json")
+        assert trace.pop("seal") == item["seal"] == digest(frozen)
+        calls = trace.pop("audit")
+        assert len(calls) == 2 and all(c["status"] == "ok" and c["count"] == 8 for c in calls)
+        assert digest(trace) == item["replay"] and trace["purchased"] == chosen
+        assert frozen["decision"] == trace["decision"]
+        traces.append(trace)
+        truth = [v["target"] for v in spec["public"]]+[spec["menu"][k]["target"] for k in chosen]
+        truth += [v["target"] for v in spec["hidden"]]
+        assert truth == [system["readings"][k] for k in ["base", *(chosen or cases.DIRECT)]] + [
+            *system["targets"], system["blocks"]]
+    assert len(traces) == 2 and traces[0] == traces[1]
+    trace = traces[0]
+    result = {}
+    for track in ("original", "final"):
+        out = trace["tracks"][track]
+        params = trace["decision"][track]
+        fit = audit["fits"]["H0" if track == "original" else audit["summary"]["family"]]
+        assert np.allclose(inv._vector(params), inv._vector(fit["params"]), rtol=0, atol=1e-6)
+        flags = [accept(v, t) for v, t in zip(out, truth, strict=True)]
+        result[track] = all(flags[:7])
+        if track == "final":
+            result.update(public=all(flags[:3]), block=flags[-1], both=all(flags),
+                          extend=trace["decision"]["action"] == "extend_model")
+    assert result["final"] == audit["summary"]["reference_joint"]
+    assert result["both"] == audit["summary"]["reference_both"]
+    return result
+
+
+def one(job):
+    root, archive, i, plan = job
+    raw = read(root/"raw"/f"{i:03}.json")
+    record = load_gz(archive/f"{i:03}.json.gz")
+    assert raw["id"] == i and raw["system"] == record["system"] == candidate.fine_system(
+        cases.generate(plan["seeds"][i], cases.STRUCTURES[i%3]))
+    assert set(record["audits"]) == {key(p) for p in design.PAIRS}
+    out = {"selected": record["selected"], "pairs": {}, "checks": {}, "contexts": [],
+           "cells": {}, "metadata": {}}
+    for pair in design.PAIRS:
+        a = record["audits"][key(pair)]
+        assert a["keys"] == sorted(["base", *pair])
+        out["checks"][key(pair)] = witnesses(a, raw["system"])
+        out["pairs"][key(pair)] = a["summary"]
+    for view in ("active", "direct"):
+        out["cells"][view] = check_seals(root, raw, record, view, plan)
+        out["contexts"] += [r["case"] for r in raw["views"][view]]
+        out["metadata"][view] = [r["metadata"] for r in raw["views"][view]]
+    return out
+
+
+def verify(root, archive, workers):
+    if not __debug__:
+        raise RuntimeError("assertions required")
+    plan, report = read(root/"plan.json"), read(archive/"release/coverage.json")
+    assert digest(plan) == report["plan"] and plan["solver"] == digest(crossed.source())
+    assert plan["n"] == 50 and len(set(plan["seeds"])) == 150 and plan["stage"] == "dev"
+    regression = load_gz(archive/"regression.json.gz")
+    for v in ("v2", "v3"):
+        k = key(regression["selected"][v])
+        a = regression["audits"][k]
+        assert a["summary"] == report["regression"][v]["summary"]
+        witnesses(a, regression["system"])
+    with ProcessPoolExecutor(workers) as pool:
+        rows = list(pool.map(one, [(root, archive, i, plan) for i in range(150)]))
+    assert len({s for r in rows for s in r["contexts"]}) == 600
+    assert all(report[k] == v for k, v in summarize(rows).items())
+    totals = {}
+    for name, pairs in (("crossed", crossed.PAIRS), ("same_channel", set(design.PAIRS)-set(crossed.PAIRS))):
+        counts = Counter()
+        for row in rows:
+            for pair in pairs:
+                counts.update(row["checks"][key(pair)])
+        totals[name] = dict(counts)
+    cells = {}
+    for view in ("direct", "active"):
+        assert len({x for r in rows for x in r["metadata"][view]}) == 1
+        for i, h in enumerate(cases.STRUCTURES):
+            cell = [row["cells"][view] for row in rows[i::3]]
+            counts = {k: sum(int(r[k]) for r in cell) for k in cell[0]}
+            counts["n"] = len(cell)
+            counts["lower95"] = (
+                float(beta.ppf(.05, counts["final"], 51-counts["final"])) if counts["final"] else 0.)
+            cells[h+"_"+view] = counts
+    status = {}
+    for n in (20, 22):
+        status[str(n)] = bool(report["crossed"]["status"+str(n)] == {"no_conflict_under_search": 1800}
+                              and not totals["crossed"].get("common"+str(n)+"_replay_failed")
+                              and not totals["crossed"].get("rk128_outside")
+                              and not report["crossed"]["hull_errors"])
+    return {"git_run": plan["git"], "git_audit": report["git"], "coverage_sha256": digest(report),
+            "contexts": 600, "repeat_pairs": 300, "query_units": 600, "cells": cells,
+            "recount": totals, "search_screen_only": status, "global_bound": False}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--workers", type=int, default=4, choices=range(1, 7))
+    args = parser.parse_args()
+    print(json.dumps(verify(args.root.resolve(), args.archive.resolve(), args.workers),
+                     allow_nan=False, indent=2, sort_keys=True))
