@@ -1,0 +1,23 @@
+{
+  "hull_errors": 0,
+  "lp_fallbacks": 2,
+  "mechanism": "counterexample_found",
+  "min_blind": 310,
+  "multiple_base_weights": 1200,
+  "multiple_supports": 1200,
+  "n_failed_pairs": 0,
+  "n_failed_systems": 0,
+  "n_pairs": 1200,
+  "n_systems": 150,
+  "parameters": "counterexample_found",
+  "pass20": 1200,
+  "points": 53763,
+  "prediction": "no_conflict_under_search",
+  "reference_common20": 1186,
+  "root_retries": 2,
+  "scope": "finite search or paired numerical verification only",
+  "stress_only": 97,
+  "strict_block_conflict": 0,
+  "strict_joint_conflict": 0,
+  "template": "ND28"
+}

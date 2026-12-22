@@ -1,0 +1,126 @@
+{
+  "cards": {
+    "ND01": "e602197b21c8e9ae201574f2debb3d078bc6a555cf6622f681dea56e0f149ef6",
+    "ND09": "399ff0a986784bf34c552736790e752f0c86dc8c04b9acc2efb11ab975959a6f",
+    "ND22": "1c848afee912a8fd04ec868d9560e56ce3de3a14eb09e404b0b70a9a04027199",
+    "ND28": "f9a1e8f3bfa73d0ef290be2490eea3a8045eaf8614492f1f4a7d70915bc8b684"
+  },
+  "date": "2026-12-22",
+  "environment": {
+    "host": "Linux",
+    "image": "sha256:2323a2ca38fd6cb3febaa628b8b85a22667f1b4731efc332faac598613aded09",
+    "numpy": "2.5.5",
+    "python": "3.12.13",
+    "scipy": "1.18.1",
+    "threads_per_worker": 1
+  },
+  "git": "3c1ee0f596388f70cd69999aaf89c9dfd61be6ca",
+  "lock": "c45577cb8cbdc0e5ce21987b62698681b3765dfdb8ac2bd33abb7fac93c94ad5",
+  "plan": {
+    "alpha_one_sided": 0.05,
+    "audit": "All eight legal pairs per system must admit verified common20",
+    "budgets": [
+      {
+        "replay_s": 30,
+        "solve_s": 600,
+        "units": 0,
+        "vcpu": 1
+      },
+      {
+        "replay_s": 60,
+        "solve_s": 600,
+        "units": 0,
+        "vcpu": 1
+      },
+      {
+        "replay_s": 60,
+        "solve_s": 600,
+        "units": 0,
+        "vcpu": 1
+      },
+      {
+        "replay_s": 60,
+        "solve_s": 600,
+        "units": 2,
+        "vcpu": 1
+      }
+    ],
+    "calibration": 24,
+    "contract": "pv_crossed",
+    "design": "H0 auxiliary policy randomization, one per H0 system",
+    "excluded": [
+      "block direction",
+      "unique mechanism",
+      "parameter recovery",
+      "adaptive advantage",
+      "LLM performance"
+    ],
+    "exclusion": "ND09 reference disagreement only, max 20 extras in stream order",
+    "independent_systems": 250,
+    "joint_limits": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      "1+0.02*reference_ms"
+    ],
+    "n_per_stratum": 50,
+    "paired_cycle": [
+      "H0",
+      "HP",
+      "HE"
+    ],
+    "pairs": [
+      [
+        "E+",
+        "PV+"
+      ],
+      [
+        "E+",
+        "PV-"
+      ],
+      [
+        "E-",
+        "PV+"
+      ],
+      [
+        "E-",
+        "PV-"
+      ],
+      [
+        "PV+",
+        "SOM+"
+      ],
+      [
+        "PV+",
+        "SOM-"
+      ],
+      [
+        "PV-",
+        "SOM+"
+      ],
+      [
+        "PV-",
+        "SOM-"
+      ]
+    ],
+    "repetitions": 2,
+    "score": "joint20 and visible, H0 original for ND22, all final for ND28",
+    "severe_accepted_max": 0,
+    "split": "cert",
+    "stage": 5,
+    "tier1_min": 48,
+    "tier2": "hinted diagnostic only",
+    "tier3_min": 45,
+    "visible_limit_hz": 0.00051
+  },
+  "release": "R08",
+  "scope": "Public protocol and local source digests only. Private freeze and streams remain on server.",
+  "solver": {
+    "ND01": "26e452bd3363eb628f1470985dd21130ad95c7023687fd2506cffe714746f076",
+    "ND09": "aceca3e93968a1dce781752f52cb0570a444d8c60270c2fc0bd5556ebe05af58",
+    "ND22": "2f44c94cd50bfc5e015f210e851c5a83c6a198815cd4513b6f0bec6db5e45115",
+    "ND28": "2f44c94cd50bfc5e015f210e851c5a83c6a198815cd4513b6f0bec6db5e45115"
+  },
+  "tree": "f1987e2e80ff31887878a3de88c06829b6f053ec"
+}

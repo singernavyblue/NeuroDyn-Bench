@@ -1,0 +1,75 @@
+{
+  "release": "R08",
+  "review": {
+    "certification_passed": false,
+    "control_ledgers": 350,
+    "forward_regraded": 100,
+    "inverse_ledgers": 600,
+    "paired_witness_sets": 1200,
+    "verified": true
+  },
+  "scope": "Aggregate counts. No private cases, draws or original ledgers.",
+  "templates": {
+    "ND01": {
+      "files": {
+        "certification_record.yaml": "5850700a82f64846db1887cab4c5a5b623db2432c76d843d4cf74f948a4a22d7",
+        "control_experiments.json": "5d75166b6437b86cfc249da8f9af959fd42ebf9ff1e026b736cdc3911d820da4",
+        "identifiability_audit.json": "3e670631a7162f6f1a8d77f7d8078c1a10fa2ed7d6f413b5464cb5e6c9dea1d7"
+      },
+      "gates": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true
+      },
+      "passed": true
+    },
+    "ND09": {
+      "files": {
+        "certification_record.yaml": "0f6a12584f65596944869f709869a9b6701848e7a2dafe83b54eae394df6d2ef",
+        "control_experiments.json": "7bad0d27a7bf9fbf2b07381674f6bd6edfb1c1f01749610de6a6b4be6f07b2a6",
+        "identifiability_audit.json": "6737e49a134f389131d2e6d5d53f8abde84fed4f869e6758c19954cf5c9686aa"
+      },
+      "gates": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true
+      },
+      "passed": true
+    },
+    "ND22": {
+      "files": {
+        "certification_record.yaml": "bcab96bb5fd89d0e5c1e2bbbf7bd930e75d6481119134bb9d7210fab034ccb80",
+        "control_experiments.json": "cd0d556bca6c6445ab91b79da2cf09957e5d6dbc3263e7ed4e1369235db9616e",
+        "identifiability_audit.json": "30556423cb390b8e93826b1e1a8c97d520daf407525ed43f6a2b2e47d5bb687f"
+      },
+      "gates": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": false,
+        "E": true
+      },
+      "passed": false
+    },
+    "ND28": {
+      "files": {
+        "certification_record.yaml": "b1ac57d1b3829ff308e92a7549fd1799c5a8e320a498f3840f5ab0cae77da010",
+        "control_experiments.json": "a8fed1ad8f89663473b01fa641903e95ff6be7e4a416bde9767b138e6a59f23f",
+        "identifiability_audit.json": "47f38ff5b876c11e02c09f87d98bc2ae567d786aafcec4aa6d34ce0a3eb61ef4"
+      },
+      "gates": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true
+      },
+      "passed": true
+    }
+  },
+  "version": "c5170a308289c683caf1e5c9ba9bd0f75dff40f648f07b5856eb0d485bffaaa7"
+}

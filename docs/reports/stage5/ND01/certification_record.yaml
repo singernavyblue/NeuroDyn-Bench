@@ -1,0 +1,77 @@
+{
+  "attempted": 50,
+  "audit": "identifiability_audit.json",
+  "controls": "control_experiments.json",
+  "difficulty": "D1",
+  "exclusions": [
+    "block direction",
+    "unique mechanism",
+    "parameter recovery",
+    "adaptive advantage",
+    "LLM performance"
+  ],
+  "gates": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true
+  },
+  "independent": 50,
+  "intervals": "exact one-sided 95 percent binomial limits",
+  "methods": {
+    "euler": {
+      "k": 0,
+      "lower95": 0,
+      "n": 50,
+      "upper95": 0.05815507911697225
+    },
+    "sign": {
+      "k": 0,
+      "lower95": 0,
+      "n": 50,
+      "upper95": 0.05815507911697225
+    },
+    "swap": {
+      "k": 0,
+      "lower95": 0,
+      "n": 50,
+      "upper95": 0.05815507911697225
+    },
+    "tier1": {
+      "k": 50,
+      "lower95": 0.9418449208830277,
+      "n": 50,
+      "upper95": 1
+    },
+    "tier2": {
+      "k": 50,
+      "lower95": 0.9418449208830277,
+      "n": 50,
+      "upper95": 1
+    },
+    "tier3": {
+      "k": 50,
+      "lower95": 0.9418449208830277,
+      "n": 50,
+      "upper95": 1
+    },
+    "units": {
+      "k": 0,
+      "lower95": 0,
+      "n": 50,
+      "upper95": 0.05815507911697225
+    }
+  },
+  "passed": true,
+  "release": "R08",
+  "repetitions": 2,
+  "scope": "transient simulation",
+  "status": "public aggregate",
+  "systems": 50,
+  "template": "ND01",
+  "tier3_repeat_identical": 50,
+  "trace": "../../f3_certification.md",
+  "unit": "one system, two passing repeats, reject severe errors accepted on either",
+  "version": "../version.json"
+}
