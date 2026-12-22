@@ -1,4 +1,4 @@
-"""Host-only, blind search for public-compatible counterexamples at 0.001 Hz.
+"""Host-only, blind search for public-compatible counterexamples.
 
 Local polytopes generate proposals only. Their extrema are neither certificates
 nor accepted witnesses until checked against the nonlinear observations.
@@ -69,7 +69,7 @@ def _lp_extrema(matrix, rhs, objectives):
     return vertices, np.array(faces)
 
 
-def _local(r, x, y, h, anchor, rng):
+def _local(r, x, y, h, anchor, rng, bound=LIMIT):
     """Find vertices of a linearization and target their exposed faces.
 
     Scale each free weight to its own unit interval. The center LP supplies
@@ -86,7 +86,7 @@ def _local(r, x, y, h, anchor, rng):
     obs = (inv.observations(r, batch, x, n=32)-y).reshape(d+1, n)
     jac = (obs[1:]-obs[0]).T/delta
     a = np.vstack((jac, -jac, np.eye(d), -np.eye(d)))
-    b = np.r_[LIMIT-obs[0], LIMIT+obs[0], 1-q, q]
+    b = np.r_[bound-obs[0], bound+obs[0], 1-q, q]
     norm = np.linalg.norm(a, axis=1)
     rows = np.flatnonzero(norm > 1e-12)
     matrix = a[rows]/norm[rows, None]
@@ -136,7 +136,7 @@ def _local(r, x, y, h, anchor, rng):
         fixed[np.ix_(regular, active)] += step[..., 0]*span
     with np.errstate(invalid="ignore", divide="ignore"):
         change = diff-obs[0]
-        limit = np.where(abs(change)>1e-15, (np.sign(change)*LIMIT-obs[0])/change, np.inf)
+        limit = np.where(abs(change)>1e-15, (np.sign(change)*bound-obs[0])/change, np.inf)
     scale = np.clip(limit.min(axis=1), 0., 1.)
     radial = anchor + .993*scale[:, None]*(p-anchor)
     interior = anchor + lp.x[:-1]@directions
@@ -144,13 +144,13 @@ def _local(r, x, y, h, anchor, rng):
     return (np.clip(proposals, lo, hi), len(vertices)), reason
 
 
-def _anchors(points, worst, h):
+def _anchors(points, worst, h, bound=LIMIT):
     """Minimax and farthest compatible start. Try one close miss as well."""
     best = int(worst.argmin())
-    if worst[best] > 2*LIMIT:
+    if worst[best] > 2*bound:
         return []
     anchors = [points[best]]
-    near = points[worst <= LIMIT]
+    near = points[worst <= bound]
     if len(near) > 1:
         lo, hi = inv.bounds(h)
         distances = np.linalg.norm((near-anchors[0])/np.where(hi > lo, hi-lo, 1.), axis=1)
@@ -159,10 +159,11 @@ def _anchors(points, worst, h):
     return anchors
 
 
-def search(rest, steps, readings):
+def search(rest, steps, readings, *, cell=refine.CELL):
     """Return frozen v2 fits, distinct feasible vectors (inv.KEYS order), diagnostics."""
     r, x, y = inv._inputs(rest, steps, readings)
-    points, residuals = refine._refit(r, x, y)
+    bound = cell + inv.NUMERICAL_HZ
+    points, residuals = refine._refit(r, x, y, cell)
     starts = refine.STARTS
     rng = np.random.default_rng(RANDOM_SEED)
     fits, all_points, families = {}, [], {}
@@ -174,21 +175,21 @@ def search(rest, steps, readings):
         j = int(worst.argmin())
         # Preserve v2's *strict* selection, independent of the expanded audit cell.
         fits[h] = {"params": inv._dict(ps[j]), "max_error_hz": float(worst[j]),
-                   "rms_error_hz": float(rms[j]), "feasible": bool(worst[j] <= refine.CELL),
-                   "feasible_starts": int((worst <= refine.CELL).sum()), "starts": starts}
-        proposals = list(ps[worst <= LIMIT])
+                   "rms_error_hz": float(rms[j]), "feasible": bool(worst[j] <= cell),
+                   "feasible_starts": int((worst <= cell).sum()), "starts": starts}
+        proposals = list(ps[worst <= bound])
         if fits[h]["feasible"]:
-            proposals.extend(refine._explore(r, x, y, h, ps[j]))
+            proposals.extend(refine._explore(r, x, y, h, ps[j], cell))
         outcomes = []
         vertices = 0
-        for anchor in _anchors(ps, worst, h):
-            result, reason = _local(r, x, y, h, anchor, rng)
+        for anchor in _anchors(ps, worst, h, bound=LIMIT):
+            result, reason = _local(r, x, y, h, anchor, rng, bound)
             outcomes.append(reason)
             if result is not None:
                 local, count = result
                 vertices += count
                 proposals.extend(local)
-        summary = {"min_fit_error_hz": float(worst[j]), "accepted_starts": int((worst <= LIMIT).sum()),
+        summary = {"min_fit_error_hz": float(worst[j]), "accepted_starts": int((worst <= bound).sum()),
                    "linearizations": outcomes, "vertices": vertices, "proposals": len(proposals),
                    "compatible": 0}
         families[h] = summary
@@ -200,7 +201,7 @@ def search(rest, steps, readings):
         if not valid.any():
             continue
         errors = np.max(abs(inv.observations(r, unique[valid], x, n=64)-y), axis=(1, 2))
-        accepted = unique[valid][errors <= LIMIT]
+        accepted = unique[valid][errors <= bound]
         summary["compatible"] = len(accepted)
         if len(accepted):
             all_points.append(accepted)
@@ -208,7 +209,7 @@ def search(rest, steps, readings):
     meta = {"families": families, "compatible": len(points), "global_bound": False,
             "lp_fallbacks": sum(f["linearizations"].count("lp_fallback") for f in families.values()),
             "hull_errors": sum(f["linearizations"].count("hull_error") for f in families.values()),
-            "limit_hz": LIMIT, "rk4_steps": 64, "starts_per_family": starts, "seed": refine.SEED,
+            "limit_hz": bound, "rk4_steps": 64, "starts_per_family": starts, "seed": refine.SEED,
             "directions_per_anchor": RANDOM_DIRECTIONS, "direction_seed": RANDOM_SEED,
             "procedure": "v2 starts and rays, local vertex objectives, active-face and radial corrections"}
     return fits, points, meta

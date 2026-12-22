@@ -13,7 +13,7 @@ STARTS = 8
 SEED = 731
 
 
-def _refit(r, x, y):
+def _refit(r, x, y, cell=CELL):
     """Warm start from the public fit *on fine data*, then tighten the cells.
 
     The damped Gauss-Newton iterations operate in normalized weight coordinates.
@@ -42,12 +42,12 @@ def _refit(r, x, y):
         if it < 4:
             e = residual
             weight = 1.
-            damping = (.8*CELL)**2
+            damping = (.8*cell)**2
             b = damping*(prior-q)
         else:
-            e = residual - np.clip(residual, -.996*CELL, .996*CELL)
+            e = residual - np.clip(residual, -.996*cell, .996*cell)
             weight = np.where(abs(e)>0, 1., .005)[..., None]
-            damping = (.03*CELL)**2
+            damping = (.03*cell)**2
             b = 0.
         jt = jac.swapaxes(1, 2)
         a = jt @ (weight*jac) + damping*np.eye(8)
@@ -56,7 +56,7 @@ def _refit(r, x, y):
     return selected, error
 
 
-def _explore(r, x, y, h, center):
+def _explore(r, x, y, h, center, cell=CELL):
     """Shrink the usual local rays to the tighter cells, then replay exactly."""
     ends = inv._rays(r, x, y, cases.JOINT, h, center)
     if not len(ends):
@@ -64,7 +64,7 @@ def _explore(r, x, y, h, center):
     a = inv.observations(r, center, x, n=64)-y
     change = inv.observations(r, ends, x, n=32)-(a+y)
     with np.errstate(divide="ignore", invalid="ignore"):
-        limit = np.where(abs(change)>1e-15, (np.sign(change)*CELL-a)/change, np.inf)
+        limit = np.where(abs(change)>1e-15, (np.sign(change)*cell-a)/change, np.inf)
     scale = np.clip(limit.min(axis=(1, 2)), 0., 1.)
     return center + .96*scale[:, None]*(ends-center)
 
