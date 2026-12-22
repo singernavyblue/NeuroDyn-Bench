@@ -45,10 +45,31 @@ def witnesses(a, system):
     assert summary["conflicts"] == dict(Counter(k["field"] for k in t if k["conflict"]))
     assert summary["support_ambiguous"] == (len({inv._support(p) for p in ps}) > 1)
     checks = Counter(points=len(ids), rk128_outside=int((errors > .00051).sum()),
-                     independent=len(a["rechecks"]))
+                     independent=len(a["rechecks"]),
+                     root_retries=sum(m["retries"] for m in a["rechecks"].values()))
     # Test each recorded blind common candidate as ONE executable model, without
     # adding the integration guard to the actual admissibility or score threshold.
     replay = {}
+    # Numerical border points may tighten an intersection but never certify
+    # feasibility. Keep that larger stress set intact. At the actual threshold
+    # replay borderline points and structural witnesses using root and DOP853.
+    strict = errors <= .00051
+    examine = set(np.flatnonzero(errors > .00051-1.e-8))
+    examine.update(ids.index(str(k)) for k in a["support_ids"].values())
+    for pos in sorted(examine):
+        k = int(ids[pos])
+        out = controls.simulate(system, a["keys"], inv._dict(ps[pos]))
+        replay[k] = out
+        strict[pos] = abs(np.asarray(out[:3])-readings).max() <= .00051
+    checks["stress_only"] = int((~strict).sum())
+    if not strict.any() or float(np.ptp(ps[strict], axis=0).max()) <= 1e-7:
+        checks["insufficient_strict"] += 1
+    else:
+        checks["multiple_base_weights"] = int(np.ptp(ps[strict, :6], axis=0).max() > 1e-7)
+        checks["multiple_supports"] = int(len({inv._support(p) for p in ps[strict]}) > 1)
+        strict_t, strict_b, _, _ = p07.ranges(v[strict], b[strict])
+        checks["strict_joint_conflict"] = int(any(rec["conflict"] for rec in strict_t))
+        checks["strict_block_conflict"] = int(any(rec["conflict"] for rec in strict_b))
     for name, ok in (("common20", ok20), ("common22", ok22)):
         k = a[name+"_id"]
         assert summary[name] == (k is not None)
@@ -200,7 +221,7 @@ def verify(root, archive, workers):
     for n in (20, 22):
         status[str(n)] = bool(screen["status"+str(n)] == {"no_conflict_under_search": 150*len(policy.PAIRS)}
                               and not totals["legal"].get("common"+str(n)+"_replay_failed")
-                              and not totals["legal"].get("rk128_outside")
+                              and not totals["legal"].get("insufficient_strict")
                               and not screen["hull_errors"])
     return {"git_run": plan["git"], "git_audit": report["git"], "coverage_sha256": digest(report),
             "contexts": 600, "repeat_pairs": 300, "query_units": 600, "cells": cells,
