@@ -16,6 +16,7 @@ def diagnose(root):
     summary = read(root/"release/summary.json")
     if not receipt["verified"] or digest(summary) != receipt["summary"]:
         raise ValueError("sealed recount required")
+    cell = read(root/"release/manifest.json")["configuration"]["plan"].get("resolution_hz",.001)/2
     records, systems = [], set()
     for i in range(0, 150, 3):
         a = read(root/"private/audit"/f"{i:03}.json")["evidence"]
@@ -29,7 +30,7 @@ def diagnose(root):
             keys, r = row["keys"], system["rest"]
             x = [cases.STEPS[k] for k in keys]
             y = [system["readings"][k] for k in keys]
-            fits, points, meta = envelope.search(r, x, y)
+            fits, points, meta = envelope.search(r, x, y, cell=cell)
             if (meta != row["search"] or fits != row["fits"] or len(points) != row["truth_id"]
                     or any(inv._dict(points[int(j)]) != p for j,p in row["witnesses"].items()
                            if int(j) < len(points))):

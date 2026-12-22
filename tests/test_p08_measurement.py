@@ -43,3 +43,28 @@ def test_original_witness_repaired_on_development_fixture():
         p = a["witnesses"][str(index)]
         assert p["se"] == p["sp"] == 0 and index < a["truth_id"]
         assert a["verification"]["replay"][str(index)]["public_error"] <= .000135
+
+
+def test_history_includes_r08_reserves_and_new_validation(tmp_path, monkeypatch):
+    from neurodyn_bench.stage2.bundle import digest
+    from neurodyn_bench.stage3.pipeline import write
+    from neurodyn_bench.stage5 import protocol
+    monkeypatch.setattr(protocol, "PRIOR", ())
+    old = tmp_path/"stage5/3c1ee0f"
+    streams = {k:list(range(1000*(i+1),1000*(i+1)+n)) for i,(k,n) in enumerate(protocol.CAPS.items())}
+    validation = list(range(10000,10250))
+    files = {old/"dev/seeds.json": list(range(24)),
+             old/"cert/private/streams.json":streams,
+             old/"cert/release/draw.json":{"streams":digest(streams)},
+             tmp_path/protocol.P08_DEV/"seeds.json": validation,
+             tmp_path/protocol.P08_DEV/"summary.json":dict(draw=digest(validation),passed=True,
+                      solver=digest(measurement.source()),resolution_hz=measurement.RESOLUTION)}
+    for path, value in files.items():
+        path.parent.mkdir(exist_ok=True, parents=True)
+        write(path, value)
+    prior, _ = protocol.history(tmp_path)
+    for reserved in (streams["ND09"][-1],streams["design"][0],23,20407,10249):
+        new = {k:[s+100000 for s in v] for k,v in streams.items()}
+        new["paired"][0] = reserved
+        with pytest.raises(ValueError, match="overlap"):
+            protocol.validate(new, prior)
