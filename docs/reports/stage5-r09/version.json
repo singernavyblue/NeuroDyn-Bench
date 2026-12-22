@@ -1,0 +1,127 @@
+{
+  "cards": {
+    "ND01": "e602197b21c8e9ae201574f2debb3d078bc6a555cf6622f681dea56e0f149ef6",
+    "ND09": "399ff0a986784bf34c552736790e752f0c86dc8c04b9acc2efb11ab975959a6f",
+    "ND22": "aaca233fa75644d8cc0433416254bb924259233395045f90621a09a653ed435d",
+    "ND28": "8fd7594243cfe2061c64ea832b70e5da6b16d9993555130b659c6af5cba369a1"
+  },
+  "date": "2026-12-22",
+  "environment": {
+    "host": "Linux",
+    "image": "sha256:2323a2ca38fd6cb3febaa628b8b85a22667f1b4731efc332faac598613aded09",
+    "numpy": "2.5.5",
+    "python": "3.12.13",
+    "scipy": "1.18.1",
+    "threads_per_worker": 1
+  },
+  "git": "c82f9f9d2e7bdd725dc481f0201928e14ee97957",
+  "lock": "c45577cb8cbdc0e5ce21987b62698681b3765dfdb8ac2bd33abb7fac93c94ad5",
+  "plan": {
+    "alpha_one_sided": 0.05,
+    "audit": "All eight legal pairs per system must admit verified common20, plus six-weight original on H0",
+    "budgets": [
+      {
+        "replay_s": 30,
+        "solve_s": 600,
+        "units": 0,
+        "vcpu": 1
+      },
+      {
+        "replay_s": 60,
+        "solve_s": 600,
+        "units": 0,
+        "vcpu": 1
+      },
+      {
+        "replay_s": 60,
+        "solve_s": 600,
+        "units": 0,
+        "vcpu": 1
+      },
+      {
+        "replay_s": 60,
+        "solve_s": 600,
+        "units": 2,
+        "vcpu": 1
+      }
+    ],
+    "calibration": 24,
+    "contract": "pv_crossed",
+    "design": "H0 auxiliary policy randomization, one per H0 system",
+    "excluded": [
+      "block direction",
+      "unique mechanism",
+      "parameter recovery",
+      "adaptive advantage",
+      "LLM performance"
+    ],
+    "exclusion": "ND09 reference disagreement only, max 20 extras in stream order",
+    "independent_systems": 250,
+    "joint_limits": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      "1+0.02*reference_ms"
+    ],
+    "n_per_stratum": 50,
+    "paired_cycle": [
+      "H0",
+      "HP",
+      "HE"
+    ],
+    "pairs": [
+      [
+        "E+",
+        "PV+"
+      ],
+      [
+        "E+",
+        "PV-"
+      ],
+      [
+        "E-",
+        "PV+"
+      ],
+      [
+        "E-",
+        "PV-"
+      ],
+      [
+        "PV+",
+        "SOM+"
+      ],
+      [
+        "PV+",
+        "SOM-"
+      ],
+      [
+        "PV-",
+        "SOM+"
+      ],
+      [
+        "PV-",
+        "SOM-"
+      ]
+    ],
+    "repetitions": 2,
+    "resolution_hz": 0.00025,
+    "score": "joint20 and visible, H0 original for ND22, all final for ND28",
+    "severe_accepted_max": 0,
+    "split": "cert",
+    "stage": 5,
+    "tier1_min": 48,
+    "tier2": "hinted diagnostic only",
+    "tier3_min": 45,
+    "visible_limit_hz": 0.000135
+  },
+  "release": "R09",
+  "scope": "Public protocol and frozen source digests only.",
+  "solver": {
+    "ND01": "26e452bd3363eb628f1470985dd21130ad95c7023687fd2506cffe714746f076",
+    "ND09": "aceca3e93968a1dce781752f52cb0570a444d8c60270c2fc0bd5556ebe05af58",
+    "ND22": "d1deb796979b61e37ad9eba093bb6c1b4f8654c6267742e376cdbf3a716d6cdd",
+    "ND28": "d1deb796979b61e37ad9eba093bb6c1b4f8654c6267742e376cdbf3a716d6cdd"
+  },
+  "tree": "e2ced5096596440fea4d8e7b8071b9ec2d276a51"
+}

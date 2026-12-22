@@ -1,0 +1,33 @@
+{
+  "family": {
+    "H0": {
+      "k": 15,
+      "n": 15
+    },
+    "HE": {
+      "k": 17,
+      "n": 17
+    },
+    "HP": {
+      "k": 18,
+      "n": 18
+    }
+  },
+  "ledger_ok": 50,
+  "metadata": {
+    "distinct_inputs": 50,
+    "metadata_patterns": 1,
+    "pair_exchanges": 25,
+    "passed": true
+  },
+  "swap": {
+    "equal": {
+      "k": 50,
+      "n": 50
+    },
+    "unequal": {
+      "k": 0,
+      "n": 50
+    }
+  }
+}

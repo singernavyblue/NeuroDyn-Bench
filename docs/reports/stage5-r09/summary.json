@@ -1,0 +1,75 @@
+{
+  "release": "R09",
+  "review": {
+    "certification_passed": true,
+    "control_ledgers": 350,
+    "forward_regraded": 100,
+    "inverse_ledgers": 600,
+    "paired_witness_sets": 1200,
+    "verified": true
+  },
+  "scope": "Verified aggregate counts only.",
+  "templates": {
+    "ND01": {
+      "files": {
+        "certification_record.yaml": "6e058a1b1c43ca8e0a93b8eec7bfcb0e06436e5dd26ccd9328956571b14f827f",
+        "control_experiments.json": "f4abf897bf2b123647ac2d2de2f0c2cb38498398967175f6b8fccc6739b766db",
+        "identifiability_audit.json": "7fc02bb026b1b988656f56960f1f141c95730ec503d644e30e6e701e5e7ed6aa"
+      },
+      "gates": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true
+      },
+      "passed": true
+    },
+    "ND09": {
+      "files": {
+        "certification_record.yaml": "9f20987f68a73a432b6be2fc357d03ad1d865c20482d5c84a85345a6fbbb3e96",
+        "control_experiments.json": "302bd75189063ced4f34fdd52ca406d8c03097568736000c5d83274e603e565b",
+        "identifiability_audit.json": "6d141166c6e7f131209ea7457b4a49b52a82f557b42f12a8e15b4b85c3d8d2f7"
+      },
+      "gates": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true
+      },
+      "passed": true
+    },
+    "ND22": {
+      "files": {
+        "certification_record.yaml": "4f582021213c526847da575c460df9a8cf9c9af0587d88a22ba090e3e781189b",
+        "control_experiments.json": "6cf1ddaadb35f07faa0b251a5a80667cbc24f9d2d6372dd679de96240aaa8d3d",
+        "identifiability_audit.json": "5812263cb91850f67701f7ee55798f604fb867327a34271bca2374a8ebd893ed"
+      },
+      "gates": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true
+      },
+      "passed": true
+    },
+    "ND28": {
+      "files": {
+        "certification_record.yaml": "b08a1b9a90edbdbd3923129a1cf1ec6b71673b9a8d6c235cadece2fecde34d7e",
+        "control_experiments.json": "fd954452eb80534bab02d526c44def9acfc6855b955b54f79bc557a1d2c1dd46",
+        "identifiability_audit.json": "e5e7bfc88a1fcfb47c2d1db5d9d9a5083a085e79131a72673809068ac5dc2f08"
+      },
+      "gates": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true
+      },
+      "passed": true
+    }
+  },
+  "version": "2655e23b7237d491f0e75e84807c1662b80f4680ca3c18f391851f34fbd585fd"
+}

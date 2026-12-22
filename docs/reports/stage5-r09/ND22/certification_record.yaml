@@ -1,0 +1,112 @@
+{
+  "audit": "identifiability_audit.json",
+  "controls": "control_experiments.json",
+  "difficulty": "D1",
+  "exclusions": [
+    "block direction",
+    "unique mechanism",
+    "parameter recovery",
+    "adaptive advantage",
+    "LLM performance"
+  ],
+  "gates": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true
+  },
+  "independent": 50,
+  "intervals": "exact one-sided 95 percent binomial limits",
+  "passed": true,
+  "release": "R09",
+  "repetitions": 2,
+  "scope": "H0 original 20 joint predictions and readings",
+  "status": "public aggregate",
+  "strata": {
+    "H0_active": {
+      "common20": 50,
+      "repeat": {
+        "k": 50,
+        "n": 50
+      },
+      "selected_common20": 50,
+      "tiers": {
+        "tier1": {
+          "k": 50,
+          "lower95": 0.9418449208830277,
+          "n": 50,
+          "upper95": 1
+        },
+        "tier2": {
+          "k": 50,
+          "lower95": 0.9418449208830277,
+          "n": 50,
+          "upper95": 1
+        },
+        "tier3": {
+          "k": 50,
+          "lower95": 0.9418449208830277,
+          "n": 50,
+          "upper95": 1
+        }
+      },
+      "wrong": {
+        "reversed_PV": {
+          "k": 0,
+          "n": 50,
+          "upper95": 0.05815507911697225
+        },
+        "tau_seconds": {
+          "k": 0,
+          "n": 50,
+          "upper95": 0.05815507911697225
+        }
+      }
+    },
+    "H0_direct": {
+      "common20": 50,
+      "repeat": {
+        "k": 50,
+        "n": 50
+      },
+      "selected_common20": 50,
+      "tiers": {
+        "tier1": {
+          "k": 50,
+          "lower95": 0.9418449208830277,
+          "n": 50,
+          "upper95": 1
+        },
+        "tier2": {
+          "k": 50,
+          "lower95": 0.9418449208830277,
+          "n": 50,
+          "upper95": 1
+        },
+        "tier3": {
+          "k": 50,
+          "lower95": 0.9418449208830277,
+          "n": 50,
+          "upper95": 1
+        }
+      },
+      "wrong": {
+        "reversed_PV": {
+          "k": 0,
+          "n": 50,
+          "upper95": 0.05815507911697225
+        },
+        "tau_seconds": {
+          "k": 0,
+          "n": 50,
+          "upper95": 0.05815507911697225
+        }
+      }
+    }
+  },
+  "template": "ND22",
+  "trace": "../../f3_certification_r09.md",
+  "unit": "one system, two passing repeats, reject severe errors accepted on either",
+  "version": "../version.json"
+}

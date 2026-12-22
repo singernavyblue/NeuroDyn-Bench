@@ -1,0 +1,41 @@
+{
+  "alternatives": {
+    "analytic": {
+      "k": 50,
+      "n": 50
+    },
+    "bisection": {
+      "k": 45,
+      "n": 50
+    },
+    "continuation": {
+      "k": 50,
+      "n": 50
+    },
+    "grid": {
+      "k": 5,
+      "n": 50
+    }
+  },
+  "family": {
+    "H0": {
+      "k": 18,
+      "n": 18
+    },
+    "HE": {
+      "k": 16,
+      "n": 17
+    },
+    "HP": {
+      "k": 15,
+      "n": 15
+    }
+  },
+  "ledger_ok": 50,
+  "metadata": {
+    "distinct_inputs": 50,
+    "metadata_patterns": 1,
+    "pair_exchanges": 25,
+    "passed": true
+  }
+}

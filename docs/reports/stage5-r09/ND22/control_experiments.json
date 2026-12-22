@@ -1,0 +1,289 @@
+{
+  "contrasts": "Unified minus arm. Descriptive paired bootstrap one-sided limits.",
+  "design": {
+    "e_first_blind": {
+      "eligible": 50,
+      "functional": 50,
+      "mean_error": 0.12273713424769425
+    },
+    "e_first_feedback": {
+      "eligible": 50,
+      "functional": 50,
+      "mean_error": 0.11735273079742291
+    },
+    "feedback": {
+      "eligible": 50,
+      "functional": 50,
+      "mean_error": 0.11488912712376889
+    },
+    "fixed": {
+      "eligible": 50,
+      "functional": 50,
+      "mean_error": 0.039143364319249196
+    },
+    "none": {
+      "eligible": 0,
+      "functional": 50,
+      "mean_error": 0.23562858638746992
+    },
+    "one_shot": {
+      "eligible": 50,
+      "functional": 50,
+      "mean_error": 0.1225409446640338
+    },
+    "random": {
+      "eligible": 50,
+      "functional": 50,
+      "mean_error": 0.07295090458592986
+    }
+  },
+  "differences": {
+    "baseline_choice": {
+      "losses": 45,
+      "lower95": -0.10400001419998647,
+      "mean_improvement": -0.0833975803447846,
+      "ties": 0,
+      "upper95": -0.06161347466662557,
+      "wins": 5
+    },
+    "extra_data": {
+      "losses": 1,
+      "lower95": 0.1362031276586686,
+      "mean_improvement": 0.16267768180154007,
+      "ties": 0,
+      "upper95": 0.1906458216490667,
+      "wins": 49
+    },
+    "fixed_first": {
+      "losses": 11,
+      "lower95": -0.0008947122573801099,
+      "mean_improvement": 0.005384403450271349,
+      "ties": 28,
+      "upper95": 0.012647562676263312,
+      "wins": 11
+    },
+    "fixed_vs_random": {
+      "losses": 10,
+      "lower95": 0.016244982968544888,
+      "mean_improvement": 0.033807540266680675,
+      "ties": 10,
+      "upper95": 0.05115638343055551,
+      "wins": 30
+    },
+    "primary": {
+      "losses": 11,
+      "lower95": -2.118140691906414e-05,
+      "mean_improvement": 0.007651817540264907,
+      "ties": 28,
+      "upper95": 0.016438865030956634,
+      "wins": 11
+    }
+  },
+  "differences_definition": "Baseline error minus alternative error per frozen design.",
+  "metadata": {
+    "active_1": {
+      "distinct_inputs": 150,
+      "metadata_patterns": 1,
+      "pair_exchanges": 75,
+      "passed": true
+    },
+    "active_2": {
+      "distinct_inputs": 150,
+      "metadata_patterns": 1,
+      "pair_exchanges": 75,
+      "passed": true
+    },
+    "direct_1": {
+      "distinct_inputs": 150,
+      "metadata_patterns": 1,
+      "pair_exchanges": 75,
+      "passed": true
+    },
+    "direct_2": {
+      "distinct_inputs": 150,
+      "metadata_patterns": 1,
+      "pair_exchanges": 75,
+      "passed": true
+    }
+  },
+  "strata": {
+    "H0_active": {
+      "contrasts": {
+        "always_pv": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "both": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "oracle": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "refit": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "sign": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "wrong": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "zero": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        }
+      },
+      "controls": {
+        "always_pv": {
+          "degraded": 50,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "both": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 0
+        },
+        "oracle": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "refit": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "unified": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "wrong": {
+          "degraded": 50,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "zero": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        }
+      }
+    },
+    "H0_direct": {
+      "contrasts": {
+        "always_pv": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "both": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "oracle": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "refit": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "sign": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "wrong": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "zero": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        }
+      },
+      "controls": {
+        "always_pv": {
+          "degraded": 50,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "both": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 0
+        },
+        "oracle": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "refit": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "unified": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "wrong": {
+          "degraded": 50,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "zero": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        }
+      }
+    }
+  }
+}

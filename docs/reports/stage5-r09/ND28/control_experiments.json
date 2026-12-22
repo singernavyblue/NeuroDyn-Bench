@@ -1,0 +1,565 @@
+{
+  "contrasts": "Unified minus arm. Descriptive paired bootstrap one-sided limits.",
+  "metadata": {
+    "active_1": {
+      "distinct_inputs": 150,
+      "metadata_patterns": 1,
+      "pair_exchanges": 75,
+      "passed": true
+    },
+    "active_2": {
+      "distinct_inputs": 150,
+      "metadata_patterns": 1,
+      "pair_exchanges": 75,
+      "passed": true
+    },
+    "direct_1": {
+      "distinct_inputs": 150,
+      "metadata_patterns": 1,
+      "pair_exchanges": 75,
+      "passed": true
+    },
+    "direct_2": {
+      "distinct_inputs": 150,
+      "metadata_patterns": 1,
+      "pair_exchanges": 75,
+      "passed": true
+    }
+  },
+  "strata": {
+    "H0_active": {
+      "contrasts": {
+        "always_pv": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "both": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "oracle": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "refit": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "sign": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "wrong": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "zero": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        }
+      },
+      "controls": {
+        "always_pv": {
+          "degraded": 50,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "both": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 0
+        },
+        "oracle": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "refit": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "unified": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "wrong": {
+          "degraded": 50,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "zero": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        }
+      }
+    },
+    "H0_direct": {
+      "contrasts": {
+        "always_pv": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "both": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "oracle": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "refit": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "sign": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "wrong": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "zero": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        }
+      },
+      "controls": {
+        "always_pv": {
+          "degraded": 50,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "both": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 0
+        },
+        "oracle": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "refit": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "unified": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        },
+        "wrong": {
+          "degraded": 50,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "zero": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 50,
+          "rescued": 0
+        }
+      }
+    },
+    "HE_active": {
+      "contrasts": {
+        "always_pv": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "both": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "oracle": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "refit": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "sign": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "wrong": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "zero": {
+          "lower95": 0.02,
+          "mean_improvement": 0.08,
+          "upper95": 0.14
+        }
+      },
+      "controls": {
+        "always_pv": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "both": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "oracle": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "refit": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 0,
+          "rescued": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "unified": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "wrong": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "zero": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 46,
+          "rescued": 46
+        }
+      }
+    },
+    "HE_direct": {
+      "contrasts": {
+        "always_pv": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "both": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "oracle": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "refit": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "sign": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "wrong": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "zero": {
+          "lower95": 0.02,
+          "mean_improvement": 0.08,
+          "upper95": 0.14
+        }
+      },
+      "controls": {
+        "always_pv": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "both": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "oracle": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "refit": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 0,
+          "rescued": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "unified": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "wrong": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "zero": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 46,
+          "rescued": 46
+        }
+      }
+    },
+    "HP_active": {
+      "contrasts": {
+        "always_pv": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "both": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "oracle": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "refit": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "sign": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "wrong": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "zero": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        }
+      },
+      "controls": {
+        "always_pv": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "both": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "oracle": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "refit": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 0,
+          "rescued": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "unified": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "wrong": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "zero": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        }
+      }
+    },
+    "HP_direct": {
+      "contrasts": {
+        "always_pv": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "both": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "oracle": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "refit": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "sign": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        },
+        "wrong": {
+          "lower95": 1,
+          "mean_improvement": 1,
+          "upper95": 1
+        },
+        "zero": {
+          "lower95": 0,
+          "mean_improvement": 0,
+          "upper95": 0
+        }
+      },
+      "controls": {
+        "always_pv": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "both": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "oracle": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "refit": {
+          "degraded": 0,
+          "extend": 0,
+          "functional": 0,
+          "rescued": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "unified": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        },
+        "wrong": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 0,
+          "rescued": 0
+        },
+        "zero": {
+          "degraded": 0,
+          "extend": 50,
+          "functional": 50,
+          "rescued": 50
+        }
+      }
+    }
+  }
+}

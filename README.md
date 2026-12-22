@@ -8,7 +8,7 @@
 
 Stage 0、1 已完成。[Gate 0 开发复核](docs/reports/f3_gate0.md)通过。[Stage 2 示例题复核](docs/reports/f3_stage2.md)覆盖计费、容器隔离和冻结复算。[Stage 3 首轮认证](docs/reports/f3_stage3.md)已完成，ND01、ND09 的公开参考程序各通过 50/50。ND09 有一个系统未进入评分。[Stage 4 开发对照](docs/reports/f3_stage4.md)已完成，ND22 的反馈收益未达标，ND28 的免费规则能判断生成标签。[P07 修题](docs/reports/f3_p07.md)后，包含 PV 的跨群体版本在开发集通过预测相容性复核，特定机理与参数唯一性仍冻结。进度与待办见[进度记录](docs/reports/f3_pilot_status.md)。[预注册方案](docs/f3_gate0.md)包含方程、抽样域、文献锚点和退回条件。
 
-**[Stage 5 独立认证](docs/reports/f3_certification.md)已完成，整批暂缓。** ND01、ND09、ND28 通过。ND22 有一个系统的两种合法补测尚未验证原结构共同解。详见[冻结预案](docs/f3_stage5.md)。运行 `uv run --frozen python scripts/check_stage5_public.py` 可检查公开统计。未生成 test，未开展真实模型试跑。
+**[Stage 5 新一轮独立认证](docs/reports/f3_certification_r09.md)四题通过。** P08 修复后 ND22 的原结构检查达到 400/400。ND09 在保留系统上达到 49/50。结论限于所测合成任务，详见[验收预案](docs/f3_stage5.md)和[旧版暂缓记录](docs/reports/f3_certification.md)。运行 `uv run --frozen python scripts/check_stage5_public.py --root docs/reports/stage5-r09` 可核对本轮统计。未生成 test，未开展真实模型试跑。
 
 - [ND01](docs/task_cards/ND01.md) 实现三群体动力学
 - [ND09](docs/task_cards/ND09.md) 定位四类动力学区域

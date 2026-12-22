@@ -1,0 +1,8 @@
+{
+  "max_crosscheck_hz": 0.0012507896228299842,
+  "mechanism": "insufficient_evidence",
+  "parameters": "insufficient_evidence",
+  "prediction": "no_conflict_under_search",
+  "scope": "finite search or paired numerical verification only",
+  "template": "ND09"
+}

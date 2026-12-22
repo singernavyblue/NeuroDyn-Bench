@@ -1,0 +1,74 @@
+{
+  "source": "20be15d",
+  "stage": "development",
+  "task": "ND22",
+  "design": "100 paired H0 systems, all 8 legal pairs",
+  "within_one_definition": "For every scalar target the span fits inside one minimum tolerance in the finite candidate search.",
+  "prior": {
+    "systems": 100,
+    "pairs": 800,
+    "before": 798,
+    "after": 798,
+    "reference": 762,
+    "disjoint": 0,
+    "hull_errors": 0,
+    "within_one": 676,
+    "max_span": 1.769011623972882,
+    "affected": 1
+  },
+  "stronger_E": {
+    "systems": 100,
+    "pairs": 800,
+    "before": 800,
+    "after": 800,
+    "reference": 795,
+    "disjoint": 0,
+    "hull_errors": 0,
+    "within_one": 723,
+    "max_span": 1.4641801725892296,
+    "affected": 0
+  },
+  "fine": {
+    "systems": 100,
+    "pairs": 800,
+    "before": 800,
+    "after": 800,
+    "reference": 800,
+    "disjoint": 0,
+    "hull_errors": 0,
+    "within_one": 800,
+    "max_span": 0.9901014662645494,
+    "affected": 0
+  },
+  "validation_source": "f05f396",
+  "validation_independent": 250,
+  "validation": {
+    "H0": {
+      "n": 1200,
+      "within_one": 1200,
+      "max_span": 0.9898031890347908,
+      "valid": 1200,
+      "original": 1200,
+      "reference": 1200,
+      "missed": 0
+    },
+    "HP": {
+      "n": 400,
+      "within_one": 400,
+      "max_span": 0.472364810061535,
+      "valid": 400,
+      "original": 0,
+      "reference": 400,
+      "missed": 0
+    },
+    "HE": {
+      "n": 400,
+      "within_one": 400,
+      "max_span": 0.5443363237581345,
+      "valid": 400,
+      "original": 0,
+      "reference": 400,
+      "missed": 0
+    }
+  }
+}
