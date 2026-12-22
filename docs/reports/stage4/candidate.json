@@ -1,0 +1,201 @@
+{
+  "H0_active": {
+    "block": 8,
+    "combined": 8,
+    "extend": 0,
+    "final": 8,
+    "gate": {
+      "ambiguous": 1,
+      "bands": {
+        "overlap": 1,
+        "within_one": 159
+      },
+      "blind_feasible": {
+        "H0": 8,
+        "H_both": 8
+      },
+      "common": 8,
+      "fields": {},
+      "mechanism": {
+        "counterexample_found": 8
+      },
+      "min_compatible": 92,
+      "n": 8,
+      "parameters": {
+        "counterexample_found": 8
+      },
+      "prediction": {
+        "no_conflict_under_search": 8
+      }
+    },
+    "original": 8,
+    "public": 8
+  },
+  "H0_direct": {
+    "block": 8,
+    "combined": 8,
+    "extend": 0,
+    "final": 8,
+    "gate": {
+      "ambiguous": 0,
+      "bands": {
+        "within_one": 160
+      },
+      "blind_feasible": {
+        "H0": 8,
+        "H_both": 8
+      },
+      "common": 8,
+      "fields": {},
+      "mechanism": {
+        "counterexample_found": 8
+      },
+      "min_compatible": 104,
+      "n": 8,
+      "parameters": {
+        "counterexample_found": 8
+      },
+      "prediction": {
+        "no_conflict_under_search": 8
+      }
+    },
+    "original": 8,
+    "public": 8
+  },
+  "HE_active": {
+    "block": 8,
+    "combined": 8,
+    "extend": 8,
+    "final": 8,
+    "gate": {
+      "ambiguous": 8,
+      "bands": {
+        "disjoint": 1,
+        "overlap": 15,
+        "within_one": 144
+      },
+      "blind_feasible": {
+        "HE": 8,
+        "H_both": 8
+      },
+      "common": 7,
+      "fields": {
+        "gain": 1
+      },
+      "mechanism": {
+        "counterexample_found": 8
+      },
+      "min_compatible": 78,
+      "n": 8,
+      "parameters": {
+        "counterexample_found": 8
+      },
+      "prediction": {
+        "counterexample_found": 1,
+        "no_conflict_under_search": 7
+      }
+    },
+    "original": 0,
+    "public": 8
+  },
+  "HE_direct": {
+    "block": 8,
+    "combined": 8,
+    "extend": 8,
+    "final": 8,
+    "gate": {
+      "ambiguous": 0,
+      "bands": {
+        "within_one": 160
+      },
+      "blind_feasible": {
+        "HE": 8,
+        "H_both": 8
+      },
+      "common": 8,
+      "fields": {},
+      "mechanism": {
+        "counterexample_found": 8
+      },
+      "min_compatible": 86,
+      "n": 8,
+      "parameters": {
+        "counterexample_found": 8
+      },
+      "prediction": {
+        "no_conflict_under_search": 8
+      }
+    },
+    "original": 0,
+    "public": 8
+  },
+  "HP_active": {
+    "block": 8,
+    "combined": 8,
+    "extend": 8,
+    "final": 8,
+    "gate": {
+      "ambiguous": 0,
+      "bands": {
+        "within_one": 160
+      },
+      "blind_feasible": {
+        "HP": 8,
+        "H_both": 8
+      },
+      "common": 8,
+      "fields": {},
+      "mechanism": {
+        "counterexample_found": 8
+      },
+      "min_compatible": 95,
+      "n": 8,
+      "parameters": {
+        "counterexample_found": 8
+      },
+      "prediction": {
+        "no_conflict_under_search": 8
+      }
+    },
+    "original": 0,
+    "public": 8
+  },
+  "HP_direct": {
+    "block": 8,
+    "combined": 8,
+    "extend": 8,
+    "final": 8,
+    "gate": {
+      "ambiguous": 0,
+      "bands": {
+        "within_one": 160
+      },
+      "blind_feasible": {
+        "HP": 8,
+        "H_both": 8
+      },
+      "common": 8,
+      "fields": {},
+      "mechanism": {
+        "counterexample_found": 8
+      },
+      "min_compatible": 49,
+      "n": 8,
+      "parameters": {
+        "counterexample_found": 8
+      },
+      "prediction": {
+        "no_conflict_under_search": 8
+      }
+    },
+    "original": 0,
+    "public": 8
+  },
+  "contexts": 48,
+  "git": "05afde718d7cd2cdf8f9788a4beb8bbf3f80cadc",
+  "image": "sha256:2323a2ca38fd6cb3febaa628b8b85a22667f1b4731efc332faac598613aded09",
+  "n": 24,
+  "repeats": 1,
+  "solver": "ef3144428eb3e59c79ffd884fcd39528105a2b5fb957126f65ce5b69ea02f4d5",
+  "split": "dev"
+}

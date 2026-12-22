@@ -6,7 +6,7 @@
 
 ## F3 试点
 
-Stage 0、1 已完成。[Gate 0 开发复核](docs/reports/f3_gate0.md)通过。[Stage 2 示例题复核](docs/reports/f3_stage2.md)覆盖计费、容器隔离和冻结复算。[Stage 3 首轮认证](docs/reports/f3_stage3.md)已完成，ND01、ND09 的公开参考程序各通过 50/50。ND09 有一个系统未进入评分。ND22、ND28 尚未认证。进度与待办见[进度记录](docs/reports/f3_pilot_status.md)。[预注册方案](docs/f3_gate0.md)包含方程、抽样域、文献锚点和退回条件。
+Stage 0、1 已完成。[Gate 0 开发复核](docs/reports/f3_gate0.md)通过。[Stage 2 示例题复核](docs/reports/f3_stage2.md)覆盖计费、容器隔离和冻结复算。[Stage 3 首轮认证](docs/reports/f3_stage3.md)已完成，ND01、ND09 的公开参考程序各通过 50/50。ND09 有一个系统未进入评分。[Stage 4 开发对照](docs/reports/f3_stage4.md)已完成，ND22 的反馈收益未达标，ND28 的免费规则能判断生成标签。高精度候选版仍有预测反例，暂停相关评分和联合认证。进度与待办见[进度记录](docs/reports/f3_pilot_status.md)。[预注册方案](docs/f3_gate0.md)包含方程、抽样域、文献锚点和退回条件。
 
 - [ND01](docs/task_cards/ND01.md) 实现三群体动力学
 - [ND09](docs/task_cards/ND09.md) 定位四类动力学区域

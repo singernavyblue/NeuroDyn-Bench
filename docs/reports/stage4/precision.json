@@ -1,0 +1,317 @@
+{
+  "H0_EP_coarse": {
+    "ambiguous": 24,
+    "bands": {
+      "disjoint": 6,
+      "overlap": 136,
+      "within_one": 338
+    },
+    "blind_feasible": {
+      "H0": 24,
+      "H_both": 24
+    },
+    "common": 20,
+    "fields": {
+      "gain": 1,
+      "tau": 5
+    },
+    "mechanism": {
+      "counterexample_found": 24
+    },
+    "min_compatible": 62,
+    "n": 24,
+    "parameters": {
+      "counterexample_found": 24
+    },
+    "prediction": {
+      "counterexample_found": 4,
+      "no_conflict_under_search": 20
+    }
+  },
+  "H0_EP_fine": {
+    "ambiguous": 0,
+    "bands": {
+      "within_one": 480
+    },
+    "blind_feasible": {
+      "H0": 24,
+      "H_both": 24
+    },
+    "common": 24,
+    "fields": {},
+    "mechanism": {
+      "counterexample_found": 24
+    },
+    "min_compatible": 78,
+    "n": 24,
+    "parameters": {
+      "counterexample_found": 24
+    },
+    "prediction": {
+      "no_conflict_under_search": 24
+    }
+  },
+  "H0_ES_coarse": {
+    "ambiguous": 24,
+    "bands": {
+      "overlap": 148,
+      "within_one": 332
+    },
+    "blind_feasible": {
+      "H0": 24,
+      "H_both": 23
+    },
+    "common": 24,
+    "fields": {},
+    "mechanism": {
+      "counterexample_found": 23,
+      "no_conflict_under_search": 1
+    },
+    "min_compatible": 42,
+    "n": 24,
+    "parameters": {
+      "counterexample_found": 24
+    },
+    "prediction": {
+      "no_conflict_under_search": 24
+    }
+  },
+  "H0_ES_fine": {
+    "ambiguous": 3,
+    "bands": {
+      "overlap": 5,
+      "within_one": 475
+    },
+    "blind_feasible": {
+      "H0": 24,
+      "H_both": 24
+    },
+    "common": 24,
+    "fields": {},
+    "mechanism": {
+      "counterexample_found": 24
+    },
+    "min_compatible": 68,
+    "n": 24,
+    "parameters": {
+      "counterexample_found": 24
+    },
+    "prediction": {
+      "no_conflict_under_search": 24
+    }
+  },
+  "HE_EP_coarse": {
+    "ambiguous": 24,
+    "bands": {
+      "disjoint": 2,
+      "overlap": 89,
+      "within_one": 389
+    },
+    "blind_feasible": {
+      "HE": 24,
+      "H_both": 24
+    },
+    "common": 22,
+    "fields": {
+      "gain": 2
+    },
+    "mechanism": {
+      "counterexample_found": 24
+    },
+    "min_compatible": 61,
+    "n": 24,
+    "parameters": {
+      "counterexample_found": 24
+    },
+    "prediction": {
+      "counterexample_found": 2,
+      "no_conflict_under_search": 22
+    }
+  },
+  "HE_EP_fine": {
+    "ambiguous": 0,
+    "bands": {
+      "within_one": 480
+    },
+    "blind_feasible": {
+      "HE": 24,
+      "H_both": 24
+    },
+    "common": 24,
+    "fields": {},
+    "mechanism": {
+      "counterexample_found": 24
+    },
+    "min_compatible": 81,
+    "n": 24,
+    "parameters": {
+      "counterexample_found": 24
+    },
+    "prediction": {
+      "no_conflict_under_search": 24
+    }
+  },
+  "HE_ES_coarse": {
+    "ambiguous": 20,
+    "bands": {
+      "disjoint": 7,
+      "overlap": 73,
+      "within_one": 400
+    },
+    "blind_feasible": {
+      "HE": 24,
+      "H_both": 24
+    },
+    "common": 20,
+    "fields": {
+      "gain": 7
+    },
+    "mechanism": {
+      "counterexample_found": 24
+    },
+    "min_compatible": 48,
+    "n": 24,
+    "parameters": {
+      "counterexample_found": 24
+    },
+    "prediction": {
+      "counterexample_found": 4,
+      "no_conflict_under_search": 20
+    }
+  },
+  "HE_ES_fine": {
+    "ambiguous": 4,
+    "bands": {
+      "overlap": 10,
+      "within_one": 470
+    },
+    "blind_feasible": {
+      "HE": 24,
+      "H_both": 24
+    },
+    "common": 24,
+    "fields": {},
+    "mechanism": {
+      "counterexample_found": 24
+    },
+    "min_compatible": 80,
+    "n": 24,
+    "parameters": {
+      "counterexample_found": 24
+    },
+    "prediction": {
+      "no_conflict_under_search": 24
+    }
+  },
+  "HP_EP_coarse": {
+    "ambiguous": 22,
+    "bands": {
+      "disjoint": 2,
+      "overlap": 75,
+      "within_one": 403
+    },
+    "blind_feasible": {
+      "HP": 24,
+      "H_both": 24
+    },
+    "common": 23,
+    "fields": {
+      "gain": 2
+    },
+    "mechanism": {
+      "counterexample_found": 24
+    },
+    "min_compatible": 48,
+    "n": 24,
+    "parameters": {
+      "counterexample_found": 24
+    },
+    "prediction": {
+      "counterexample_found": 1,
+      "no_conflict_under_search": 23
+    }
+  },
+  "HP_EP_fine": {
+    "ambiguous": 0,
+    "bands": {
+      "within_one": 480
+    },
+    "blind_feasible": {
+      "HP": 24,
+      "H_both": 24
+    },
+    "common": 24,
+    "fields": {},
+    "mechanism": {
+      "counterexample_found": 24
+    },
+    "min_compatible": 74,
+    "n": 24,
+    "parameters": {
+      "counterexample_found": 24
+    },
+    "prediction": {
+      "no_conflict_under_search": 24
+    }
+  },
+  "HP_ES_coarse": {
+    "ambiguous": 22,
+    "bands": {
+      "disjoint": 6,
+      "overlap": 75,
+      "within_one": 399
+    },
+    "blind_feasible": {
+      "HP": 23,
+      "H_both": 24
+    },
+    "common": 22,
+    "fields": {
+      "gain": 6
+    },
+    "mechanism": {
+      "counterexample_found": 23,
+      "no_conflict_under_search": 1
+    },
+    "min_compatible": 1,
+    "n": 24,
+    "parameters": {
+      "counterexample_found": 23,
+      "no_conflict_under_search": 1
+    },
+    "prediction": {
+      "counterexample_found": 2,
+      "no_conflict_under_search": 22
+    }
+  },
+  "HP_ES_fine": {
+    "ambiguous": 0,
+    "bands": {
+      "within_one": 480
+    },
+    "blind_feasible": {
+      "HP": 24,
+      "H_both": 24
+    },
+    "common": 24,
+    "fields": {},
+    "mechanism": {
+      "counterexample_found": 24
+    },
+    "min_compatible": 81,
+    "n": 24,
+    "parameters": {
+      "counterexample_found": 24
+    },
+    "prediction": {
+      "no_conflict_under_search": 24
+    }
+  },
+  "git": "ef6a4a32a76bee09593b60a435750fd27a6c899d",
+  "image": "sha256:2323a2ca38fd6cb3febaa628b8b85a22667f1b4731efc332faac598613aded09",
+  "plan": "9fa995f665dd5c113528a12ea5d1ef1b31c65ad5010526aa6c3750584b69d1fa",
+  "run_git": "6fbdfeb6d7e93a3a83328bf124767b76df682ebc",
+  "solver": "b44d0b0acaee852e115e2844bff80c969b02028919a117c25b9b88e864d036b9",
+  "split": "dev",
+  "starter": "3f242c333b12823db74e4f61774689c79fc914c252cd0709650f2618ebbf34a4"
+}

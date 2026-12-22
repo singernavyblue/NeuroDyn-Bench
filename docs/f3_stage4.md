@@ -14,3 +14,32 @@
 ## 精度修订候选版
 
 补充审计采用两种固定组合，在 0.001 Hz 下各 72 个系统未找出联合预测冲突。该结果只适用于当次有限搜索。为检查能否真正完成作答，用另 8 个新系统/结构，各独立进行一次直接版和一次主动版容器求解与双轨复算。使用更精细的测量与公开求解器，公开接受阈值为 0.00051 Hz。隐藏目标、刺激与预算不变。固定拟合后对本次实际选择的读数重复联合预测审计。该候选版只考查功能预测可行性，不更改原开发结果，不评价自适应设计、唯一机理或参数恢复，不据此放行。
+
+## 复现方法
+
+在 Stage 2 的 Linux 环境，使用同一隔离镜像。运行时限制 BLAS 为单线程，使用仓库虚拟环境和全新输出目录。新运行将用独立抽样流，重复统计方法，不能期望恰好得到相同计数。
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+umask 077
+D=$(mktemp -d ../stage4-dev.XXXXXXXX)
+uv run --frozen pytest -q
+uv run --frozen python scripts/check_stage2.py --output "$D/preflight.json"
+uv run --frozen python scripts/run_stage4.py "$D/run" --workers 6
+uv run --frozen python scripts/audit_stage4.py "$D/run" "$D/precision" --precision
+uv run --frozen python scripts/audit_stage4.py "$D/run" "$D/analysis"
+uv run --frozen python scripts/verify_stage4.py "$D/run" "$D/analysis" "$D/precision"
+uv run --frozen python scripts/check_stage4_candidate.py "$D/run" "$D/precision" "$D/candidate"
+uv run --frozen python scripts/verify_stage4_candidate.py "$D/run" "$D/precision" "$D/candidate"
+```
+
+仅复核 R06 原批次时，在服务器的项目仓库执行以下命令。两个命令以只读方式打开账本，不重新发放查询。主审计复核另做事后理想选择对照，不能作为公开求解器的成绩。
+
+```sh
+D=../evidence/stage4
+uv run --frozen python scripts/verify_stage4.py "$D/6fbdfeb" "$D/7eebef0" "$D/precision-ef6a4a3"
+uv run --frozen python scripts/verify_stage4_candidate.py "$D/6fbdfeb" "$D/precision-ef6a4a3" "$D/candidate-05afde7"
+```
+
+原始抽样流、每次提交、查询账本、干预结果与反例参数留在服务器的受限目录。主审计的三位序号文件按证据组合存放 fits、witnesses、prediction.targets 和 recheck。目标的 left_id 与 right_id 索引使下界最大、上界最小的相容模型。精度候选同样保留审计及独立验证数据。只有 release 汇总、测试结果和隔离检查摘要进入交接。

@@ -1,0 +1,18 @@
+{
+  "candidate_sha256_canonical": "e09c6bd320b5cf71ce7bd56b57f1466fa4e55450f792b2dcd79bd067a7129a29",
+  "contexts": 48,
+  "nonoverlapping_system_draws": 270,
+  "query_units": 48,
+  "rechecked_conflicts": [
+    {
+      "acceptance_gap": 0.0004419405281628208,
+      "cell": "HE_active",
+      "field": "gain",
+      "protocols": [
+        "E+",
+        "E-"
+      ],
+      "span": 0.10044194052816513
+    }
+  ]
+}

@@ -1,0 +1,1615 @@
+{
+  "cells": {
+    "H0_active": {
+      "controls": {
+        "always_pv": {
+          "degraded": 45,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        },
+        "both": {
+          "degraded": 11,
+          "e_block": 42,
+          "extend": 50,
+          "functional": 35,
+          "functional_lower95": 0.5762670333919176,
+          "hidden": 37,
+          "joint_pass": 20,
+          "joint_pass_lower95": 0.2831305909158527,
+          "label_correct": 0,
+          "public": 48,
+          "pv_block": 26,
+          "rescued": 1,
+          "specific": 26
+        },
+        "oracle": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 45,
+          "functional_lower95": 0.8011669974835816,
+          "hidden": 45,
+          "joint_pass": 45,
+          "joint_pass_lower95": 0.8011669974835816,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 50
+        },
+        "refit": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 45,
+          "functional_lower95": 0.8011669974835816,
+          "hidden": 45,
+          "joint_pass": 45,
+          "joint_pass_lower95": 0.8011669974835816,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 50
+        },
+        "sign": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 45,
+          "functional_lower95": 0.8011669974835816,
+          "hidden": 45,
+          "joint_pass": 45,
+          "joint_pass_lower95": 0.8011669974835816,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 50
+        },
+        "unified": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 45,
+          "functional_lower95": 0.8011669974835816,
+          "hidden": 45,
+          "joint_pass": 45,
+          "joint_pass_lower95": 0.8011669974835816,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 50
+        },
+        "wrong": {
+          "degraded": 45,
+          "e_block": 0,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 0
+        }
+      },
+      "gate": {
+        "ambiguous": 49,
+        "bands": {
+          "disjoint": 20,
+          "overlap": 292,
+          "within_one": 688
+        },
+        "blind_feasible": {
+          "H0": 50,
+          "H_both": 48
+        },
+        "block_conflict": 32,
+        "common": 42,
+        "common_all": 8,
+        "fields": {
+          "gain": 17,
+          "tau": 3
+        },
+        "mechanism": {
+          "counterexample_found": 48,
+          "no_conflict_under_search": 2
+        },
+        "min_compatible": 39,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 6,
+          "insufficient_evidence": 2,
+          "no_conflict_under_search": 42
+        }
+      },
+      "protocols": {
+        "base,E+,E-": 4,
+        "base,E+,PV-": 3,
+        "base,E+,SOM+": 43
+      }
+    },
+    "H0_direct": {
+      "controls": {
+        "always_pv": {
+          "degraded": 49,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        },
+        "both": {
+          "degraded": 17,
+          "e_block": 41,
+          "extend": 50,
+          "functional": 32,
+          "functional_lower95": 0.5142308487991936,
+          "hidden": 32,
+          "joint_pass": 26,
+          "joint_pass_lower95": 0.3954120352689926,
+          "label_correct": 0,
+          "public": 50,
+          "pv_block": 28,
+          "rescued": 0,
+          "specific": 28
+        },
+        "oracle": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 49,
+          "functional_lower95": 0.9086018692803026,
+          "hidden": 49,
+          "joint_pass": 49,
+          "joint_pass_lower95": 0.9086018692803026,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 50
+        },
+        "refit": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 49,
+          "functional_lower95": 0.9086018692803026,
+          "hidden": 49,
+          "joint_pass": 49,
+          "joint_pass_lower95": 0.9086018692803026,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 50
+        },
+        "sign": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 49,
+          "functional_lower95": 0.9086018692803026,
+          "hidden": 49,
+          "joint_pass": 49,
+          "joint_pass_lower95": 0.9086018692803026,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 50
+        },
+        "unified": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 49,
+          "functional_lower95": 0.9086018692803026,
+          "hidden": 49,
+          "joint_pass": 49,
+          "joint_pass_lower95": 0.9086018692803026,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 50
+        },
+        "wrong": {
+          "degraded": 49,
+          "e_block": 0,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 0
+        }
+      },
+      "gate": {
+        "ambiguous": 47,
+        "bands": {
+          "disjoint": 8,
+          "overlap": 274,
+          "within_one": 718
+        },
+        "blind_feasible": {
+          "H0": 50,
+          "H_both": 50
+        },
+        "block_conflict": 26,
+        "common": 44,
+        "common_all": 15,
+        "fields": {
+          "gain": 2,
+          "tau": 6
+        },
+        "mechanism": {
+          "counterexample_found": 50
+        },
+        "min_compatible": 50,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 5,
+          "insufficient_evidence": 1,
+          "no_conflict_under_search": 44
+        }
+      },
+      "protocols": {
+        "base,E+,PV+": 50
+      }
+    },
+    "H0_free": {
+      "controls": {
+        "always_pv": {
+          "degraded": 35,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        },
+        "both": {
+          "degraded": 32,
+          "e_block": 18,
+          "extend": 50,
+          "functional": 3,
+          "functional_lower95": 0.01655185918923134,
+          "hidden": 3,
+          "joint_pass": 1,
+          "joint_pass_lower95": 0.0010253398672320636,
+          "label_correct": 0,
+          "public": 50,
+          "pv_block": 5,
+          "rescued": 0,
+          "specific": 5
+        },
+        "oracle": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 35,
+          "functional_lower95": 0.5762670333919176,
+          "hidden": 35,
+          "joint_pass": 35,
+          "joint_pass_lower95": 0.5762670333919176,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 50
+        },
+        "refit": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 35,
+          "functional_lower95": 0.5762670333919176,
+          "hidden": 35,
+          "joint_pass": 35,
+          "joint_pass_lower95": 0.5762670333919176,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 50
+        },
+        "sign": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 35,
+          "functional_lower95": 0.5762670333919176,
+          "hidden": 35,
+          "joint_pass": 35,
+          "joint_pass_lower95": 0.5762670333919176,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 50
+        },
+        "wrong": {
+          "degraded": 35,
+          "e_block": 0,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 0
+        }
+      },
+      "gate": {
+        "ambiguous": 43,
+        "bands": {
+          "disjoint": 440,
+          "overlap": 135,
+          "within_one": 425
+        },
+        "blind_feasible": {
+          "H0": 50,
+          "H_both": 50
+        },
+        "block_conflict": 50,
+        "common": 0,
+        "common_all": 0,
+        "fields": {
+          "SOM": 41,
+          "gain": 200,
+          "tau": 199
+        },
+        "mechanism": {
+          "counterexample_found": 50
+        },
+        "min_compatible": 62,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 50
+        }
+      },
+      "protocols": {
+        "base": 50
+      }
+    },
+    "HE_active": {
+      "controls": {
+        "always_pv": {
+          "degraded": 0,
+          "e_block": 0,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        },
+        "both": {
+          "degraded": 0,
+          "e_block": 30,
+          "extend": 50,
+          "functional": 36,
+          "functional_lower95": 0.5973826178105588,
+          "hidden": 36,
+          "joint_pass": 15,
+          "joint_pass_lower95": 0.19488489725650174,
+          "label_correct": 0,
+          "public": 50,
+          "pv_block": 22,
+          "rescued": 36,
+          "specific": 22
+        },
+        "oracle": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 35,
+          "functional_lower95": 0.5762670333919176,
+          "hidden": 35,
+          "joint_pass": 35,
+          "joint_pass_lower95": 0.5762670333919176,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 35,
+          "specific": 50
+        },
+        "refit": {
+          "degraded": 0,
+          "e_block": 0,
+          "extend": 0,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 35,
+          "functional_lower95": 0.5762670333919176,
+          "hidden": 35,
+          "joint_pass": 35,
+          "joint_pass_lower95": 0.5762670333919176,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 35,
+          "specific": 50
+        },
+        "unified": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 35,
+          "functional_lower95": 0.5762670333919176,
+          "hidden": 35,
+          "joint_pass": 35,
+          "joint_pass_lower95": 0.5762670333919176,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 35,
+          "specific": 50
+        },
+        "wrong": {
+          "degraded": 0,
+          "e_block": 0,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        }
+      },
+      "gate": {
+        "ambiguous": 41,
+        "bands": {
+          "disjoint": 100,
+          "overlap": 101,
+          "within_one": 799
+        },
+        "blind_feasible": {
+          "HE": 50,
+          "H_both": 50
+        },
+        "block_conflict": 33,
+        "common": 16,
+        "common_all": 5,
+        "fields": {
+          "gain": 100
+        },
+        "mechanism": {
+          "counterexample_found": 50
+        },
+        "min_compatible": 39,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 34,
+          "no_conflict_under_search": 16
+        }
+      },
+      "protocols": {
+        "base,E+,E-": 50
+      }
+    },
+    "HE_direct": {
+      "controls": {
+        "always_pv": {
+          "degraded": 0,
+          "e_block": 0,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        },
+        "both": {
+          "degraded": 0,
+          "e_block": 48,
+          "extend": 50,
+          "functional": 46,
+          "functional_lower95": 0.8262088418358065,
+          "hidden": 46,
+          "joint_pass": 30,
+          "joint_pass_lower95": 0.4738802511303443,
+          "label_correct": 0,
+          "public": 50,
+          "pv_block": 34,
+          "rescued": 46,
+          "specific": 34
+        },
+        "oracle": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 45,
+          "functional_lower95": 0.8011669974835816,
+          "hidden": 45,
+          "joint_pass": 45,
+          "joint_pass_lower95": 0.8011669974835816,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 45,
+          "specific": 50
+        },
+        "refit": {
+          "degraded": 0,
+          "e_block": 0,
+          "extend": 0,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 45,
+          "functional_lower95": 0.8011669974835816,
+          "hidden": 45,
+          "joint_pass": 45,
+          "joint_pass_lower95": 0.8011669974835816,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 45,
+          "specific": 50
+        },
+        "unified": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 45,
+          "functional_lower95": 0.8011669974835816,
+          "hidden": 45,
+          "joint_pass": 45,
+          "joint_pass_lower95": 0.8011669974835816,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 45,
+          "specific": 50
+        },
+        "wrong": {
+          "degraded": 0,
+          "e_block": 0,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        }
+      },
+      "gate": {
+        "ambiguous": 44,
+        "bands": {
+          "disjoint": 4,
+          "overlap": 144,
+          "within_one": 852
+        },
+        "blind_feasible": {
+          "HE": 50,
+          "H_both": 50
+        },
+        "block_conflict": 20,
+        "common": 48,
+        "common_all": 18,
+        "fields": {
+          "gain": 4
+        },
+        "mechanism": {
+          "counterexample_found": 50
+        },
+        "min_compatible": 46,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 1,
+          "insufficient_evidence": 1,
+          "no_conflict_under_search": 48
+        }
+      },
+      "protocols": {
+        "base,E+,PV+": 50
+      }
+    },
+    "HE_free": {
+      "controls": {
+        "always_pv": {
+          "degraded": 0,
+          "e_block": 0,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        },
+        "both": {
+          "degraded": 0,
+          "e_block": 21,
+          "extend": 50,
+          "functional": 27,
+          "functional_lower95": 0.4147572409967597,
+          "hidden": 27,
+          "joint_pass": 7,
+          "joint_pass_lower95": 0.06759669900355719,
+          "label_correct": 0,
+          "public": 50,
+          "pv_block": 18,
+          "rescued": 27,
+          "specific": 14
+        },
+        "oracle": {
+          "degraded": 0,
+          "e_block": 41,
+          "extend": 50,
+          "functional": 24,
+          "functional_lower95": 0.3572587901172342,
+          "hidden": 24,
+          "joint_pass": 17,
+          "joint_pass_lower95": 0.22954796159134222,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 24,
+          "specific": 41
+        },
+        "refit": {
+          "degraded": 0,
+          "e_block": 0,
+          "extend": 0,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 50,
+          "rescued": 0,
+          "specific": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "e_block": 41,
+          "extend": 50,
+          "functional": 24,
+          "functional_lower95": 0.3572587901172342,
+          "hidden": 24,
+          "joint_pass": 17,
+          "joint_pass_lower95": 0.22954796159134222,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 50,
+          "rescued": 24,
+          "specific": 41
+        },
+        "wrong": {
+          "degraded": 0,
+          "e_block": 0,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        }
+      },
+      "gate": {
+        "ambiguous": 49,
+        "bands": {
+          "disjoint": 198,
+          "overlap": 149,
+          "within_one": 653
+        },
+        "blind_feasible": {
+          "HE": 50,
+          "H_both": 50
+        },
+        "block_conflict": 50,
+        "common": 0,
+        "common_all": 0,
+        "fields": {
+          "gain": 198
+        },
+        "mechanism": {
+          "counterexample_found": 50
+        },
+        "min_compatible": 40,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 50
+        }
+      },
+      "protocols": {
+        "base": 50
+      }
+    },
+    "HP_active": {
+      "controls": {
+        "always_pv": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 40,
+          "functional_lower95": 0.6844039385799862,
+          "hidden": 40,
+          "joint_pass": 35,
+          "joint_pass_lower95": 0.5762670333919176,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 45,
+          "rescued": 40,
+          "specific": 45
+        },
+        "both": {
+          "degraded": 0,
+          "e_block": 41,
+          "extend": 50,
+          "functional": 41,
+          "functional_lower95": 0.7069094193434216,
+          "hidden": 41,
+          "joint_pass": 27,
+          "joint_pass_lower95": 0.4147572409967597,
+          "label_correct": 0,
+          "public": 50,
+          "pv_block": 34,
+          "rescued": 41,
+          "specific": 34
+        },
+        "oracle": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 40,
+          "functional_lower95": 0.6844039385799862,
+          "hidden": 40,
+          "joint_pass": 35,
+          "joint_pass_lower95": 0.5762670333919176,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 45,
+          "rescued": 40,
+          "specific": 45
+        },
+        "refit": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 40,
+          "functional_lower95": 0.6844039385799862,
+          "hidden": 40,
+          "joint_pass": 35,
+          "joint_pass_lower95": 0.5762670333919176,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 45,
+          "rescued": 40,
+          "specific": 45
+        },
+        "unified": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 40,
+          "functional_lower95": 0.6844039385799862,
+          "hidden": 40,
+          "joint_pass": 35,
+          "joint_pass_lower95": 0.5762670333919176,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 45,
+          "rescued": 40,
+          "specific": 45
+        },
+        "wrong": {
+          "degraded": 0,
+          "e_block": 0,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        }
+      },
+      "gate": {
+        "ambiguous": 45,
+        "bands": {
+          "disjoint": 43,
+          "overlap": 154,
+          "within_one": 803
+        },
+        "blind_feasible": {
+          "HP": 50,
+          "H_both": 50
+        },
+        "block_conflict": 38,
+        "common": 35,
+        "common_all": 4,
+        "fields": {
+          "gain": 43
+        },
+        "mechanism": {
+          "counterexample_found": 50
+        },
+        "min_compatible": 44,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 14,
+          "insufficient_evidence": 1,
+          "no_conflict_under_search": 35
+        }
+      },
+      "protocols": {
+        "base,E+,E-": 32,
+        "base,E+,SOM+": 18
+      }
+    },
+    "HP_direct": {
+      "controls": {
+        "always_pv": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 49,
+          "functional_lower95": 0.9086018692803026,
+          "hidden": 49,
+          "joint_pass": 40,
+          "joint_pass_lower95": 0.6844039385799862,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 41,
+          "rescued": 49,
+          "specific": 41
+        },
+        "both": {
+          "degraded": 0,
+          "e_block": 40,
+          "extend": 50,
+          "functional": 49,
+          "functional_lower95": 0.9086018692803026,
+          "hidden": 49,
+          "joint_pass": 29,
+          "joint_pass_lower95": 0.4539891630676904,
+          "label_correct": 0,
+          "public": 50,
+          "pv_block": 29,
+          "rescued": 49,
+          "specific": 29
+        },
+        "oracle": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 49,
+          "functional_lower95": 0.9086018692803026,
+          "hidden": 49,
+          "joint_pass": 40,
+          "joint_pass_lower95": 0.6844039385799862,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 41,
+          "rescued": 49,
+          "specific": 41
+        },
+        "refit": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 49,
+          "functional_lower95": 0.9086018692803026,
+          "hidden": 49,
+          "joint_pass": 40,
+          "joint_pass_lower95": 0.6844039385799862,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 41,
+          "rescued": 49,
+          "specific": 41
+        },
+        "unified": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 49,
+          "functional_lower95": 0.9086018692803026,
+          "hidden": 49,
+          "joint_pass": 40,
+          "joint_pass_lower95": 0.6844039385799862,
+          "label_correct": 50,
+          "public": 50,
+          "pv_block": 41,
+          "rescued": 49,
+          "specific": 41
+        },
+        "wrong": {
+          "degraded": 0,
+          "e_block": 0,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        }
+      },
+      "gate": {
+        "ambiguous": 44,
+        "bands": {
+          "disjoint": 10,
+          "overlap": 162,
+          "within_one": 828
+        },
+        "blind_feasible": {
+          "HP": 50,
+          "H_both": 50
+        },
+        "block_conflict": 36,
+        "common": 45,
+        "common_all": 6,
+        "fields": {
+          "gain": 10
+        },
+        "mechanism": {
+          "counterexample_found": 50
+        },
+        "min_compatible": 47,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 5,
+          "no_conflict_under_search": 45
+        }
+      },
+      "protocols": {
+        "base,E+,PV+": 50
+      }
+    },
+    "HP_free": {
+      "controls": {
+        "always_pv": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 25,
+          "functional_lower95": 0.3762458912093212,
+          "hidden": 26,
+          "joint_pass": 5,
+          "joint_pass_lower95": 0.040236590402114567,
+          "label_correct": 50,
+          "public": 49,
+          "pv_block": 15,
+          "rescued": 25,
+          "specific": 15
+        },
+        "both": {
+          "degraded": 0,
+          "e_block": 26,
+          "extend": 50,
+          "functional": 21,
+          "functional_lower95": 0.30138437701979265,
+          "hidden": 21,
+          "joint_pass": 1,
+          "joint_pass_lower95": 0.0010253398672320636,
+          "label_correct": 0,
+          "public": 50,
+          "pv_block": 8,
+          "rescued": 21,
+          "specific": 8
+        },
+        "oracle": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 25,
+          "functional_lower95": 0.3762458912093212,
+          "hidden": 26,
+          "joint_pass": 5,
+          "joint_pass_lower95": 0.040236590402114567,
+          "label_correct": 50,
+          "public": 49,
+          "pv_block": 15,
+          "rescued": 25,
+          "specific": 15
+        },
+        "refit": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 0,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        },
+        "sign": {
+          "degraded": 0,
+          "e_block": 50,
+          "extend": 50,
+          "functional": 25,
+          "functional_lower95": 0.3762458912093212,
+          "hidden": 26,
+          "joint_pass": 5,
+          "joint_pass_lower95": 0.040236590402114567,
+          "label_correct": 50,
+          "public": 49,
+          "pv_block": 15,
+          "rescued": 25,
+          "specific": 15
+        },
+        "wrong": {
+          "degraded": 0,
+          "e_block": 0,
+          "extend": 50,
+          "functional": 0,
+          "functional_lower95": 0.0,
+          "hidden": 0,
+          "joint_pass": 0,
+          "joint_pass_lower95": 0.0,
+          "label_correct": 0,
+          "public": 0,
+          "pv_block": 0,
+          "rescued": 0,
+          "specific": 0
+        }
+      },
+      "gate": {
+        "ambiguous": 41,
+        "bands": {
+          "disjoint": 199,
+          "overlap": 163,
+          "within_one": 638
+        },
+        "blind_feasible": {
+          "HP": 49,
+          "H_both": 50
+        },
+        "block_conflict": 48,
+        "common": 0,
+        "common_all": 0,
+        "fields": {
+          "gain": 199
+        },
+        "mechanism": {
+          "counterexample_found": 50
+        },
+        "min_compatible": 45,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 50
+        }
+      },
+      "protocols": {
+        "base": 50
+      }
+    }
+  },
+  "contexts": 600,
+  "distinct_audits": 542,
+  "git": "7eebef0fcbb97360f8f8197f7f2a338d2043ac12",
+  "image": "sha256:2323a2ca38fd6cb3febaa628b8b85a22667f1b4731efc332faac598613aded09",
+  "independent_witness_checks": 2822,
+  "matching_metadata_per_view": true,
+  "n_systems": 150,
+  "nd22": {
+    "arms": {
+      "e_first_blind": {
+        "mean_error": 0.40980126311526716,
+        "median_error": 0.3705905918218977,
+        "within_tolerance": 47
+      },
+      "e_first_feedback": {
+        "mean_error": 0.43418688675436484,
+        "median_error": 0.377493677643852,
+        "within_tolerance": 46
+      },
+      "feedback": {
+        "mean_error": 0.43418688675436484,
+        "median_error": 0.377493677643852,
+        "within_tolerance": 46
+      },
+      "fixed": {
+        "mean_error": 0.4031247937173595,
+        "median_error": 0.3488286507750682,
+        "within_tolerance": 47
+      },
+      "none": {
+        "mean_error": 0.8728482203330765,
+        "median_error": 0.7658896344858102,
+        "within_tolerance": 35
+      },
+      "one_shot": {
+        "mean_error": 0.40980126311526716,
+        "median_error": 0.3705905918218977,
+        "within_tolerance": 47
+      },
+      "random": {
+        "mean_error": 0.5965465435391765,
+        "median_error": 0.48609878170871035,
+        "within_tolerance": 39
+      }
+    },
+    "baseline_choice": {
+      "losses": 1,
+      "lower95": -0.02002940819372334,
+      "mean_improvement": -0.0066764693979077805,
+      "post": "one_shot",
+      "pre": "fixed",
+      "supported": false,
+      "threshold": 0.1,
+      "ties": 49,
+      "upper95": 0.0,
+      "wins": 0
+    },
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 971149,
+    "branches": {
+      "e_first_feedback": {
+        "mean_mass_covered": 0.8761424432445647,
+        "mean_posterior_ess": 76.91361173071317,
+        "mean_proxy_gain_covered": 0.006957716884205637,
+        "switched": 19,
+        "two_choices_each_mass_ge_10pct": 40
+      },
+      "feedback": {
+        "mean_mass_covered": 0.8761424432445647,
+        "mean_posterior_ess": 76.91361173071317,
+        "mean_proxy_gain_covered": 0.006957716884205637,
+        "switched": 19,
+        "two_choices_each_mass_ge_10pct": 40
+      }
+    },
+    "calibration_n": 24,
+    "extra_data": {
+      "losses": 16,
+      "lower95": 0.15813348856589152,
+      "mean_improvement": 0.2763016767939,
+      "post": "random",
+      "pre": "none",
+      "supported": true,
+      "threshold": 0.1,
+      "ties": 0,
+      "upper95": 0.3970868705342797,
+      "wins": 34
+    },
+    "fixed": [
+      "E+",
+      "PV-"
+    ],
+    "fixed_first": {
+      "losses": 11,
+      "lower95": -0.05509390031495899,
+      "mean_improvement": -0.02438562363909762,
+      "post": "e_first_feedback",
+      "pre": "e_first_blind",
+      "supported": false,
+      "threshold": 0.1,
+      "ties": 31,
+      "upper95": 0.004447686702860178,
+      "wins": 8
+    },
+    "fixed_vs_random": {
+      "losses": 18,
+      "lower95": 0.09815295727626977,
+      "mean_improvement": 0.19342174982181706,
+      "post": "fixed",
+      "pre": "random",
+      "supported": false,
+      "threshold": 0.1,
+      "ties": 4,
+      "upper95": 0.2910707787864707,
+      "wins": 28
+    },
+    "gate": {
+      "e_first_blind": {
+        "ambiguous": 47,
+        "bands": {
+          "disjoint": 1,
+          "overlap": 292,
+          "within_one": 707
+        },
+        "blind_feasible": {
+          "H0": 50,
+          "H_both": 49
+        },
+        "block_conflict": 33,
+        "common": 47,
+        "common_all": 14,
+        "fields": {
+          "gain": 1
+        },
+        "mechanism": {
+          "counterexample_found": 47,
+          "no_conflict_under_search": 3
+        },
+        "min_compatible": 38,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 1,
+          "insufficient_evidence": 2,
+          "no_conflict_under_search": 47
+        }
+      },
+      "e_first_feedback": {
+        "ambiguous": 49,
+        "bands": {
+          "disjoint": 4,
+          "overlap": 304,
+          "within_one": 692
+        },
+        "blind_feasible": {
+          "H0": 50,
+          "H_both": 49
+        },
+        "block_conflict": 29,
+        "common": 45,
+        "common_all": 13,
+        "fields": {
+          "gain": 4
+        },
+        "mechanism": {
+          "counterexample_found": 47,
+          "no_conflict_under_search": 3
+        },
+        "min_compatible": 38,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 1,
+          "insufficient_evidence": 4,
+          "no_conflict_under_search": 45
+        }
+      },
+      "feedback": {
+        "ambiguous": 49,
+        "bands": {
+          "disjoint": 4,
+          "overlap": 304,
+          "within_one": 692
+        },
+        "blind_feasible": {
+          "H0": 50,
+          "H_both": 49
+        },
+        "block_conflict": 29,
+        "common": 45,
+        "common_all": 13,
+        "fields": {
+          "gain": 4
+        },
+        "mechanism": {
+          "counterexample_found": 47,
+          "no_conflict_under_search": 3
+        },
+        "min_compatible": 38,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 1,
+          "insufficient_evidence": 4,
+          "no_conflict_under_search": 45
+        }
+      },
+      "fixed": {
+        "ambiguous": 47,
+        "bands": {
+          "disjoint": 1,
+          "overlap": 291,
+          "within_one": 708
+        },
+        "blind_feasible": {
+          "H0": 50,
+          "H_both": 49
+        },
+        "block_conflict": 34,
+        "common": 47,
+        "common_all": 13,
+        "fields": {
+          "gain": 1
+        },
+        "mechanism": {
+          "counterexample_found": 47,
+          "no_conflict_under_search": 3
+        },
+        "min_compatible": 38,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 1,
+          "insufficient_evidence": 2,
+          "no_conflict_under_search": 47
+        }
+      },
+      "none": {
+        "ambiguous": 43,
+        "bands": {
+          "disjoint": 440,
+          "overlap": 135,
+          "within_one": 425
+        },
+        "blind_feasible": {
+          "H0": 50,
+          "H_both": 50
+        },
+        "block_conflict": 50,
+        "common": 0,
+        "common_all": 0,
+        "fields": {
+          "SOM": 41,
+          "gain": 200,
+          "tau": 199
+        },
+        "mechanism": {
+          "counterexample_found": 50
+        },
+        "min_compatible": 62,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 50
+        }
+      },
+      "one_shot": {
+        "ambiguous": 47,
+        "bands": {
+          "disjoint": 1,
+          "overlap": 292,
+          "within_one": 707
+        },
+        "blind_feasible": {
+          "H0": 50,
+          "H_both": 49
+        },
+        "block_conflict": 33,
+        "common": 47,
+        "common_all": 14,
+        "fields": {
+          "gain": 1
+        },
+        "mechanism": {
+          "counterexample_found": 47,
+          "no_conflict_under_search": 3
+        },
+        "min_compatible": 38,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 1,
+          "insufficient_evidence": 2,
+          "no_conflict_under_search": 47
+        }
+      },
+      "random": {
+        "ambiguous": 47,
+        "bands": {
+          "disjoint": 99,
+          "overlap": 208,
+          "within_one": 693
+        },
+        "blind_feasible": {
+          "H0": 50,
+          "H_both": 50
+        },
+        "block_conflict": 27,
+        "common": 22,
+        "common_all": 7,
+        "fields": {
+          "gain": 76,
+          "tau": 23
+        },
+        "mechanism": {
+          "counterexample_found": 50
+        },
+        "min_compatible": 45,
+        "n": 50,
+        "parameters": {
+          "counterexample_found": 50
+        },
+        "prediction": {
+          "counterexample_found": 28,
+          "no_conflict_under_search": 22
+        }
+      }
+    },
+    "n": 50,
+    "primary": {
+      "losses": 11,
+      "lower95": -0.05509390031495899,
+      "mean_improvement": -0.02438562363909762,
+      "post": "feedback",
+      "pre": "one_shot",
+      "supported": false,
+      "threshold": 0.1,
+      "ties": 31,
+      "upper95": 0.004447686702860178,
+      "wins": 8
+    },
+    "public_pass": {
+      "e_first_blind": 50,
+      "e_first_feedback": 50,
+      "feedback": 50,
+      "fixed": 50,
+      "none": 50,
+      "one_shot": 50,
+      "random": 50
+    }
+  },
+  "plan": "9fa995f665dd5c113528a12ea5d1ef1b31c65ad5010526aa6c3750584b69d1fa",
+  "repeat_pairs_matched": 300,
+  "run_git": "6fbdfeb6d7e93a3a83328bf124767b76df682ebc",
+  "solver": "b44d0b0acaee852e115e2844bff80c969b02028919a117c25b9b88e864d036b9",
+  "split": "dev",
+  "starter": "3f242c333b12823db74e4f61774689c79fc914c252cd0709650f2618ebbf34a4"
+}

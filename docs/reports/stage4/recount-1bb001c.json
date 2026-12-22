@@ -1,0 +1,28 @@
+{
+  "distinct_transcripts_checked": 542,
+  "fewer_than_two_compatible_points": {
+    "HP_ES_coarse": 1
+  },
+  "independent_disjoint_pairs": 242,
+  "ledger_units": {
+    "paired_units": 600,
+    "reference_units": 600
+  },
+  "max_disjoint_interval_gaps": {
+    "active_gain": 0.07647491701663878,
+    "active_tau": 0.6363499226581162,
+    "direct_gain": 0.015840144783480614,
+    "direct_tau": 0.3791314620016131
+  },
+  "max_fallback_residual": 2.4424906541753444e-15,
+  "max_fallback_transient_delta": 1.2139622640461312e-11,
+  "paired_arms_recomputed": 350,
+  "posthoc_mean_headroom": 0.18409486863256408,
+  "posthoc_same_first_oracle_mean": 0.2257063944827031,
+  "precision_disjoint_pairs": 13,
+  "precision_sha256_canonical": "010819dd1f3890091a962c0691f4ac178c661184ed02e25522dcb62325a0c672",
+  "summary_sha256_canonical": "f035a07fa4510aef710499b22886814ea64b7c3c3311a38a093b404afdeaf4da",
+  "unique_contexts": 950,
+  "unique_streams": 396,
+  "witness_root_recoveries": 6
+}
