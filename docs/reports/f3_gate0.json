@@ -1,0 +1,1438 @@
+{
+  "environment": {
+    "numpy": "2.5.5",
+    "python": "3.12.11",
+    "scipy": "1.18.1"
+  },
+  "gate": "0",
+  "matched": {
+    "groups": [
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.13605532615392035,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.13420056606009312,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.27025589221401347,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 0,
+        "max_endpoint_error_hz": 1.617994627167718e-11,
+        "max_residual_hz": 1.7763568394002505e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.63079708520786e-08,
+          "fine_vs_reference_hz": 2.19332463302635e-09,
+          "halving_hz": 3.4133551096715564e-08
+        },
+        "min_margin_per_ms": 0.045983337448818655,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.16595941940509862,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.11999877140724324,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.28595819081234186,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 1,
+        "max_endpoint_error_hz": 4.3860914900051284e-11,
+        "max_residual_hz": 1.7763568394002505e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.864895692373693e-08,
+          "fine_vs_reference_hz": 2.3352688671707256e-09,
+          "halving_hz": 3.6333298147894766e-08
+        },
+        "min_margin_per_ms": 0.041499738475710445,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.10979779813496582,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.08452895180212527,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.1943267499370911,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 2,
+        "max_endpoint_error_hz": 2.744560134715357e-11,
+        "max_residual_hz": 2.6645352591003757e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.819079985589724e-08,
+          "fine_vs_reference_hz": 2.321557168727395e-09,
+          "halving_hz": 3.589794950187297e-08
+        },
+        "min_margin_per_ms": 0.05231500787079693,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.1218926287868769,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.11777987385095323,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.23967250263783013,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 3,
+        "max_endpoint_error_hz": 3.310685059432217e-11,
+        "max_residual_hz": 2.6645352591003757e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.750536681224048e-08,
+          "fine_vs_reference_hz": 2.2770061391952368e-09,
+          "halving_hz": 3.525366665257934e-08
+        },
+        "min_margin_per_ms": 0.05024358265751168,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.11498898879111374,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.14357637596642014,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.2585653647575339,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 4,
+        "max_endpoint_error_hz": 3.7209346714917046e-11,
+        "max_residual_hz": 1.2434497875801753e-14,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 2.974573254377333e-08,
+          "fine_vs_reference_hz": 1.8013688318774257e-09,
+          "halving_hz": 2.7944363711895903e-08
+        },
+        "min_margin_per_ms": 0.04986707762282538,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.13559432776031155,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.09310743700236146,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.228701764762673,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 5,
+        "max_endpoint_error_hz": 3.82893716732724e-11,
+        "max_residual_hz": 1.7763568394002505e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.3185670211821616e-08,
+          "fine_vs_reference_hz": 2.0056889482589213e-09,
+          "halving_hz": 3.1179981263562695e-08
+        },
+        "min_margin_per_ms": 0.04875899476925279,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.12030911340745698,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.11348439484657269,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.23379350825402967,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 6,
+        "max_endpoint_error_hz": 4.446043533334887e-11,
+        "max_residual_hz": 1.7763568394002505e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.473285170585427e-08,
+          "fine_vs_reference_hz": 2.1074448852687055e-09,
+          "halving_hz": 3.2647542891339754e-08
+        },
+        "min_margin_per_ms": 0.04664174679692837,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.11625399203733555,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.1288312376806775,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.24508522971801305,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 7,
+        "max_endpoint_error_hz": 3.313616048217227e-11,
+        "max_residual_hz": 7.815970093361102e-14,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.8469369911808826e-08,
+          "fine_vs_reference_hz": 2.317677605390145e-09,
+          "halving_hz": 3.6167523198571416e-08
+        },
+        "min_margin_per_ms": 0.04802193299753374,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.12359220382894853,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.09554238121629832,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.21913458504524685,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 8,
+        "max_endpoint_error_hz": 3.113909130547654e-11,
+        "max_residual_hz": 1.7763568394002505e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.180490448784212e-08,
+          "fine_vs_reference_hz": 1.9297412556795734e-09,
+          "halving_hz": 2.987516323216255e-08
+        },
+        "min_margin_per_ms": 0.050119776137772215,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.0962038175537212,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.1070665426954327,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.2032703602491539,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 9,
+        "max_endpoint_error_hz": 1.3699263945454732e-11,
+        "max_residual_hz": 3.1086244689504383e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.1670253530791115e-08,
+          "fine_vs_reference_hz": 1.922367598439223e-09,
+          "halving_hz": 2.9747885932351892e-08
+        },
+        "min_margin_per_ms": 0.05367663029750033,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.1499940305746068,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.12674556522752756,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.27673959580213436,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 10,
+        "max_endpoint_error_hz": 2.404165755365284e-11,
+        "max_residual_hz": 1.3322676295501878e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.135364012862851e-08,
+          "fine_vs_reference_hz": 1.9020602870511993e-09,
+          "halving_hz": 2.9470898166295e-08
+        },
+        "min_margin_per_ms": 0.04482736623527855,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.11633100560350274,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.1145907661671417,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.23092177177064444,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 11,
+        "max_endpoint_error_hz": 3.164579709391546e-11,
+        "max_residual_hz": 1.3322676295501878e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 2.944261590087649e-08,
+          "fine_vs_reference_hz": 1.7825674270000036e-09,
+          "halving_hz": 2.7660048473876486e-08
+        },
+        "min_margin_per_ms": 0.05133669221509066,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.1288119377259962,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.14957561327233226,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.27838755099832846,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 12,
+        "max_endpoint_error_hz": 1.2815526417853107e-11,
+        "max_residual_hz": 3.2862601528904634e-14,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.0904858672187174e-08,
+          "fine_vs_reference_hz": 1.8725518913242922e-09,
+          "halving_hz": 2.9049739502795546e-08
+        },
+        "min_margin_per_ms": 0.04784845920978084,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.12947963093460269,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.11450789478057488,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.24398752571517757,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 13,
+        "max_endpoint_error_hz": 2.794742215428414e-11,
+        "max_residual_hz": 2.6645352591003757e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.2056827414805866e-08,
+          "fine_vs_reference_hz": 1.9342429879998235e-09,
+          "halving_hz": 3.012258442680604e-08
+        },
+        "min_margin_per_ms": 0.05232469683552553,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.11383839524592076,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.11810178215062384,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.2319401773965446,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 14,
+        "max_endpoint_error_hz": 4.261213604195291e-11,
+        "max_residual_hz": 1.7763568394002505e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.376738888505315e-08,
+          "fine_vs_reference_hz": 2.0493100549856536e-09,
+          "halving_hz": 3.1737782180130125e-08
+        },
+        "min_margin_per_ms": 0.04939760253512791,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.10382838920117177,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.09450684855891267,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.19833523776008444,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 15,
+        "max_endpoint_error_hz": 3.304867490783181e-11,
+        "max_residual_hz": 1.7763568394002505e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.137096715732923e-08,
+          "fine_vs_reference_hz": 1.8952777125491593e-09,
+          "halving_hz": 2.9475689444780073e-08
+        },
+        "min_margin_per_ms": 0.05301875037057256,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.12786138376428502,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.10009102485114596,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.22795240861543098,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 16,
+        "max_endpoint_error_hz": 5.169731309706549e-11,
+        "max_residual_hz": 1.7763568394002505e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.515969471123981e-08,
+          "fine_vs_reference_hz": 2.128359710695804e-09,
+          "halving_hz": 3.3031335000544004e-08
+        },
+        "min_margin_per_ms": 0.049193971008489296,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.09140414014882237,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.09674423684223954,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.1881483769910619,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 17,
+        "max_endpoint_error_hz": 1.5281109710940655e-11,
+        "max_residual_hz": 4.440892098500626e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.9104982363369345e-08,
+          "fine_vs_reference_hz": 2.3703350393589062e-09,
+          "halving_hz": 3.675988491380622e-08
+        },
+        "min_margin_per_ms": 0.05395060822957496,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.11653069017411166,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.09711276337713204,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.2136434535512437,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 18,
+        "max_endpoint_error_hz": 3.1315394721787015e-11,
+        "max_residual_hz": 8.881784197001252e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.8310531635943335e-08,
+          "fine_vs_reference_hz": 2.3234596469023927e-09,
+          "halving_hz": 3.6011384096923393e-08
+        },
+        "min_margin_per_ms": 0.04836943396524867,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.10621919213229569,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.11221053678478388,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.21842972891707957,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 19,
+        "max_endpoint_error_hz": 4.1737280298548285e-11,
+        "max_residual_hz": 1.4210854715202004e-14,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.928955560894565e-08,
+          "fine_vs_reference_hz": 2.3775070800979847e-09,
+          "halving_hz": 3.693537564686267e-08
+        },
+        "min_margin_per_ms": 0.05509807606355068,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.12031426101943388,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.10962422240704073,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.2299384834264746,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 20,
+        "max_endpoint_error_hz": 3.176436891294543e-11,
+        "max_residual_hz": 1.3322676295501878e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 2.966208834109807e-08,
+          "fine_vs_reference_hz": 1.7960921638859872e-09,
+          "halving_hz": 2.7865996177212082e-08
+        },
+        "min_margin_per_ms": 0.04975269247913797,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.12483629671341157,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.1303217032050883,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.25515799991849986,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 21,
+        "max_endpoint_error_hz": 2.468514281872558e-11,
+        "max_residual_hz": 6.750155989720952e-14,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.333960929552404e-08,
+          "fine_vs_reference_hz": 2.0251098575840842e-09,
+          "halving_hz": 3.133705828162192e-08
+        },
+        "min_margin_per_ms": 0.05087026679897344,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.1359812753447991,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.11076422969580646,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.24674550504060555,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 22,
+        "max_endpoint_error_hz": 2.540012644658418e-11,
+        "max_residual_hz": 8.881784197001252e-16,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.370794399160104e-08,
+          "fine_vs_reference_hz": 2.0459811622686175e-09,
+          "halving_hz": 3.1682216850015266e-08
+        },
+        "min_margin_per_ms": 0.04658101461142286,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.12250167795813027,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.10383415502958115,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.22633583298771143,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 23,
+        "max_endpoint_error_hz": 2.916511476769301e-11,
+        "max_residual_hz": 1.7763568394002505e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 2.670407628357907e-08,
+          "fine_vs_reference_hz": 1.6411614289779664e-09,
+          "halving_hz": 2.5062914854601104e-08
+        },
+        "min_margin_per_ms": 0.0521005947885109,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.12415401818810068,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.14098090277298514,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.2651349209610858,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 24,
+        "max_endpoint_error_hz": 1.836752971939859e-11,
+        "max_residual_hz": 2.3092638912203256e-14,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.1599262317882904e-08,
+          "fine_vs_reference_hz": 1.914619573994969e-09,
+          "halving_hz": 2.970201551377727e-08
+        },
+        "min_margin_per_ms": 0.04715218961400853,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.08084350988590061,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.10181899977765219,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.1826625096635528,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 25,
+        "max_endpoint_error_hz": 1.9744206269933784e-11,
+        "max_residual_hz": 2.6645352591003757e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.500245249199452e-08,
+          "fine_vs_reference_hz": 2.128478726604044e-09,
+          "halving_hz": 3.2898727297947516e-08
+        },
+        "min_margin_per_ms": 0.058302691494487774,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.12062376484942416,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.1251081184688383,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.24573188331826246,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 26,
+        "max_endpoint_error_hz": 5.782130330089785e-11,
+        "max_residual_hz": 2.6645352591003757e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 4.082659632587138e-08,
+          "fine_vs_reference_hz": 2.4353079552952295e-09,
+          "halving_hz": 3.839128837057615e-08
+        },
+        "min_margin_per_ms": 0.04689261180584738,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.10949903917076975,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.11179395394728542,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.22129299311805517,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 27,
+        "max_endpoint_error_hz": 2.6632918093127955e-11,
+        "max_residual_hz": 2.4868995751603507e-14,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.7061047564179717e-08,
+          "fine_vs_reference_hz": 2.247440455960259e-09,
+          "halving_hz": 3.483801247483598e-08
+        },
+        "min_margin_per_ms": 0.052162901664028954,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.11569834211267516,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.14052984707441518,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.25622818918709034,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 28,
+        "max_endpoint_error_hz": 2.644373608973183e-11,
+        "max_residual_hz": 4.440892098500626e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.478208743246114e-08,
+          "fine_vs_reference_hz": 2.1033748076604297e-09,
+          "halving_hz": 3.2698247665052804e-08
+        },
+        "min_margin_per_ms": 0.04999084465647409,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.09052855144067262,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.10693696835612632,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.19746551979679894,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 29,
+        "max_endpoint_error_hz": 2.638333995719222e-11,
+        "max_residual_hz": 6.217248937900877e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 4.0170945680984005e-08,
+          "fine_vs_reference_hz": 2.421465694624203e-09,
+          "halving_hz": 3.7767152960554995e-08
+        },
+        "min_margin_per_ms": 0.05488818389695745,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.09023952814343095,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.1061570490168684,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.19639657716029935,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 30,
+        "max_endpoint_error_hz": 4.367972650243246e-11,
+        "max_residual_hz": 2.6645352591003757e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 3.7309469291813e-08,
+          "fine_vs_reference_hz": 2.2638007024511353e-09,
+          "halving_hz": 3.5071056281310575e-08
+        },
+        "min_margin_per_ms": 0.05458468648180408,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      },
+      {
+        "differences": {
+          "H0-HE": {
+            "gap_hz": 0.08585607126706751,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "H0-HP": {
+            "gap_hz": 0.1139943070163365,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          },
+          "HP-HE": {
+            "gap_hz": 0.19985037828340402,
+            "passed": true,
+            "probe": "E",
+            "readout": "SOM",
+            "separated_after_rounding": true
+          }
+        },
+        "group": 31,
+        "max_endpoint_error_hz": 5.3798743238075986e-11,
+        "max_residual_hz": 2.6645352591003757e-15,
+        "max_trajectory": {
+          "coarse_vs_reference_hz": 4.311516299537743e-08,
+          "fine_vs_reference_hz": 2.577429825123545e-09,
+          "halving_hz": 4.0540903079033797e-08
+        },
+        "min_margin_per_ms": 0.05623801273275565,
+        "passed": true,
+        "rejected_for": [],
+        "retained": true
+      }
+    ],
+    "min_gap_hz": 0.08084350988590061,
+    "passed": true,
+    "retained": 32,
+    "sampled": 32,
+    "seed": 20261222,
+    "worst_endpoint_hz": 5.782130330089785e-11,
+    "worst_residual_hz": 7.815970093361102e-14,
+    "worst_trajectory_hz": 4.311516299537743e-08
+  },
+  "passed": true,
+  "pathways": {
+    "cases": {
+      "direct": {
+        "delta_e_hz": -2.218565916305576,
+        "errors": {
+          "coarse_vs_reference_hz": 1.0413563789057889e-07,
+          "fine_vs_reference_hz": 6.2873350969994135e-09,
+          "halving_hz": 9.784830279357948e-08
+        },
+        "passed": true
+      },
+      "indirect": {
+        "delta_e_hz": 1.7262509716838483,
+        "errors": {
+          "coarse_vs_reference_hz": 1.1072483996343863e-07,
+          "fine_vs_reference_hz": 6.7297198924620716e-09,
+          "halving_hz": 1.0401299554985144e-07
+        },
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "protocol": "docs/f3_gate0.md v1",
+  "scan": {
+    "edges": {
+      "isn": {
+        "analytic_hz": 1.5625000596046448,
+        "error_hz": 1.1920928955078125e-07,
+        "numerical_hz": 1.5624999403953552
+      },
+      "joint_increase": {
+        "analytic_hz": 3.331837368011475,
+        "error_hz": 0.0,
+        "numerical_hz": 3.331837368011475
+      },
+      "pv_paradox": {
+        "analytic_hz": 3.0380240440368658,
+        "error_hz": 0.0,
+        "numerical_hz": 3.0380240440368658
+      },
+      "som_paradox": {
+        "analytic_hz": 4.207758009433746,
+        "error_hz": 0.0,
+        "numerical_hz": 4.207758009433746
+      },
+      "unstable": {
+        "analytic_hz": 8.273194372653961,
+        "error_hz": 0.0,
+        "numerical_hz": 8.273194372653961
+      }
+    },
+    "passed": true,
+    "points": [
+      {
+        "e_hz": 1.0,
+        "errors": {
+          "gain_slope": 2.3237414326082728e-08,
+          "jacobian_per_ms": 2.4480001359350467e-12,
+          "margin_slope": 7.340218422663414e-09,
+          "response": 6.837629351608143e-10
+        },
+        "gain_slope": -0.7901697778649487,
+        "labels": {
+          "isn": false,
+          "joint_increase": false,
+          "pv_paradox": false,
+          "som_paradox": false,
+          "unstable": false
+        },
+        "margin_slope": 0.02021593438818915,
+        "numerical_margin_per_ms": 0.07373037286698056,
+        "paper_margin": 0.6409565741816838,
+        "passed": true,
+        "time_margin_per_ms": 0.07373037286631388
+      },
+      {
+        "e_hz": 2.0,
+        "errors": {
+          "gain_slope": 1.2040590080530933e-08,
+          "jacobian_per_ms": 2.67828814681792e-12,
+          "margin_slope": 1.533364006600646e-08,
+          "response": 1.8566352899540561e-09
+        },
+        "gain_slope": -0.804491579847965,
+        "labels": {
+          "isn": true,
+          "joint_increase": false,
+          "pv_paradox": false,
+          "som_paradox": false,
+          "unstable": false
+        },
+        "margin_slope": 0.020197515823372633,
+        "numerical_margin_per_ms": 0.05776787836714703,
+        "paper_margin": 0.4574980615612988,
+        "passed": true,
+        "time_margin_per_ms": 0.05776787836860977
+      },
+      {
+        "e_hz": 3.2,
+        "errors": {
+          "gain_slope": 5.963140692344382e-08,
+          "jacobian_per_ms": 4.771273653947361e-12,
+          "margin_slope": 2.6572045674910783e-09,
+          "response": 4.337548098476418e-09
+        },
+        "gain_slope": -0.14523224146767033,
+        "labels": {
+          "isn": true,
+          "joint_increase": false,
+          "pv_paradox": true,
+          "som_paradox": false,
+          "unstable": false
+        },
+        "margin_slope": 0.019660100489840127,
+        "numerical_margin_per_ms": 0.04308159293279602,
+        "paper_margin": 0.3700050235706739,
+        "passed": true,
+        "time_margin_per_ms": 0.043081592934739586
+      },
+      {
+        "e_hz": 4.0,
+        "errors": {
+          "gain_slope": 3.0324215583021896e-08,
+          "jacobian_per_ms": 9.376908971514553e-12,
+          "margin_slope": 4.9277221639970614e-08,
+          "response": 8.124522832275716e-09
+        },
+        "gain_slope": 1.0769859700569815,
+        "labels": {
+          "isn": true,
+          "joint_increase": true,
+          "pv_paradox": true,
+          "som_paradox": false,
+          "unstable": false
+        },
+        "margin_slope": 0.019172967049293114,
+        "numerical_margin_per_ms": 0.03475346961701484,
+        "paper_margin": 0.3358218244802189,
+        "passed": true,
+        "time_margin_per_ms": 0.034753469611801514
+      },
+      {
+        "e_hz": 5.0,
+        "errors": {
+          "gain_slope": 6.241512036098129e-07,
+          "jacobian_per_ms": 8.348280400305441e-12,
+          "margin_slope": 6.852720155908765e-08,
+          "response": 3.4675093019131964e-08
+        },
+        "gain_slope": 4.312990273607847,
+        "labels": {
+          "isn": true,
+          "joint_increase": true,
+          "pv_paradox": true,
+          "som_paradox": true,
+          "unstable": false
+        },
+        "margin_slope": 0.018431866553657715,
+        "numerical_margin_per_ms": 0.025415196828461654,
+        "paper_margin": 0.3055257034436054,
+        "passed": true,
+        "time_margin_per_ms": 0.02541519683275058
+      },
+      {
+        "e_hz": 9.0,
+        "errors": {
+          "jacobian_per_ms": 1.0862255539478838e-11
+        },
+        "gain_slope": null,
+        "labels": {
+          "isn": false,
+          "joint_increase": false,
+          "pv_paradox": false,
+          "som_paradox": false,
+          "unstable": true
+        },
+        "margin_slope": null,
+        "numerical_margin_per_ms": -0.004919566412701314,
+        "paper_margin": 0.24094486471538584,
+        "passed": true,
+        "time_margin_per_ms": -0.004919566407217515
+      }
+    ],
+    "spectra": {
+      "e_hz": 9.0,
+      "numerical_per_ms": [
+        [
+          -0.12983913281442036,
+          0.0
+        ],
+        [
+          0.004919566412701314,
+          -0.05139579199118071
+        ],
+        [
+          0.004919566412701314,
+          0.05139579199118071
+        ]
+      ],
+      "paper": [
+        [
+          -1.3585503850891103,
+          0.0
+        ],
+        [
+          -0.24094486471538584,
+          -0.04466669180395642
+        ],
+        [
+          -0.24094486471538584,
+          0.04466669180395642
+        ]
+      ],
+      "time_per_ms": [
+        [
+          -0.12983913281443496,
+          0.0
+        ],
+        [
+          0.004919566407217515,
+          -0.051395792026469544
+        ],
+        [
+          0.004919566407217515,
+          0.051395792026469544
+        ]
+      ]
+    }
+  },
+  "scope": "Matched-parameter response separation only. No inverse-identifiability claim.",
+  "split": "dev",
+  "stage": 1
+}

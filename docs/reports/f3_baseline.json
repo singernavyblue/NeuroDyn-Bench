@@ -1,0 +1,70 @@
+{
+  "E_step": 0.04,
+  "by_time_then_truth": {
+    "10ms": {
+      "H0": {
+        "predicted": {
+          "H0": 32
+        },
+        "ticks": {
+          "0": 32
+        }
+      },
+      "HE": {
+        "predicted": {
+          "H0": 16,
+          "HE": 16
+        },
+        "ticks": {
+          "0": 16,
+          "1": 16
+        }
+      },
+      "HP": {
+        "predicted": {
+          "H0": 23,
+          "HP": 9
+        },
+        "ticks": {
+          "-1": 9,
+          "0": 23
+        }
+      }
+    },
+    "steady": {
+      "H0": {
+        "predicted": {
+          "H0": 32
+        },
+        "ticks": {
+          "0": 32
+        }
+      },
+      "HE": {
+        "predicted": {
+          "HE": 32
+        },
+        "ticks": {
+          "2": 2,
+          "3": 12,
+          "4": 17,
+          "5": 1
+        }
+      },
+      "HP": {
+        "predicted": {
+          "HP": 32
+        },
+        "ticks": {
+          "-5": 4,
+          "-4": 15,
+          "-3": 13
+        }
+      }
+    }
+  },
+  "exploratory": true,
+  "resolution_hz": 0.01,
+  "seed": 20261222,
+  "split": "dev"
+}
