@@ -4,9 +4,11 @@ from copy import deepcopy
 import numpy as np
 import pytest
 
+from neurodyn_bench.stage5 import measurement
+
 from neurodyn_bench.stage2.bundle import digest
 from neurodyn_bench.stage2.gateway import SimulatorGateway
-from neurodyn_bench.stage4 import candidate, cases, design, pv_crossed
+from neurodyn_bench.stage4 import cases, design, pv_crossed
 from neurodyn_bench.stage4.controls import simulate
 from neurodyn_bench.stage5 import controls as c
 
@@ -19,7 +21,7 @@ def test_calibration_and_freeze(tmp_path, monkeypatch):
     for values in ([], [[0]*15], [[np.nan]*8], [[-1]*8]):
         with pytest.raises(ValueError):
             c.train_fixed(values)
-    system = candidate.fine_system(cases.generate(101, "H0"))  # parity fixture
+    system = measurement.fine_system(cases.generate(101, "H0"))  # parity fixture
     score = c._score
 
     def sealed(*args):
@@ -49,11 +51,11 @@ def test_calibration_and_freeze(tmp_path, monkeypatch):
 
 
 def test_matched_bootstrap_and_target_blindness(tmp_path):
-    system = candidate.fine_system(cases.generate(4, "H0"))
+    system = measurement.fine_system(cases.generate(4, "H0"))
     with pytest.raises(ValueError):
         c.nd22(tmp_path, system, ("E+", "SOM+"), 9)
     row = c.nd22(tmp_path, system, c.PAIRS[0], 9)
-    other = c.nd22(tmp_path, candidate.fine_system(cases.generate(1306, "H0")), c.PAIRS[0], 10)
+    other = c.nd22(tmp_path, measurement.fine_system(cases.generate(1306, "H0")), c.PAIRS[0], 10)
     summary = c.summarize22([row, other])
     assert summary["descriptive_only"] and summary["bootstrap_replicates"] == 10000
     assert "supported" not in summary["primary"]
@@ -70,7 +72,7 @@ def test_matched_bootstrap_and_target_blindness(tmp_path):
 
 @pytest.mark.parametrize("family", cases.STRUCTURES)
 def test_controls_by_view(family):
-    system = candidate.fine_system(cases.generate(12719, family))
+    system = measurement.fine_system(cases.generate(12719, family))
     direct = ["base", *cases.DIRECT]
     row = c.nd28(system, direct)
     active = c.nd28(system, ["base", "SOM-", "PV-"])
@@ -83,7 +85,7 @@ def test_controls_by_view(family):
         assert cell["both"]["family"] == "H_both"
         assert cell["refit"]["family"] == "H0"
         assert not cell["zero"]["eligible"]
-        assert all(v["functional"] == (v["public_error"] <= .00051 and v["error"] <= 1.)
+        assert all(v["functional"] == (v["public_error"] <= measurement.LIMIT and v["error"] <= 1.)
                    for v in cell.values())
         counts = c.summarize28([cell])
         assert counts["oracle"]["functional"] == cell["oracle"]["functional"]
@@ -93,11 +95,11 @@ def test_controls_by_view(family):
 
 
 def test_frozen_track_binding_and_fine_replay(tmp_path):
-    system = candidate.fine_system(cases.generate(7511, "HP"))
+    system = measurement.fine_system(cases.generate(7511, "HP"))
     keys = ["base", *cases.DIRECT]
-    gateway = SimulatorGateway(pv_crossed.make_case(tmp_path, system, active=False))
+    gateway = SimulatorGateway(measurement.make_case(tmp_path, system, active=False))
     worker = {}
-    exec(pv_crossed.source(), worker)
+    exec(measurement.source(), worker)
     decision = worker["solve"](gateway.files, [])
     trace = dict(decision=decision, tracks={k: simulate(system, keys, decision[k])
                                            for k in ("original", "final")})

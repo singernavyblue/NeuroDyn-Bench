@@ -52,7 +52,7 @@ def ranges(values, blocks):
     return targets, effects, common20, common22
 
 
-def check_witness(rest, x, y, p, values, blocks):
+def check_witness(rest, x, y, p, values, blocks, *, limit=envelope.LIMIT):
     """Separate rate-space root, paper response, time Jacobian and DOP853."""
     net = Circuit("H_both", Weights(**inv._dict(p)))
     recovered = []
@@ -71,7 +71,7 @@ def check_witness(rest, x, y, p, values, blocks):
         offset = drive-alt.drive_for(rest)
         cut.append(controls.checked_state(alt, rest, offset, recovered)[2]-y0)
     abs_block = float(abs(np.asarray(cut)-blocks).max())
-    if public > envelope.LIMIT+1e-8 or delta > 1e-6 or abs_block > 1e-7:
+    if public > limit+1e-8 or delta > 1e-6 or abs_block > 1e-7:
         raise ArithmeticError("independent witness mismatch")
     return dict(public=public, target_delta=delta, block_delta=abs_block, retries=len(recovered),
                 retry_max_residual=max((a["residual"] for a in recovered), default=0.),
@@ -93,18 +93,20 @@ def _status(conflict, enough, common):
     return "insufficient_evidence"
 
 
-def audit(system, pair, *, recheck=True, original_track=False):
+def audit(system, pair, *, recheck=True, original_track=False, cell=None):
     keys = sorted(["base", *pair])
     r, x, y = inv._inputs(system["rest"], [cases.STEPS[k] for k in keys],
                           [system["readings"][k] for k in keys])
-    fits, blind, meta = envelope.search(r, x, y)
+    limit = envelope.LIMIT if cell is None else cell + inv.NUMERICAL_HZ
+    kwargs = {} if cell is None else {"cell":cell}
+    fits, blind, meta = envelope.search(r, x, y, **kwargs)
     h = solver.choose_family(fits)
     selected = inv._vector(fits[h]["params"])
     # Keep a blind feasible solution separate from the posterior audit witnesses.
     chosen = np.flatnonzero(np.all(blind == selected, axis=1))
     index = int(chosen[0]) if len(chosen) else None
     truth = inv._vector(system["params"])
-    if float(abs(inv.observations(r, truth, x, n=64)-y).max()) > envelope.LIMIT:
+    if float(abs(inv.observations(r, truth, x, n=64)-y).max()) > limit:
         raise ValueError("planted point does not match readouts")
     points = np.vstack((blind, truth))
     values = inv.predict_targets(r, points, cases.JOINT)
@@ -162,7 +164,7 @@ def audit(system, pair, *, recheck=True, original_track=False):
         ids = {i for i in (index, c20, c22, original) if i is not None}
         for t in [most, *disjoint, *effects]:
             ids.update((t["low_id"], t["high_id"]))
-        checks = {str(i): check_witness(r, x, y, points[i], values[i], blocks[i]) for i in sorted(ids)}
+        checks = {str(i): check_witness(r, x, y, points[i], values[i], blocks[i], limit=limit) for i in sorted(ids)}
     return {"keys": keys, "summary": summary, "search": meta, "fits": fits,
             "targets": targets, "effects": effects, "parameters": params, "support_ids": modes,
             "common20_id": c20, "common22_id": c22, "reference_id": index, "truth_id": len(blind),

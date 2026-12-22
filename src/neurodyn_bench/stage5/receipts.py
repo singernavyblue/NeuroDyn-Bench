@@ -7,15 +7,16 @@ import sqlite3
 
 import numpy as np
 
+from . import measurement
 from ..stage2.bundle import budget, digest, load
 from ..stage2.evaluate import numeric, validate_decision
 from ..stage2.gateway import _allowed_pairs
-from ..stage4 import cases, controls, inverse, pv_crossed
+from ..stage4 import cases, controls, inverse
 
 
 @lru_cache(maxsize=1)
 def _source():
-    return pv_crossed.source()
+    return measurement.source()
 
 
 def _calls(records, entry, n, count, seconds):
@@ -32,8 +33,8 @@ def _check_inputs(files, spec, system, active):
     if (json.loads(files["task.yaml"]).get("evidence_contract") != "pv_crossed"
             or files["starter_model.py"] != cases.STARTER or spec["entry"] != "predict"
             or json.loads(files["budget.yaml"]) != budget("predict", active)
-            or config["steps"] != cases.STEPS or config["resolution_hz"] != .001
-            or config["half_cell_hz"] != .0005 or config["replay_tolerance_hz"] != 1e-5
+            or config["steps"] != cases.STEPS or config["resolution_hz"] != measurement.RESOLUTION
+            or config["half_cell_hz"] != measurement.CELL or config["replay_tolerance_hz"] != 1e-5
             or config["gain_tolerance"] != .05 or config["rate_tolerance"] != .05
             or config["tau_tolerance_ms"] != "1+0.02*reference"
             or obs != {"rest": system["rest"], "readings": {k: system["readings"][k] for k in offered}}

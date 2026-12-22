@@ -3,9 +3,10 @@ from collections import Counter
 
 import numpy as np
 
+from . import measurement
 from ..stage4 import cases, controls, inverse as inv, p07, pv_crossed
 
-LIMIT = .00051
+LIMIT = measurement.LIMIT
 DIRECT = ",".join(sorted(cases.DIRECT))
 PAIRS = tuple(",".join(sorted(pair)) for pair in pv_crossed.PAIRS)
 OK = "no_conflict_under_search"
@@ -125,7 +126,7 @@ def audit(system):
     _require(len(PAIRS) == 8 and set(PAIRS) == expected and DIRECT in expected, "v4 policy drift")
     result = {}
     for pair in PAIRS:
-        a = p07.audit(system, pair.split(","), recheck=True, original_track=system["structure"] == "H0")
+        a = p07.audit(system, pair.split(","), recheck=True, cell=measurement.CELL, original_track=system["structure"] == "H0")
         check = verify(system, a)
         s = a["summary"]
         passed = (s["status20"] == OK and s["enough"] and not s["hull_errors"]

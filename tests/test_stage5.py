@@ -1,10 +1,12 @@
 """Integration fixtures are ephemeral. No live certification seeds are used."""
 import pytest
 
+from neurodyn_bench.stage5 import measurement
+
 from neurodyn_bench.stage2 import evaluate
 from neurodyn_bench.stage3.pipeline import read
 from neurodyn_bench.stage3.report import rate
-from neurodyn_bench.stage4 import cases, candidate
+from neurodyn_bench.stage4 import cases
 from neurodyn_bench.stage5 import protocol, paired, report, receipts, controls
 
 
@@ -32,7 +34,7 @@ def test_frozen_cutoffs():
 
 @pytest.mark.parametrize("family", cases.STRUCTURES)
 def test_two_wrong_physics_keep_public(family):
-    s = candidate.fine_system(cases.generate(4125, family))
+    s = measurement.fine_system(cases.generate(4125, family))
     r = paired.independent(s, ["base",*cases.DIRECT])
     assert r["tier1"]["functional"]
     for k in ("reversed_PV", "tau_seconds"):

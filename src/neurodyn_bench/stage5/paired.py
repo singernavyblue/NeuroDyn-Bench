@@ -5,12 +5,13 @@ import json
 
 import numpy as np
 
+from . import measurement
 from ..stage2.bundle import digest, encode, load, pack
 from ..stage2.evaluate import execute
 from ..stage2.gateway import SimulatorGateway
 from ..stage2.sandbox import Sandbox
 from ..stage3.pipeline import read, write
-from ..stage4 import candidate, cases, inverse, pv_crossed
+from ..stage4 import cases, inverse, pv_crossed
 from . import controls, science
 
 VIEWS = ("direct", "active")
@@ -18,7 +19,7 @@ VIEWS = ("direct", "active")
 
 def instance(root, system, active):
     with TemporaryDirectory() as tmp:
-        files, spec = load(pv_crossed.make_case(tmp, system, active))
+        files, spec = load(measurement.make_case(tmp, system, active))
     task = json.loads(files["task.yaml"])
     task["instructions"] += (
         " Scoring requires all available readings and all 20 joint values together. "
@@ -30,7 +31,7 @@ def instance(root, system, active):
 
 def solve(root, system, active, image):
     path = instance(root, system, active)
-    code = pv_crossed.source()
+    code = measurement.source()
     seal = execute(path, code)
     gateway = SimulatorGateway(path)
     f = gateway.ledger.frozen()
@@ -72,7 +73,7 @@ def process(job):
     folder = root/stage
     target = folder/f"{i:03}.json"
     h = cases.STRUCTURES[i % 3]
-    system = candidate.fine_system(cases.generate(seed, h))
+    system = measurement.fine_system(cases.generate(seed, h))
     if target.exists():
         if read(target)["identity"] != digest(system):
             raise ValueError("previous draw mismatch")

@@ -9,10 +9,10 @@ from . import candidate, design
 PAIRS = tuple((a, b) for a, b in design.PAIRS if a[:-1] != b[:-1])
 
 
-def make_case(root, system, active):
+def make_case(root, system, active, *, cell=candidate.CELL):
     """Build an independent case without changing v2 inputs, targets or precision."""
     with TemporaryDirectory() as staging:
-        files, spec = load(candidate.make_case(staging, system, active))
+        files, spec = load(candidate.make_case(staging, system, active, cell=cell))
     task = json.loads(files["task.yaml"])
     task["evidence_contract"] = "crossed"
     if active:
@@ -57,9 +57,9 @@ def _allowed(public, purchases, remaining):
     return {k: v for k, v in remaining.items() if k in choices}
 
 
-def source():
+def source(*, cell=candidate.CELL):
     """Restrict the public choices immediately before the existing selection rule."""
-    code = candidate.source()
+    code = candidate.source(cell=cell)
     call = 'select(doc["rest"], steps, readings, remaining)'
     if code.count(call) != 1:
         raise ValueError("unexpected v2 selection call")

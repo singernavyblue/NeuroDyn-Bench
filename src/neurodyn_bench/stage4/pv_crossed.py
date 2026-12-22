@@ -3,15 +3,15 @@ import json
 from tempfile import TemporaryDirectory
 
 from ..stage2.bundle import encode, load, pack
-from . import crossed
+from . import candidate, crossed
 
 PAIRS = tuple(p for p in crossed.PAIRS if "PV+" in p or "PV-" in p)
 
 
-def make_case(root, system, active):
+def make_case(root, system, active, *, cell=candidate.CELL):
     """Seal a new public policy while preserving every v3 stimulus and target."""
     with TemporaryDirectory() as staging:
-        files, spec = load(crossed.make_case(staging, system, active))
+        files, spec = load(crossed.make_case(staging, system, active, cell=cell))
     task = json.loads(files["task.yaml"])
     task["evidence_contract"] = "pv_crossed"
     if active:
@@ -43,5 +43,5 @@ def eligible(gateway, frozen):
             and frozenset(bought) in gateway.allowed_pairs)
 
 
-def source():
-    return crossed.source()
+def source(*, cell=candidate.CELL):
+    return crossed.source(cell=cell)

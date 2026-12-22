@@ -5,10 +5,11 @@ from contextlib import closing
 import json
 import sqlite3
 
+from . import measurement
 from ..stage2.bundle import digest, load
 from ..stage3.pipeline import metadata, read, write
 from ..stage3.report import rate
-from ..stage4 import candidate, cases
+from ..stage4 import cases
 from . import controls, forward, paired, receipts, science
 
 
@@ -45,14 +46,14 @@ def verify_one(job):
     raw, control, audit = [read(private/s/f"{i:03}.json") for s in ("solve","compare","audit")]
     h = cases.STRUCTURES[i % 3]
     system = raw["system"]
-    require(system == candidate.fine_system(cases.generate(seed, h))
+    require(system == measurement.fine_system(cases.generate(seed, h))
             and all(r["identity"] == digest(system) for r in (raw, control, audit)),
             "unmatched system")
     if h == "H0":
         check_design(private, system, control["ND22"])
     if recount:
-        for a in audit["evidence"].values():
-            require(science.verify(system, a) == a["verification"], "witness mismatch")
+        # Rebuild the blind candidate pools, extrema and independent replays.
+        require(digest(science.audit(system)) == digest(audit["evidence"]), "blind audit mismatch")
     views = {}
     for view in paired.VIEWS:
         active = view == "active"

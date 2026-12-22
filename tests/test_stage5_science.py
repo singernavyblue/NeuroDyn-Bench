@@ -4,13 +4,15 @@ import json
 
 import pytest
 
-from neurodyn_bench.stage4 import candidate, cases, controls, pv_crossed
+from neurodyn_bench.stage5 import measurement
+
+from neurodyn_bench.stage4 import cases, controls, pv_crossed
 from neurodyn_bench.stage5 import science
 
 
 @pytest.fixture(scope="module")
 def evidence():
-    system = candidate.fine_system(cases.generate(76412, "HE"))
+    system = measurement.fine_system(cases.generate(76412, "HE"))
     return system, json.loads(json.dumps(science.audit(system), allow_nan=False))
 
 
@@ -65,7 +67,7 @@ def test_strict_replay_with_no_guard_slack(evidence, monkeypatch, part):
         out = predict(system, keys, params)
         if params == row["witnesses"][str(row["common20_id"])]:
             if part == "readout":
-                out[0][0] = system["readings"][keys[0]][0] + .000510001
+                out[0][0] = system["readings"][keys[0]][0] + measurement.LIMIT + 1e-9
             elif part == "target":
                 out[6][4] = row["targets"][-1]["accepted_high"] + .00001
             else:

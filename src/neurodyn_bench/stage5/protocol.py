@@ -3,6 +3,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import secrets
 
+from . import measurement
 from ..stage2.bundle import budget, digest
 from ..stage3.pipeline import read, snapshot, stamp, write
 from ..stage4 import cases, pv_crossed
@@ -15,6 +16,7 @@ PRIOR = ("stage3/d489c4f/dev/private/streams.json", "stage3/d489c4f/cert/private
          "stage4/precision-ef6a4a3/analysis.json", "stage4/smoke-ef6a4a3/analysis.json",
          "stage4/candidate-05afde7/plan.json", "stage4/p07/515ac99/plan.json",
          "stage4/p07/e9e17a5/plan.json")
+P08_DEV = Path("p08") / "r09-validation"
 PLAN = dict(stage=5, split="cert", independent_systems=250, n_per_stratum=50,
             stream_sizes=CAPS, paired_cycle=list(cases.STRUCTURES),
             design="H0 auxiliary policy randomization, one per H0 system",
@@ -25,20 +27,42 @@ PLAN = dict(stage=5, split="cert", independent_systems=250, n_per_stratum=50,
             excluded=["block direction", "unique mechanism", "parameter recovery",
                       "adaptive advantage", "LLM performance"],
             contract="pv_crossed", pairs=[list(p) for p in pv_crossed.PAIRS],
-            visible_limit_hz=.00051, joint_limits=[.05]*4+["1+0.02*reference_ms"],
+            resolution_hz=measurement.RESOLUTION, visible_limit_hz=measurement.LIMIT, joint_limits=[.05]*4+["1+0.02*reference_ms"],
             budgets=[budget(route, False) for route in ("simulate","analyze","predict")]
                     + [budget("predict", True)],
-            audit="All eight legal pairs per system must admit verified common20",
+            audit="All eight legal pairs per system must admit verified common20, plus six-weight original on H0",
             bootstrap={"n":10000, "seed":971149}, calibration=24)
 
 
-def history(evidence):
+def history(evidence, *, include_validation=True):
     seeds, sources = set(), {}
     for name in PRIOR:
         data = read(evidence/name)
         values = (data["ND01"]+data["ND09"] if "stage3/" in name else
                   data["seeds"] + data.get("calibration", []))
         sources[name] = dict(n=len(values), hash=digest(values))
+        seeds.update(values)
+    # R08 restrictions extend to its unused reserves and its policy randomization.
+    prior = evidence/"stage5"/"3c1ee0f"
+    calibration = read(prior/"dev/seeds.json")
+    streams = read(prior/"cert/private/streams.json")
+    validate(streams, seeds.union(calibration))
+    if (len(set(calibration)) != 24 or seeds.intersection(calibration)
+            or digest(streams) != read(prior/"cert/release/draw.json")["streams"]):
+        raise ValueError("R08 draw mismatch")
+    source = calibration + [v for group in streams.values() for v in group]
+    for name, values in (("R08",source), ("P08 development and exploratory sweep",list(range(20400,20600)))):
+        sources[name] = dict(n=len(values), hash=digest(values))
+        seeds.update(values)
+    if include_validation:
+        values = read(evidence/P08_DEV/"seeds.json")
+        receipt = read(evidence/P08_DEV/"summary.json")
+        if (len(set(values)) != 250 or seeds.intersection(values)
+                or receipt["draw"] != digest(values) or not receipt["passed"]
+                or receipt["resolution_hz"] != measurement.RESOLUTION
+                or receipt["solver"] != digest(measurement.source())):
+            raise ValueError("P08 validation missing or changed")
+        sources["P08 validation"] = dict(n=len(values), hash=digest(values), report=digest(receipt))
         seeds.update(values)
     return seeds, dict(files=sources, distinct=len(seeds))
 
@@ -49,7 +73,7 @@ def config(batch):
     info["specification"] = digest(Path("docs/f3_stage5.md").read_text())
     for task in ("ND22", "ND28"):
         info["cards"][task] = digest(Path(f"docs/task_cards/{task}.md").read_text())
-        info["tier3"][task] = digest(pv_crossed.source())
+        info["tier3"][task] = digest(measurement.source())
     info["starter"] = digest(cases.STARTER)
     pre = read(batch/"preflight.json")
     gate0 = read(batch/"gate0.json")

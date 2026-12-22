@@ -1,4 +1,4 @@
-"""Verify the public R08 summaries locally. Optional private-side comparison by totals only."""
+"""Verify the public Stage 5 summaries locally. Optional private-side comparison by totals only."""
 import argparse
 from pathlib import Path
 import subprocess
@@ -77,4 +77,6 @@ def verify(root, private=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--against", type=Path, help="On the trusted server only, path to cert/release")
-    verify(Path("docs/reports/stage5"), parser.parse_args().against)
+    parser.add_argument("--root", type=Path, default=Path("docs/reports/stage5"))
+    args = parser.parse_args()
+    verify(args.root, args.against)

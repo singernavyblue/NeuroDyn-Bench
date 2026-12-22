@@ -1,10 +1,11 @@
-"""Host-side functional controls on the frozen 0.001 Hz PV-crossed contract."""
+"""Host-side functional controls on the frozen 0.00025 Hz PV-crossed contract."""
 import json
 from tempfile import TemporaryDirectory
 
 import numpy as np
 from scipy.stats import beta
 
+from . import measurement
 from ..stage2.bundle import digest, load, pack
 from ..stage2.gateway import SimulatorGateway
 from ..stage4 import candidate, cases, design, inverse, pv_crossed, solver
@@ -12,15 +13,15 @@ from ..stage4 import candidate, cases, design, inverse, pv_crossed, solver
 PAIRS = pv_crossed.PAIRS
 LEGAL = frozenset(map(frozenset, PAIRS))
 ARMS = design.ARMS
-RESOLUTION = 2*candidate.CELL
-PUBLIC_LIMIT = candidate.CELL + inverse.NUMERICAL_HZ
+RESOLUTION = measurement.RESOLUTION
+PUBLIC_LIMIT = measurement.LIMIT
 
 
 def _fit(rest, data):
     # The exported solver iterates over the keys of a sorted JSON menu.
     keys = sorted(data)
     return candidate.fit_all(rest, [cases.STEPS[k] for k in keys],
-                             [data[k] for k in keys], starts=8)
+                             [data[k] for k in keys], starts=8, cell=measurement.CELL)
 
 
 def _score(rest, data, targets, params, outputs=None):
@@ -52,7 +53,7 @@ def _score(rest, data, targets, params, outputs=None):
 
 def calibrate(seed):
     """One historical development system. The caller enforces split separation."""
-    system = candidate.fine_system(cases.generate(seed, "H0"))
+    system = measurement.fine_system(cases.generate(seed, "H0"))
     errors = []
     for pair in PAIRS:
         data = {k: system["readings"][k] for k in ("base", *pair)}
@@ -134,7 +135,7 @@ def nd22(root, system, fixed, seed):
     if system["structure"] != "H0" or fixed not in PAIRS:
         raise ValueError("expected H0 and a development-selected PV-crossed pair")
     with TemporaryDirectory() as tmp:
-        files, spec = load(pv_crossed.make_case(tmp, system, active=True))
+        files, spec = load(measurement.make_case(tmp, system, active=True))
     paths = {a: pack(root, "cert", files, spec) for a in ARMS}
     gates = {a: SimulatorGateway(path) for a, path in paths.items()}
     if any(g.files != files or g.allowed_pairs != LEGAL for g in gates.values()):
