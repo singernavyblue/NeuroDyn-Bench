@@ -1,0 +1,376 @@
+{
+  "scope": "stage2-dev-fixtures",
+  "passed": true,
+  "checks": {
+    "ledger_contract_and_anonymity": {
+      "passed": true,
+      "evidence": [
+        "...24 concurrent requests: 2 charged, 22 denied; 4 additional invalid requests denied",
+        ".....",
+        "8 passed in 0.78s"
+      ]
+    },
+    "isolation": {
+      "passed": true,
+      "evidence": {
+        "private": "blocked",
+        "network": "ENETUNREACH",
+        "interfaces": [
+          "lo"
+        ],
+        "root_read_only": true,
+        "uid": 65534,
+        "cpu": 1.0,
+        "caps": 0,
+        "no_new_privs": 1,
+        "seccomp": 2,
+        "socket_visible": false,
+        "env_leaked": false,
+        "packages": [
+          "2.5.5",
+          "1.18.1"
+        ]
+      }
+    },
+    "timeout": {
+      "passed": true,
+      "evidence": [
+        {
+          "entry": "fail",
+          "count": 1,
+          "status": "timeout",
+          "seconds": 2.0068
+        }
+      ]
+    },
+    "abnormal_exit": {
+      "passed": true,
+      "evidence": [
+        {
+          "entry": "fail",
+          "count": 1,
+          "status": "failed",
+          "seconds": 0.4445
+        }
+      ]
+    },
+    "malformed": {
+      "passed": true,
+      "evidence": [
+        {
+          "entry": "fail",
+          "count": 1,
+          "status": "failed",
+          "seconds": 0.4159
+        }
+      ]
+    },
+    "output_limit": {
+      "passed": true,
+      "evidence": [
+        {
+          "entry": "fail",
+          "count": 1,
+          "status": "failed",
+          "seconds": 0.3665
+        }
+      ]
+    },
+    "simulate_direct": {
+      "passed": true,
+      "evidence": {
+        "units": 0,
+        "tracks": [
+          "final"
+        ],
+        "replay_digest": "a19861a85c037467410aec66d775821c4ff70e4b7d623dad7d9569886ae6995f",
+        "calls": [
+          [
+            {
+              "count": 1,
+              "entry": "simulate",
+              "seconds": 0.9286,
+              "status": "ok"
+            }
+          ],
+          [
+            {
+              "count": 1,
+              "entry": "simulate",
+              "seconds": 0.926,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "simulate",
+              "seconds": 0.9209,
+              "status": "ok"
+            }
+          ],
+          [
+            {
+              "count": 1,
+              "entry": "simulate",
+              "seconds": 0.9009,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "simulate",
+              "seconds": 0.914,
+              "status": "ok"
+            }
+          ]
+        ],
+        "equal_replays": true
+      }
+    },
+    "analyze_direct": {
+      "passed": true,
+      "evidence": {
+        "units": 0,
+        "tracks": [
+          "final"
+        ],
+        "replay_digest": "29680f7cd3d8c43c088ddef7a9a07e2ef6a35ef7a840d4d17749b27eb1d8dd16",
+        "calls": [
+          [
+            {
+              "count": 1,
+              "entry": "analyze",
+              "seconds": 0.4771,
+              "status": "ok"
+            }
+          ],
+          [
+            {
+              "count": 1,
+              "entry": "analyze",
+              "seconds": 0.4645,
+              "status": "ok"
+            },
+            {
+              "count": 1,
+              "entry": "analyze",
+              "seconds": 0.461,
+              "status": "ok"
+            }
+          ],
+          [
+            {
+              "count": 1,
+              "entry": "analyze",
+              "seconds": 0.4613,
+              "status": "ok"
+            },
+            {
+              "count": 1,
+              "entry": "analyze",
+              "seconds": 0.4721,
+              "status": "ok"
+            }
+          ]
+        ],
+        "equal_replays": true
+      }
+    },
+    "predict_direct": {
+      "passed": true,
+      "evidence": {
+        "units": 0,
+        "tracks": [
+          "final",
+          "original"
+        ],
+        "replay_digest": "bcc20b3cc03c53daf4e2eb15ca566bfff9cec6f68f7863f23e85fc0c863e801c",
+        "calls": [
+          [
+            {
+              "count": 1,
+              "entry": "solve",
+              "seconds": 0.4678,
+              "status": "ok"
+            }
+          ],
+          [
+            {
+              "count": 3,
+              "entry": "predict",
+              "seconds": 0.4569,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "predict",
+              "seconds": 0.4808,
+              "status": "ok"
+            },
+            {
+              "count": 3,
+              "entry": "predict",
+              "seconds": 0.478,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "predict",
+              "seconds": 0.4639,
+              "status": "ok"
+            }
+          ],
+          [
+            {
+              "count": 3,
+              "entry": "predict",
+              "seconds": 0.4441,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "predict",
+              "seconds": 0.4619,
+              "status": "ok"
+            },
+            {
+              "count": 3,
+              "entry": "predict",
+              "seconds": 0.5137,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "predict",
+              "seconds": 0.4937,
+              "status": "ok"
+            }
+          ]
+        ],
+        "equal_replays": true
+      }
+    },
+    "predict_active": {
+      "passed": true,
+      "evidence": {
+        "units": 2,
+        "tracks": [
+          "final",
+          "original"
+        ],
+        "replay_digest": "3ea44c9680aae5780059ddb26ad48e6c1e47053eba7f7a6f4d78b13b932e4731",
+        "calls": [
+          [
+            {
+              "count": 1,
+              "entry": "solve",
+              "seconds": 0.4879,
+              "status": "ok"
+            },
+            {
+              "count": 1,
+              "entry": "solve",
+              "seconds": 0.4903,
+              "status": "ok"
+            },
+            {
+              "count": 1,
+              "entry": "solve",
+              "seconds": 0.5089,
+              "status": "ok"
+            }
+          ],
+          [
+            {
+              "count": 1,
+              "entry": "predict",
+              "seconds": 0.4838,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "predict",
+              "seconds": 0.444,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "predict",
+              "seconds": 0.457,
+              "status": "ok"
+            },
+            {
+              "count": 1,
+              "entry": "predict",
+              "seconds": 0.4476,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "predict",
+              "seconds": 0.4633,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "predict",
+              "seconds": 0.4684,
+              "status": "ok"
+            }
+          ],
+          [
+            {
+              "count": 1,
+              "entry": "predict",
+              "seconds": 0.4562,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "predict",
+              "seconds": 0.454,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "predict",
+              "seconds": 0.4451,
+              "status": "ok"
+            },
+            {
+              "count": 1,
+              "entry": "predict",
+              "seconds": 0.4513,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "predict",
+              "seconds": 0.4934,
+              "status": "ok"
+            },
+            {
+              "count": 2,
+              "entry": "predict",
+              "seconds": 0.4668,
+              "status": "ok"
+            }
+          ]
+        ],
+        "equal_replays": true
+      }
+    },
+    "live_overspend": {
+      "passed": true,
+      "evidence": [
+        "started",
+        "charged",
+        "charged",
+        "exhausted",
+        "solve"
+      ]
+    }
+  },
+  "utc": "2026-12-22T09:48:41.105518+00:00",
+  "image": "sha256:2323a2ca38fd6cb3febaa628b8b85a22667f1b4731efc332faac598613aded09",
+  "base_commit": "e9e17a5983099f9434dfb84a2c040369b144b17d",
+  "elapsed_s": 28.496
+}

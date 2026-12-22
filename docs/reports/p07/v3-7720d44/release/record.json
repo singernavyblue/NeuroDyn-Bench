@@ -1,0 +1,36 @@
+{
+  "controller_conflicts_on_same_draws": {
+    "v2": 45,
+    "v3": 0,
+    "v4": 0
+  },
+  "controller_pairs": {
+    "E+,PV-": 46,
+    "E+,SOM+": 104
+  },
+  "coverage_sha256": "33542efb3157ea5195952db0a22e63342d0e86d58b8786e69ad23f79ade64b44",
+  "dev_private_records": {
+    "active": 300,
+    "direct": 300
+  },
+  "recount_sha256": "52236b292d43bd4086a847230ce7ee2a617d457af2ac8d45e40201c1dca36fa4",
+  "reference_outside_common20": {
+    "active": 3
+  },
+  "v3_flagged_systems_replayed": [
+    {
+      "v3_flagged": {
+        "insufficient_evidence": 1
+      },
+      "v4_all_eight_common": true,
+      "v4_controller": "no_conflict_under_search"
+    },
+    {
+      "v3_flagged": {
+        "counterexample_found": 2
+      },
+      "v4_all_eight_common": true,
+      "v4_controller": "no_conflict_under_search"
+    }
+  ]
+}

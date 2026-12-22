@@ -1,0 +1,21 @@
+{
+  "controller_conflicts_on_same_draws": {
+    "v2": 46,
+    "v3": 0,
+    "v4": 0
+  },
+  "controller_pairs": {
+    "E+,PV-": 150
+  },
+  "coverage_sha256": "32de99dae4c83422b1f1ba2b49116b5a903ce07849d021c331ae9cf00e137d4f",
+  "dev_private_records": {
+    "active": 300,
+    "direct": 300
+  },
+  "recount_sha256": "e8ff1c90ba5e08f98cb6410f40f6256003a6e5c5790aeca38c723b3db39b4310",
+  "reference_outside_common20": {
+    "active": 1,
+    "direct": 1
+  },
+  "v3_flagged_systems_replayed": []
+}

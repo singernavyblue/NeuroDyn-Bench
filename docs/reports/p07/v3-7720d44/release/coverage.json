@@ -1,0 +1,1207 @@
+{
+  "by_pair": {
+    "E+,E-": {
+      "bands": {
+        "disjoint": 105,
+        "overlap": 409,
+        "within_one": 2486
+      },
+      "block_conflict": 32,
+      "common20": 105,
+      "common22": 93,
+      "conflicts": {
+        "gain": 105
+      },
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.23578246537706482,
+      "max_span": 3.953628299760261,
+      "min_blind": 319,
+      "n": 150,
+      "reference_both": 149,
+      "reference_common20": 95,
+      "reference_common22": 0,
+      "reference_joint": 149,
+      "reference_public": 150,
+      "status20": {
+        "counterexample_found": 45,
+        "no_conflict_under_search": 105
+      },
+      "status22": {
+        "counterexample_found": 53,
+        "insufficient_evidence": 4,
+        "no_conflict_under_search": 93
+      },
+      "support_ambiguous": 150
+    },
+    "E+,PV+": {
+      "bands": {
+        "overlap": 9,
+        "within_one": 2991
+      },
+      "block_conflict": 0,
+      "common20": 150,
+      "common22": 150,
+      "conflicts": {},
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.06981000464998055,
+      "max_span": 1.191996963407444,
+      "min_blind": 343,
+      "n": 150,
+      "reference_both": 150,
+      "reference_common20": 150,
+      "reference_common22": 0,
+      "reference_joint": 150,
+      "reference_public": 150,
+      "status20": {
+        "no_conflict_under_search": 150
+      },
+      "status22": {
+        "no_conflict_under_search": 150
+      },
+      "support_ambiguous": 150
+    },
+    "E+,PV-": {
+      "bands": {
+        "overlap": 16,
+        "within_one": 2984
+      },
+      "block_conflict": 0,
+      "common20": 150,
+      "common22": 150,
+      "conflicts": {},
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.0699465809649309,
+      "max_span": 1.3097281969309857,
+      "min_blind": 386,
+      "n": 150,
+      "reference_both": 150,
+      "reference_common20": 149,
+      "reference_common22": 0,
+      "reference_joint": 150,
+      "reference_public": 150,
+      "status20": {
+        "no_conflict_under_search": 150
+      },
+      "status22": {
+        "no_conflict_under_search": 150
+      },
+      "support_ambiguous": 150
+    },
+    "E+,SOM+": {
+      "bands": {
+        "overlap": 311,
+        "within_one": 2689
+      },
+      "block_conflict": 0,
+      "common20": 150,
+      "common22": 150,
+      "conflicts": {},
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.05614842415552457,
+      "max_span": 1.79661928566714,
+      "min_blind": 319,
+      "n": 150,
+      "reference_both": 150,
+      "reference_common20": 147,
+      "reference_common22": 0,
+      "reference_joint": 150,
+      "reference_public": 150,
+      "status20": {
+        "no_conflict_under_search": 150
+      },
+      "status22": {
+        "no_conflict_under_search": 150
+      },
+      "support_ambiguous": 150
+    },
+    "E+,SOM-": {
+      "bands": {
+        "overlap": 287,
+        "within_one": 2713
+      },
+      "block_conflict": 0,
+      "common20": 150,
+      "common22": 150,
+      "conflicts": {},
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.05928299546217142,
+      "max_span": 1.769881473453818,
+      "min_blind": 279,
+      "n": 150,
+      "reference_both": 150,
+      "reference_common20": 147,
+      "reference_common22": 0,
+      "reference_joint": 150,
+      "reference_public": 150,
+      "status20": {
+        "no_conflict_under_search": 150
+      },
+      "status22": {
+        "no_conflict_under_search": 150
+      },
+      "support_ambiguous": 150
+    },
+    "E-,PV+": {
+      "bands": {
+        "overlap": 21,
+        "within_one": 2979
+      },
+      "block_conflict": 0,
+      "common20": 150,
+      "common22": 150,
+      "conflicts": {},
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.07396727670799064,
+      "max_span": 1.2373291971448985,
+      "min_blind": 392,
+      "n": 150,
+      "reference_both": 150,
+      "reference_common20": 148,
+      "reference_common22": 0,
+      "reference_joint": 150,
+      "reference_public": 150,
+      "status20": {
+        "no_conflict_under_search": 150
+      },
+      "status22": {
+        "no_conflict_under_search": 150
+      },
+      "support_ambiguous": 150
+    },
+    "E-,PV-": {
+      "bands": {
+        "overlap": 24,
+        "within_one": 2976
+      },
+      "block_conflict": 0,
+      "common20": 150,
+      "common22": 150,
+      "conflicts": {},
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.07200401099256926,
+      "max_span": 1.3047347149333357,
+      "min_blind": 341,
+      "n": 150,
+      "reference_both": 150,
+      "reference_common20": 147,
+      "reference_common22": 0,
+      "reference_joint": 150,
+      "reference_public": 150,
+      "status20": {
+        "no_conflict_under_search": 150
+      },
+      "status22": {
+        "no_conflict_under_search": 150
+      },
+      "support_ambiguous": 150
+    },
+    "E-,SOM+": {
+      "bands": {
+        "disjoint": 1,
+        "overlap": 403,
+        "within_one": 2596
+      },
+      "block_conflict": 0,
+      "common20": 149,
+      "common22": 149,
+      "conflicts": {
+        "tau": 1
+      },
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.05721484875718463,
+      "max_span": 2.1019194710861027,
+      "min_blind": 345,
+      "n": 150,
+      "reference_both": 149,
+      "reference_common20": 136,
+      "reference_common22": 0,
+      "reference_joint": 149,
+      "reference_public": 150,
+      "status20": {
+        "counterexample_found": 1,
+        "no_conflict_under_search": 149
+      },
+      "status22": {
+        "counterexample_found": 1,
+        "no_conflict_under_search": 149
+      },
+      "support_ambiguous": 150
+    },
+    "E-,SOM-": {
+      "bands": {
+        "disjoint": 1,
+        "overlap": 414,
+        "within_one": 2585
+      },
+      "block_conflict": 0,
+      "common20": 148,
+      "common22": 148,
+      "conflicts": {
+        "tau": 1
+      },
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.06109291641175174,
+      "max_span": 2.072705476627094,
+      "min_blind": 352,
+      "n": 150,
+      "reference_both": 149,
+      "reference_common20": 133,
+      "reference_common22": 0,
+      "reference_joint": 149,
+      "reference_public": 150,
+      "status20": {
+        "counterexample_found": 1,
+        "insufficient_evidence": 1,
+        "no_conflict_under_search": 148
+      },
+      "status22": {
+        "counterexample_found": 1,
+        "insufficient_evidence": 1,
+        "no_conflict_under_search": 148
+      },
+      "support_ambiguous": 150
+    },
+    "PV+,PV-": {
+      "bands": {
+        "overlap": 98,
+        "within_one": 2902
+      },
+      "block_conflict": 0,
+      "common20": 150,
+      "common22": 149,
+      "conflicts": {},
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.09998369509409555,
+      "max_span": 1.54352591778798,
+      "min_blind": 418,
+      "n": 150,
+      "reference_both": 150,
+      "reference_common20": 147,
+      "reference_common22": 0,
+      "reference_joint": 150,
+      "reference_public": 150,
+      "status20": {
+        "no_conflict_under_search": 150
+      },
+      "status22": {
+        "insufficient_evidence": 1,
+        "no_conflict_under_search": 149
+      },
+      "support_ambiguous": 150
+    },
+    "PV+,SOM+": {
+      "bands": {
+        "overlap": 26,
+        "within_one": 2974
+      },
+      "block_conflict": 0,
+      "common20": 150,
+      "common22": 150,
+      "conflicts": {},
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.060817067849921136,
+      "max_span": 1.5776633202534143,
+      "min_blind": 426,
+      "n": 150,
+      "reference_both": 150,
+      "reference_common20": 148,
+      "reference_common22": 0,
+      "reference_joint": 150,
+      "reference_public": 150,
+      "status20": {
+        "no_conflict_under_search": 150
+      },
+      "status22": {
+        "no_conflict_under_search": 150
+      },
+      "support_ambiguous": 150
+    },
+    "PV+,SOM-": {
+      "bands": {
+        "overlap": 31,
+        "within_one": 2969
+      },
+      "block_conflict": 0,
+      "common20": 150,
+      "common22": 150,
+      "conflicts": {},
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 49,
+        "HP": 50,
+        "H_both": 1
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 4,
+      "max_block_span": 0.0707762878806748,
+      "max_span": 1.5749273310763106,
+      "min_blind": 332,
+      "n": 150,
+      "reference_both": 150,
+      "reference_common20": 148,
+      "reference_common22": 0,
+      "reference_joint": 150,
+      "reference_public": 150,
+      "status20": {
+        "no_conflict_under_search": 150
+      },
+      "status22": {
+        "no_conflict_under_search": 150
+      },
+      "support_ambiguous": 150
+    },
+    "PV-,SOM+": {
+      "bands": {
+        "overlap": 32,
+        "within_one": 2968
+      },
+      "block_conflict": 0,
+      "common20": 150,
+      "common22": 150,
+      "conflicts": {},
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.06028768049920208,
+      "max_span": 1.7424317953093935,
+      "min_blind": 459,
+      "n": 150,
+      "reference_both": 150,
+      "reference_common20": 146,
+      "reference_common22": 0,
+      "reference_joint": 150,
+      "reference_public": 150,
+      "status20": {
+        "no_conflict_under_search": 150
+      },
+      "status22": {
+        "no_conflict_under_search": 150
+      },
+      "support_ambiguous": 150
+    },
+    "PV-,SOM-": {
+      "bands": {
+        "overlap": 34,
+        "within_one": 2966
+      },
+      "block_conflict": 0,
+      "common20": 150,
+      "common22": 150,
+      "conflicts": {},
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.07141502157845947,
+      "max_span": 1.7781395913681033,
+      "min_blind": 331,
+      "n": 150,
+      "reference_both": 150,
+      "reference_common20": 147,
+      "reference_common22": 0,
+      "reference_joint": 150,
+      "reference_public": 150,
+      "status20": {
+        "no_conflict_under_search": 150
+      },
+      "status22": {
+        "no_conflict_under_search": 150
+      },
+      "support_ambiguous": 150
+    },
+    "SOM+,SOM-": {
+      "bands": {
+        "disjoint": 19,
+        "overlap": 567,
+        "within_one": 2414
+      },
+      "block_conflict": 0,
+      "common20": 140,
+      "common22": 140,
+      "conflicts": {
+        "gain": 13,
+        "tau": 6
+      },
+      "enough": 150,
+      "family": {
+        "H0": 50,
+        "HE": 50,
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.053453376148321574,
+      "max_span": 2.468513768696961,
+      "min_blind": 238,
+      "n": 150,
+      "reference_both": 150,
+      "reference_common20": 103,
+      "reference_common22": 0,
+      "reference_joint": 150,
+      "reference_public": 150,
+      "status20": {
+        "counterexample_found": 8,
+        "insufficient_evidence": 2,
+        "no_conflict_under_search": 140
+      },
+      "status22": {
+        "counterexample_found": 8,
+        "insufficient_evidence": 2,
+        "no_conflict_under_search": 140
+      },
+      "support_ambiguous": 150
+    }
+  },
+  "cells": {
+    "H0_direct": {
+      "bands": {
+        "overlap": 8,
+        "within_one": 992
+      },
+      "block_conflict": 0,
+      "common20": 50,
+      "common22": 50,
+      "conflicts": {},
+      "enough": 50,
+      "family": {
+        "H0": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.04356859190153495,
+      "max_span": 1.191996963407444,
+      "min_blind": 447,
+      "n": 50,
+      "reference_both": 50,
+      "reference_common20": 50,
+      "reference_common22": 0,
+      "reference_joint": 50,
+      "reference_public": 50,
+      "status20": {
+        "no_conflict_under_search": 50
+      },
+      "status22": {
+        "no_conflict_under_search": 50
+      },
+      "support_ambiguous": 50
+    },
+    "H0_v2": {
+      "bands": {
+        "overlap": 101,
+        "within_one": 899
+      },
+      "block_conflict": 0,
+      "common20": 50,
+      "common22": 49,
+      "conflicts": {},
+      "enough": 50,
+      "family": {
+        "H0": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.08328324542535559,
+      "max_span": 1.7868668478395369,
+      "min_blind": 319,
+      "n": 50,
+      "reference_both": 50,
+      "reference_common20": 46,
+      "reference_common22": 0,
+      "reference_joint": 50,
+      "reference_public": 50,
+      "status20": {
+        "no_conflict_under_search": 50
+      },
+      "status22": {
+        "insufficient_evidence": 1,
+        "no_conflict_under_search": 49
+      },
+      "support_ambiguous": 50
+    },
+    "H0_v3": {
+      "bands": {
+        "overlap": 99,
+        "within_one": 901
+      },
+      "block_conflict": 0,
+      "common20": 50,
+      "common22": 50,
+      "conflicts": {},
+      "enough": 50,
+      "family": {
+        "H0": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.03758642573200799,
+      "max_span": 1.79661928566714,
+      "min_blind": 319,
+      "n": 50,
+      "reference_both": 50,
+      "reference_common20": 47,
+      "reference_common22": 0,
+      "reference_joint": 50,
+      "reference_public": 50,
+      "status20": {
+        "no_conflict_under_search": 50
+      },
+      "status22": {
+        "no_conflict_under_search": 50
+      },
+      "support_ambiguous": 50
+    },
+    "H0_v4": {
+      "bands": {
+        "overlap": 16,
+        "within_one": 984
+      },
+      "block_conflict": 0,
+      "common20": 50,
+      "common22": 50,
+      "conflicts": {},
+      "enough": 50,
+      "family": {
+        "H0": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.03967593870569974,
+      "max_span": 1.3097281969309857,
+      "min_blind": 415,
+      "n": 50,
+      "reference_both": 50,
+      "reference_common20": 49,
+      "reference_common22": 0,
+      "reference_joint": 50,
+      "reference_public": 50,
+      "status20": {
+        "no_conflict_under_search": 50
+      },
+      "status22": {
+        "no_conflict_under_search": 50
+      },
+      "support_ambiguous": 50
+    },
+    "HE_direct": {
+      "bands": {
+        "overlap": 1,
+        "within_one": 999
+      },
+      "block_conflict": 0,
+      "common20": 50,
+      "common22": 50,
+      "conflicts": {},
+      "enough": 50,
+      "family": {
+        "HE": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.05385095165881504,
+      "max_span": 1.0210487599406193,
+      "min_blind": 422,
+      "n": 50,
+      "reference_both": 50,
+      "reference_common20": 50,
+      "reference_common22": 0,
+      "reference_joint": 50,
+      "reference_public": 50,
+      "status20": {
+        "no_conflict_under_search": 50
+      },
+      "status22": {
+        "no_conflict_under_search": 50
+      },
+      "support_ambiguous": 50
+    },
+    "HE_v2": {
+      "bands": {
+        "disjoint": 105,
+        "overlap": 155,
+        "within_one": 740
+      },
+      "block_conflict": 24,
+      "common20": 5,
+      "common22": 2,
+      "conflicts": {
+        "gain": 105
+      },
+      "enough": 50,
+      "family": {
+        "HE": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.23578246537706482,
+      "max_span": 3.953628299760261,
+      "min_blind": 319,
+      "n": 50,
+      "reference_both": 49,
+      "reference_common20": 1,
+      "reference_common22": 0,
+      "reference_joint": 49,
+      "reference_public": 50,
+      "status20": {
+        "counterexample_found": 45,
+        "no_conflict_under_search": 5
+      },
+      "status22": {
+        "counterexample_found": 45,
+        "insufficient_evidence": 3,
+        "no_conflict_under_search": 2
+      },
+      "support_ambiguous": 50
+    },
+    "HE_v3": {
+      "bands": {
+        "overlap": 20,
+        "within_one": 980
+      },
+      "block_conflict": 0,
+      "common20": 50,
+      "common22": 50,
+      "conflicts": {},
+      "enough": 50,
+      "family": {
+        "HE": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.06035382125410127,
+      "max_span": 1.52364506384695,
+      "min_blind": 386,
+      "n": 50,
+      "reference_both": 50,
+      "reference_common20": 50,
+      "reference_common22": 0,
+      "reference_joint": 50,
+      "reference_public": 50,
+      "status20": {
+        "no_conflict_under_search": 50
+      },
+      "status22": {
+        "no_conflict_under_search": 50
+      },
+      "support_ambiguous": 50
+    },
+    "HE_v4": {
+      "bands": {
+        "within_one": 1000
+      },
+      "block_conflict": 0,
+      "common20": 50,
+      "common22": 50,
+      "conflicts": {},
+      "enough": 50,
+      "family": {
+        "HE": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.06035382125410127,
+      "max_span": 0.9671138304549931,
+      "min_blind": 386,
+      "n": 50,
+      "reference_both": 50,
+      "reference_common20": 50,
+      "reference_common22": 0,
+      "reference_joint": 50,
+      "reference_public": 50,
+      "status20": {
+        "no_conflict_under_search": 50
+      },
+      "status22": {
+        "no_conflict_under_search": 50
+      },
+      "support_ambiguous": 50
+    },
+    "HP_direct": {
+      "bands": {
+        "within_one": 1000
+      },
+      "block_conflict": 0,
+      "common20": 50,
+      "common22": 50,
+      "conflicts": {},
+      "enough": 50,
+      "family": {
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.06981000464998055,
+      "max_span": 0.8479704591129377,
+      "min_blind": 343,
+      "n": 50,
+      "reference_both": 50,
+      "reference_common20": 50,
+      "reference_common22": 0,
+      "reference_joint": 50,
+      "reference_public": 50,
+      "status20": {
+        "no_conflict_under_search": 50
+      },
+      "status22": {
+        "no_conflict_under_search": 50
+      },
+      "support_ambiguous": 50
+    },
+    "HP_v2": {
+      "bands": {
+        "overlap": 100,
+        "within_one": 900
+      },
+      "block_conflict": 4,
+      "common20": 50,
+      "common22": 46,
+      "conflicts": {},
+      "enough": 50,
+      "family": {
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.11513227618787059,
+      "max_span": 1.3708021846483387,
+      "min_blind": 402,
+      "n": 50,
+      "reference_both": 50,
+      "reference_common20": 50,
+      "reference_common22": 0,
+      "reference_joint": 50,
+      "reference_public": 50,
+      "status20": {
+        "no_conflict_under_search": 50
+      },
+      "status22": {
+        "counterexample_found": 4,
+        "no_conflict_under_search": 46
+      },
+      "support_ambiguous": 50
+    },
+    "HP_v3": {
+      "bands": {
+        "overlap": 79,
+        "within_one": 921
+      },
+      "block_conflict": 0,
+      "common20": 50,
+      "common22": 50,
+      "conflicts": {},
+      "enough": 50,
+      "family": {
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.05614842415552457,
+      "max_span": 1.319518083921265,
+      "min_blind": 402,
+      "n": 50,
+      "reference_both": 50,
+      "reference_common20": 50,
+      "reference_common22": 0,
+      "reference_joint": 50,
+      "reference_public": 50,
+      "status20": {
+        "no_conflict_under_search": 50
+      },
+      "status22": {
+        "no_conflict_under_search": 50
+      },
+      "support_ambiguous": 50
+    },
+    "HP_v4": {
+      "bands": {
+        "within_one": 1000
+      },
+      "block_conflict": 0,
+      "common20": 50,
+      "common22": 50,
+      "conflicts": {},
+      "enough": 50,
+      "family": {
+        "HP": 50
+      },
+      "hull_errors": 0,
+      "lp_fallbacks": 0,
+      "max_block_span": 0.0699465809649309,
+      "max_span": 0.8618195078680264,
+      "min_blind": 388,
+      "n": 50,
+      "reference_both": 50,
+      "reference_common20": 50,
+      "reference_common22": 0,
+      "reference_joint": 50,
+      "reference_public": 50,
+      "status20": {
+        "no_conflict_under_search": 50
+      },
+      "status22": {
+        "no_conflict_under_search": 50
+      },
+      "support_ambiguous": 50
+    }
+  },
+  "changed_pairs": 82,
+  "changed_v3_v4": 104,
+  "contract": "crossed",
+  "crossed": {
+    "bands": {
+      "disjoint": 2,
+      "overlap": 1608,
+      "within_one": 34390
+    },
+    "block_conflict": 0,
+    "common20": 1797,
+    "common22": 1797,
+    "conflicts": {
+      "tau": 2
+    },
+    "enough": 1800,
+    "family": {
+      "H0": 600,
+      "HE": 599,
+      "HP": 600,
+      "H_both": 1
+    },
+    "hull_errors": 0,
+    "lp_fallbacks": 4,
+    "max_block_span": 0.07396727670799064,
+    "max_span": 2.1019194710861027,
+    "min_blind": 279,
+    "n": 1800,
+    "reference_both": 1798,
+    "reference_common20": 1746,
+    "reference_common22": 0,
+    "reference_joint": 1798,
+    "reference_public": 1800,
+    "status20": {
+      "counterexample_found": 2,
+      "insufficient_evidence": 1,
+      "no_conflict_under_search": 1797
+    },
+    "status22": {
+      "counterexample_found": 2,
+      "insufficient_evidence": 1,
+      "no_conflict_under_search": 1797
+    },
+    "support_ambiguous": 1800,
+    "systems_flagged_status20": 2,
+    "systems_flagged_status22": 2
+  },
+  "disjoint_draws": 420,
+  "git": "7720d44683a41df75513adc26637c8ccce77644d",
+  "n": 150,
+  "no_pv_crossed": {
+    "bands": {
+      "disjoint": 2,
+      "overlap": 1415,
+      "within_one": 10583
+    },
+    "block_conflict": 0,
+    "common20": 597,
+    "common22": 597,
+    "conflicts": {
+      "tau": 2
+    },
+    "enough": 600,
+    "family": {
+      "H0": 200,
+      "HE": 200,
+      "HP": 200
+    },
+    "hull_errors": 0,
+    "lp_fallbacks": 0,
+    "max_block_span": 0.06109291641175174,
+    "max_span": 2.1019194710861027,
+    "min_blind": 279,
+    "n": 600,
+    "reference_both": 598,
+    "reference_common20": 563,
+    "reference_common22": 0,
+    "reference_joint": 598,
+    "reference_public": 600,
+    "status20": {
+      "counterexample_found": 2,
+      "insufficient_evidence": 1,
+      "no_conflict_under_search": 597
+    },
+    "status22": {
+      "counterexample_found": 2,
+      "insufficient_evidence": 1,
+      "no_conflict_under_search": 597
+    },
+    "support_ambiguous": 600,
+    "systems_flagged_status20": 2,
+    "systems_flagged_status22": 2
+  },
+  "plan": "798286aba4c457302577e85a10064f38d723ed6ced8929029dfc0e6ba382d87d",
+  "pv_crossed": {
+    "bands": {
+      "overlap": 193,
+      "within_one": 23807
+    },
+    "block_conflict": 0,
+    "common20": 1200,
+    "common22": 1200,
+    "conflicts": {},
+    "enough": 1200,
+    "family": {
+      "H0": 400,
+      "HE": 399,
+      "HP": 400,
+      "H_both": 1
+    },
+    "hull_errors": 0,
+    "lp_fallbacks": 4,
+    "max_block_span": 0.07396727670799064,
+    "max_span": 1.7781395913681033,
+    "min_blind": 331,
+    "n": 1200,
+    "reference_both": 1200,
+    "reference_common20": 1183,
+    "reference_common22": 0,
+    "reference_joint": 1200,
+    "reference_public": 1200,
+    "status20": {
+      "no_conflict_under_search": 1200
+    },
+    "status22": {
+      "no_conflict_under_search": 1200
+    },
+    "support_ambiguous": 1200,
+    "systems_flagged_status20": 0,
+    "systems_flagged_status22": 0
+  },
+  "regression": {
+    "v2": {
+      "pair": [
+        "E+",
+        "E-"
+      ],
+      "summary": {
+        "bands": {
+          "disjoint": 3,
+          "overlap": 3,
+          "within_one": 14
+        },
+        "blind_n": 522,
+        "block_conflict": true,
+        "common20": false,
+        "common22": false,
+        "conflicts": {
+          "gain": 3
+        },
+        "enough": true,
+        "family": "HE",
+        "hull_errors": 0,
+        "lp_fallbacks": 0,
+        "max_block_span": 0.11645995692908961,
+        "max_span": 3.404784364215261,
+        "reference_both": true,
+        "reference_common20": false,
+        "reference_common22": false,
+        "reference_joint": true,
+        "reference_public": true,
+        "status20": "counterexample_found",
+        "status22": "counterexample_found",
+        "support_ambiguous": true
+      }
+    },
+    "v3": {
+      "pair": [
+        "E+",
+        "PV-"
+      ],
+      "summary": {
+        "bands": {
+          "within_one": 20
+        },
+        "blind_n": 592,
+        "block_conflict": false,
+        "common20": true,
+        "common22": true,
+        "conflicts": {},
+        "enough": true,
+        "family": "HE",
+        "hull_errors": 0,
+        "lp_fallbacks": 0,
+        "max_block_span": 0.017403953639706593,
+        "max_span": 0.5271843935357268,
+        "reference_both": true,
+        "reference_common20": true,
+        "reference_common22": false,
+        "reference_joint": true,
+        "reference_public": true,
+        "status20": "no_conflict_under_search",
+        "status22": "no_conflict_under_search",
+        "support_ambiguous": true
+      }
+    },
+    "v4": {
+      "pair": [
+        "E+",
+        "PV-"
+      ],
+      "summary": {
+        "bands": {
+          "within_one": 20
+        },
+        "blind_n": 592,
+        "block_conflict": false,
+        "common20": true,
+        "common22": true,
+        "conflicts": {},
+        "enough": true,
+        "family": "HE",
+        "hull_errors": 0,
+        "lp_fallbacks": 0,
+        "max_block_span": 0.017403953639706593,
+        "max_span": 0.5271843935357268,
+        "reference_both": true,
+        "reference_common20": true,
+        "reference_common22": false,
+        "reference_joint": true,
+        "reference_public": true,
+        "status20": "no_conflict_under_search",
+        "status22": "no_conflict_under_search",
+        "support_ambiguous": true
+      }
+    }
+  },
+  "run": "515ac99e301bccdeb5cdbfd910d997243505992f",
+  "same_channel": {
+    "bands": {
+      "disjoint": 124,
+      "overlap": 1074,
+      "within_one": 7802
+    },
+    "block_conflict": 32,
+    "common20": 395,
+    "common22": 382,
+    "conflicts": {
+      "gain": 118,
+      "tau": 6
+    },
+    "enough": 450,
+    "family": {
+      "H0": 150,
+      "HE": 150,
+      "HP": 150
+    },
+    "hull_errors": 0,
+    "lp_fallbacks": 0,
+    "max_block_span": 0.23578246537706482,
+    "max_span": 3.953628299760261,
+    "min_blind": 238,
+    "n": 450,
+    "reference_both": 449,
+    "reference_common20": 345,
+    "reference_common22": 0,
+    "reference_joint": 449,
+    "reference_public": 450,
+    "status20": {
+      "counterexample_found": 53,
+      "insufficient_evidence": 2,
+      "no_conflict_under_search": 395
+    },
+    "status22": {
+      "counterexample_found": 61,
+      "insufficient_evidence": 7,
+      "no_conflict_under_search": 382
+    },
+    "support_ambiguous": 450,
+    "systems_flagged_status20": 51,
+    "systems_flagged_status22": 62
+  },
+  "solver": "2f44c94cd50bfc5e015f210e851c5a83c6a198815cd4513b6f0bec6db5e45115",
+  "split": "dev"
+}
