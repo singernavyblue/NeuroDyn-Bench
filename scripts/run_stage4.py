@@ -12,15 +12,18 @@ from neurodyn_bench.stage2.bundle import digest, encode, no_observations
 from neurodyn_bench.stage2.evaluate import execute
 from neurodyn_bench.stage2.gateway import SimulatorGateway
 from neurodyn_bench.stage2.sandbox import Sandbox, image_id
-from neurodyn_bench.stage4.cases import generate, make_case, source, STRUCTURES, STARTER
+from neurodyn_bench.stage4 import cases, crossed, candidate
+from neurodyn_bench.stage4.cases import generate, STRUCTURES, STARTER
 
 
-def isolated(root, system, active, image):
-    path = make_case(root, system, active)
-    code = source()
+def isolated(root, system, active, image, contract=cases):
+    path = contract.make_case(root, system, active)
+    code = contract.source()
     seal = execute(path, code)
     g = SimulatorGateway(path)
     frozen = g.ledger.frozen()
+    if contract is crossed and not crossed.eligible(g, frozen):
+        raise ValueError("incomplete crossed evidence")
     if (digest(frozen) != seal or frozen['image'] != image or frozen['source'] != code
             or frozen['starter_hash'] != digest(STARTER) or len(frozen['purchased']) != 2*active):
         raise ValueError("invalid submission, image or charges")
@@ -39,11 +42,13 @@ def isolated(root, system, active, image):
 
 
 def run(job):
-    root, sid, seed, h, image = job
+    root, sid, seed, h, image, p07 = job
     system = generate(seed, h)
+    if p07:
+        system = candidate.fine_system(system)
     record = {"id": sid, "system": system, "views": {}}
     for view, active in (("direct", False), ("active", True)):
-        pair = [isolated(root, system, active, image) for _ in range(2)]
+        pair = [isolated(root, system, active, image, crossed if p07 else cases) for _ in range(2)]
         if pair[0]["replay"] != pair[1]["replay"] or pair[0]["case"] == pair[1]["case"]:
             raise ValueError("rerun or identity mismatch")
         record["views"][view] = pair
@@ -56,6 +61,7 @@ def main():
     p.add_argument("root", type=Path)
     p.add_argument("--workers", type=int, default=6, choices=range(1, 7))
     p.add_argument("--smoke", action="store_true")
+    p.add_argument("--p07", action="store_true", help="R07 v3, fine measurements across two channels")
     args = p.parse_args()
     root = args.root.resolve()
     root.mkdir(parents=True, mode=0o700, exist_ok=False)
@@ -63,14 +69,17 @@ def main():
     n = 1 if args.smoke else 50
     image = image_id()
     git = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    seeds = [secrets.randbits(128) for _ in range(3*n + 24)]
+    seeds = [secrets.randbits(128) for _ in range(3*n + (0 if args.p07 else 24))]
     if len(set(seeds)) != len(seeds):
         raise ValueError("draw collision")
-    plan = {"git": git, "image": image, "solver": digest(source()), "starter": digest(STARTER),
+    contract = crossed if args.p07 else cases
+    plan = {"git": git, "image": image, "solver": digest(contract.source()), "starter": digest(STARTER),
             "stage": "dev", "n": n, "utc": datetime.now(timezone.utc).isoformat(),
             "seeds": seeds[:3*n], "calibration": seeds[3*n:]}
+    if args.p07:
+        plan["contract"] = "crossed"
     (root/"plan.json").write_text(encode(plan))
-    jobs = [(root, i, seed, STRUCTURES[i%3], image) for i, seed in enumerate(plan["seeds"])]
+    jobs = [(root, i, seed, STRUCTURES[i%3], image, args.p07) for i, seed in enumerate(plan["seeds"])]
     start = time.monotonic()
     with ProcessPoolExecutor(args.workers) as pool:
         for i in pool.map(run, jobs):

@@ -1,11 +1,46 @@
 """Evaluator-owned SQLite ledger. Only the host can open the database."""
 from contextlib import contextmanager
+from itertools import combinations
 import json
 from pathlib import Path
 import sqlite3
 import time
 
 from .bundle import digest, encode, load
+
+
+def _allowed_pairs(files, menu):
+    """Validate the optional crossed contract before creating or charging a ledger."""
+    task = json.loads(files["task.yaml"])
+    raw = files["simulator_config.yaml"]
+    crossed = task.get("evidence_contract") == "crossed"
+    if not crossed and "paid_pair_policy" not in raw and "allowed_pairs" not in raw:
+        return None
+    config = json.loads(raw)
+    if not crossed or not isinstance(config, dict):
+        raise ValueError("inconsistent pair policy")
+    if not menu:
+        if "paid_pair_policy" in config or "allowed_pairs" in config:
+            raise ValueError("unexpected direct pair policy")
+        return None
+    channels = ("E", "PV", "SOM")
+    labels = {k + sign for k in channels for sign in ("+", "-")}
+    expected = {frozenset((a, b)) for a, b in combinations(labels, 2) if a[:-1] != b[:-1]}
+    pairs = config.get("allowed_pairs")
+    if (set(menu) != labels or config.get("paid_pair_policy") != "distinct_channels"
+            or not isinstance(pairs, list) or len(pairs) != len(expected)
+            or not all(isinstance(p, list) and len(p) == 2
+                       and all(isinstance(k, str) for k in p) for p in pairs)
+            or {frozenset(p) for p in pairs} != expected):
+        raise ValueError("invalid distinct-channel pair policy")
+    steps = config.get("steps")
+    for k in labels:
+        step = [0., 0., 0.]
+        step[channels.index(k[:-1])] = .12 if k.endswith("+") else -.12
+        if (not isinstance(steps, dict) or steps.get(k) != step
+                or menu[k]["input"].get("protocol", {}).get("step") != step):
+            raise ValueError("pair policy stimulus mismatch")
+    return frozenset(expected)
 
 
 class BudgetLedger:
@@ -75,6 +110,7 @@ class SimulatorGateway:
     def __init__(self, path):
         self.files, self.spec = load(path)
         self.budget = json.loads(self.files["budget.yaml"])
+        self.allowed_pairs = _allowed_pairs(self.files, self.spec["menu"])
         self.ledger = BudgetLedger(Path(path) / "private" / "audit.sqlite",
                                    self.budget["units"], digest([Path(path).name, self.files, self.spec]))
 
@@ -90,6 +126,9 @@ class SimulatorGateway:
                 status = "duplicate"
             elif len(bought) >= self.ledger.units:
                 status = "exhausted"
+            elif (bought and self.allowed_pairs is not None
+                  and frozenset((bought[0], protocol)) not in self.allowed_pairs):
+                status = "same_channel"
             else:
                 status = "charged"
             self.ledger.record(c, status, protocol if type(protocol) is str and len(protocol) <= 32
