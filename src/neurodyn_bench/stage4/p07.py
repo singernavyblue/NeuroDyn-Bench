@@ -93,7 +93,7 @@ def _status(conflict, enough, common):
     return "insufficient_evidence"
 
 
-def audit(system, pair, *, recheck=True):
+def audit(system, pair, *, recheck=True, original_track=False):
     keys = sorted(["base", *pair])
     r, x, y = inv._inputs(system["rest"], [cases.STEPS[k] for k in keys],
                           [system["readings"][k] for k in keys])
@@ -120,6 +120,8 @@ def audit(system, pair, *, recheck=True):
         ids = np.flatnonzero(mask[:-1])
         return int(ids[residual[ids].argmin()]) if len(ids) else None
     c20, c22 = first(ok20), first(ok22)
+    # Stage 5 also needs an executable original-track witness on H0.
+    original = first(ok20 & (points[:, 6:] == 0.).all(axis=1)) if original_track else None
     disjoint = [t for t in targets if t["conflict"]]
     cut_disjoint = any(t["conflict"] for t in effects)
     enough = len(blind) >= 2 and float(np.ptp(blind, axis=0).max()) > 1e-7
@@ -129,7 +131,7 @@ def audit(system, pair, *, recheck=True):
     status = _status(bool(disjoint), enough, c20 is not None)
     status22 = _status(bool(disjoint) or cut_disjoint, enough, c22 is not None)
     # Keep every endpoint, common models, generating point, and selected solution.
-    keep = {i for i in (c20, c22, index, len(blind)) if i is not None}
+    keep = {i for i in (c20, c22, original, index, len(blind)) if i is not None}
     for t in targets+effects:
         keep.update([t["low_id"], t["high_id"]])
     modes = {}
@@ -152,10 +154,12 @@ def audit(system, pair, *, recheck=True):
                    reference_common20=success(ok20), reference_common22=success(ok22),
                    common20=c20 is not None, common22=c22 is not None, family=h,
                    lp_fallbacks=meta["lp_fallbacks"], hull_errors=meta["hull_errors"])
+    if original_track:
+        summary["original_id"] = original
     checks = {}
     if recheck:
         most = max(targets, key=lambda t: t["accepted_low"]-t["accepted_high"])
-        ids = {i for i in (index, c20, c22) if i is not None}
+        ids = {i for i in (index, c20, c22, original) if i is not None}
         for t in [most, *disjoint, *effects]:
             ids.update((t["low_id"], t["high_id"]))
         checks = {str(i): check_witness(r, x, y, points[i], values[i], blocks[i]) for i in sorted(ids)}
