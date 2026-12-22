@@ -1,0 +1,9 @@
+{
+  "evidence": "numerical cross-checks on retained systems, not a global proof",
+  "gate_D": true,
+  "inverse_identification": "not claimed",
+  "max_disagreement_hz": 7.520559286433581e-08,
+  "quarantined": 0,
+  "scope": "forward calculation on specified inputs",
+  "template": "ND01"
+}

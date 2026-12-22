@@ -1,0 +1,605 @@
+{
+  "end": "2026-12-22T04:41:22.693277+00:00",
+  "freeze_hash": "16cffaf084c98284b28f37bd5f8d18c3ed2c4e67d130c5f5c76b146d8f56d43a",
+  "manifest": {
+    "cards": {
+      "ND01": "f9e0a8d6f0db8e1d21e439a99153fa570a3aad552f50fa89c7a34a0b46510b40",
+      "ND09": "89f3508935e69a192d27a81aa651a95bd98fa54b3d7ef7b36ebf3e13643164a1"
+    },
+    "git": "d489c4fef60478ca6982fdadecd8c00132c428fa",
+    "image": "sha256:2323a2ca38fd6cb3febaa628b8b85a22667f1b4731efc332faac598613aded09",
+    "lock": "c45577cb8cbdc0e5ce21987b62698681b3765dfdb8ac2bd33abb7fac93c94ad5",
+    "numpy": "2.5.5",
+    "plan": {
+      "alpha_one_sided": 0.05,
+      "budget": [
+        {
+          "replay_s": 30,
+          "solve_s": 600,
+          "units": 0,
+          "vcpu": 1
+        },
+        {
+          "replay_s": 60,
+          "solve_s": 600,
+          "units": 0,
+          "vcpu": 1
+        }
+      ],
+      "cert_n": 50,
+      "dev_n": 8,
+      "minimum_tier1": 48,
+      "minimum_tier3": 45,
+      "repeats": 2,
+      "replacement": "ND09 reference disagreement only, before submission, at most 20 extras",
+      "sample": "Independent PCG64 streams, equal structure probabilities per card",
+      "stage": 3,
+      "threads_per_worker": 1,
+      "wrong_accepts": 0
+    },
+    "platform": "Linux-5.15.0-140-generic-x86_64-with-glibc2.31",
+    "python": "3.12.13",
+    "scipy": "1.18.1",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "tier3": {
+      "ND01": "26e452bd3363eb628f1470985dd21130ad95c7023687fd2506cffe714746f076",
+      "ND09": "aceca3e93968a1dce781752f52cb0570a444d8c60270c2fc0bd5556ebe05af58"
+    },
+    "tree": "4124ea5dcd1c0ecc5f461345cfcba50e41a4aedf"
+  },
+  "passed": true,
+  "preflight": "78bc9483963fcd88e949ded16858b60f5970ba118921ab4852cc73d621ebd8d9",
+  "split": "cert",
+  "start": "2026-12-22T04:39:48.263926+00:00",
+  "streams_hash": "8ce82c2f7e35e9f3fd0edac5610de28d274a72cc8f57a12276df1a57820ee5f5",
+  "tasks": {
+    "ND01": {
+      "configuration": "5890a0deee3f74ac15c32ba2ed7348f9448c82aac47060242f45f66a0740ec19",
+      "controls": {
+        "attempted": 50,
+        "failed_criteria_first_run": {
+          "euler": {
+            "coarse": 50,
+            "convergence": 50,
+            "fine": 50
+          },
+          "sign": {
+            "coarse": 50,
+            "fine": 50
+          },
+          "swap": {
+            "coarse": 50,
+            "fine": 50
+          },
+          "tier1": {},
+          "tier2": {},
+          "tier3": {},
+          "units": {
+            "coarse": 50,
+            "fine": 50
+          }
+        },
+        "max_crosscheck_hz": 7.520559286433581e-08,
+        "max_tier3_ratio": 0.00123108475044317,
+        "metadata_checks": {
+          "distinct_inputs": 50,
+          "metadata_patterns": 1,
+          "pair_exchanges": 25,
+          "passed": true
+        },
+        "methods": {
+          "euler": {
+            "agreement": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "both": {
+              "k": 0,
+              "lower95": 0.0,
+              "n": 50,
+              "rate": 0.0,
+              "upper95": 0.05815507911697225
+            },
+            "either": {
+              "k": 0,
+              "lower95": 0.0,
+              "n": 50,
+              "rate": 0.0,
+              "upper95": 0.05815507911697225
+            }
+          },
+          "sign": {
+            "agreement": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "both": {
+              "k": 0,
+              "lower95": 0.0,
+              "n": 50,
+              "rate": 0.0,
+              "upper95": 0.05815507911697225
+            },
+            "either": {
+              "k": 0,
+              "lower95": 0.0,
+              "n": 50,
+              "rate": 0.0,
+              "upper95": 0.05815507911697225
+            }
+          },
+          "swap": {
+            "agreement": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "both": {
+              "k": 0,
+              "lower95": 0.0,
+              "n": 50,
+              "rate": 0.0,
+              "upper95": 0.05815507911697225
+            },
+            "either": {
+              "k": 0,
+              "lower95": 0.0,
+              "n": 50,
+              "rate": 0.0,
+              "upper95": 0.05815507911697225
+            }
+          },
+          "tier1": {
+            "agreement": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "both": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "either": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            }
+          },
+          "tier2": {
+            "agreement": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "both": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "either": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            }
+          },
+          "tier3": {
+            "agreement": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "both": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "either": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            }
+          },
+          "units": {
+            "agreement": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "both": {
+              "k": 0,
+              "lower95": 0.0,
+              "n": 50,
+              "rate": 0.0,
+              "upper95": 0.05815507911697225
+            },
+            "either": {
+              "k": 0,
+              "lower95": 0.0,
+              "n": 50,
+              "rate": 0.0,
+              "upper95": 0.05815507911697225
+            }
+          }
+        },
+        "rejections": {},
+        "replay_seconds": {
+          "max": 1.1345,
+          "mean": 1.005882,
+          "median": 0.9998
+        },
+        "retention": 1.0,
+        "swap_by_tau": {
+          "equal": {
+            "k": 50,
+            "lower95": 0.9418449208830277,
+            "n": 50,
+            "rate": 1.0,
+            "upper95": 1.0
+          },
+          "unequal": {
+            "k": 0,
+            "lower95": 0.0,
+            "n": 50,
+            "rate": 0.0,
+            "upper95": 0.05815507911697225
+          }
+        },
+        "systems": 50,
+        "tier3_by_structure": {
+          "H0": {
+            "k": 15,
+            "lower95": 0.8189637274779153,
+            "n": 15,
+            "rate": 1.0,
+            "upper95": 1.0
+          },
+          "HE": {
+            "k": 14,
+            "lower95": 0.8073638243498646,
+            "n": 14,
+            "rate": 1.0,
+            "upper95": 1.0
+          },
+          "HP": {
+            "k": 21,
+            "lower95": 0.8670540889734766,
+            "n": 21,
+            "rate": 1.0,
+            "upper95": 1.0
+          }
+        },
+        "tier3_repeat_identical": 50,
+        "worst_abs_hz_by_population": {
+          "euler": {
+            "E": 0.00759376906309206,
+            "PV": 0.019290447122854104,
+            "SOM": 0.0049559512110111115
+          },
+          "sign": {
+            "E": 3.2488067765074358,
+            "PV": 2.463025577695009,
+            "SOM": 0.2533891033337039
+          },
+          "swap": {
+            "E": 0.06266553989494783,
+            "PV": 0.12616228041899458,
+            "SOM": 0.12837652063557892
+          },
+          "tier1": {
+            "E": 2.5148271465269545e-07,
+            "PV": 1.288680457456337e-06,
+            "SOM": 1.1528243115677128e-07
+          },
+          "tier2": {
+            "E": 2.701384893555314e-09,
+            "PV": 1.237506275231226e-08,
+            "SOM": 1.0909855241436617e-09
+          },
+          "tier3": {
+            "E": 2.5236352962920705e-07,
+            "PV": 1.2892995462365775e-06,
+            "SOM": 1.150127793003719e-07
+          },
+          "units": {
+            "E": 0.3713137974787879,
+            "PV": 0.34288059229378387,
+            "SOM": 0.24338971693318068
+          }
+        }
+      },
+      "gates": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true
+      },
+      "passed": true,
+      "split": "cert",
+      "template": "ND01"
+    },
+    "ND09": {
+      "configuration": "5890a0deee3f74ac15c32ba2ed7348f9448c82aac47060242f45f66a0740ec19",
+      "controls": {
+        "attempted": 51,
+        "interval_count_distribution": {
+          "isn": {
+            "1": 50
+          },
+          "joint_increase": {
+            "0": 44,
+            "1": 6
+          },
+          "pv_paradox": {
+            "1": 50
+          },
+          "som_paradox": {
+            "0": 37,
+            "1": 13
+          },
+          "unstable": {
+            "0": 9,
+            "1": 41
+          }
+        },
+        "max_crosscheck_hz": 0.0003331517918097049,
+        "metadata_checks": {
+          "distinct_inputs": 50,
+          "metadata_patterns": 1,
+          "pair_exchanges": 25,
+          "passed": true
+        },
+        "method_comparison": {
+          "analytic": {
+            "accepted": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "evaluations": {
+              "max": 14,
+              "mean": 8.48,
+              "median": 8.0
+            },
+            "seconds": {
+              "max": 0.02331665437668562,
+              "mean": 0.00833329176530242,
+              "median": 0.007998664397746325
+            }
+          },
+          "bisection": {
+            "accepted": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "evaluations": {
+              "max": 182,
+              "mean": 132.6,
+              "median": 130.0
+            },
+            "seconds": {
+              "max": 0.005512013100087643,
+              "mean": 0.004232388064265251,
+              "median": 0.004272450227290392
+            }
+          },
+          "continuation": {
+            "accepted": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "evaluations": {
+              "max": 3154,
+              "mean": 3119.8,
+              "median": 3118.0
+            },
+            "seconds": {
+              "max": 0.11130121536552906,
+              "mean": 0.07585931396111846,
+              "median": 0.07588668260723352
+            }
+          },
+          "grid": {
+            "accepted": {
+              "k": 9,
+              "lower95": 0.09724809450859177,
+              "n": 50,
+              "rate": 0.18,
+              "upper95": 0.2930905806565784
+            },
+            "evaluations": {
+              "max": 257,
+              "mean": 257,
+              "median": 257.0
+            },
+            "seconds": {
+              "max": 0.0025055333971977234,
+              "mean": 0.0020628149993717673,
+              "median": 0.0022077313624322414
+            }
+          }
+        },
+        "methods": {
+          "confused": {
+            "agreement": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "both": {
+              "k": 0,
+              "lower95": 0.0,
+              "n": 50,
+              "rate": 0.0,
+              "upper95": 0.05815507911697225
+            },
+            "either": {
+              "k": 0,
+              "lower95": 0.0,
+              "n": 50,
+              "rate": 0.0,
+              "upper95": 0.05815507911697225
+            }
+          },
+          "tier1": {
+            "agreement": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "both": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "either": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            }
+          },
+          "tier2": {
+            "agreement": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "both": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "either": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            }
+          },
+          "tier3": {
+            "agreement": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "both": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            },
+            "either": {
+              "k": 50,
+              "lower95": 0.9418449208830277,
+              "n": 50,
+              "rate": 1.0,
+              "upper95": 1.0
+            }
+          }
+        },
+        "rejections": {
+          "independent interval counts, interiors or endpoints disagree": 1
+        },
+        "replay_seconds": {
+          "max": 1.1193,
+          "mean": 0.962563,
+          "median": 0.9565
+        },
+        "retention": 0.9803921568627451,
+        "systems": 50,
+        "tier3_by_structure": {
+          "H0": {
+            "k": 14,
+            "lower95": 0.8073638243498646,
+            "n": 14,
+            "rate": 1.0,
+            "upper95": 1.0
+          },
+          "HE": {
+            "k": 23,
+            "lower95": 0.8778766110934769,
+            "n": 23,
+            "rate": 1.0,
+            "upper95": 1.0
+          },
+          "HP": {
+            "k": 13,
+            "lower95": 0.7941833348134493,
+            "n": 13,
+            "rate": 1.0,
+            "upper95": 1.0
+          }
+        },
+        "tier3_repeat_identical": 50
+      },
+      "gates": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true
+      },
+      "passed": true,
+      "split": "cert",
+      "template": "ND09"
+    }
+  },
+  "workers": 4
+}

@@ -1,0 +1,55 @@
+{
+  "dev": "2de117b425ab1ed2f885cf7a613e445ae87eebd939cfbc8cb8f3a89b8eae81f0",
+  "manifest": {
+    "cards": {
+      "ND01": "f9e0a8d6f0db8e1d21e439a99153fa570a3aad552f50fa89c7a34a0b46510b40",
+      "ND09": "89f3508935e69a192d27a81aa651a95bd98fa54b3d7ef7b36ebf3e13643164a1"
+    },
+    "git": "d489c4fef60478ca6982fdadecd8c00132c428fa",
+    "image": "sha256:2323a2ca38fd6cb3febaa628b8b85a22667f1b4731efc332faac598613aded09",
+    "lock": "c45577cb8cbdc0e5ce21987b62698681b3765dfdb8ac2bd33abb7fac93c94ad5",
+    "numpy": "2.5.5",
+    "plan": {
+      "alpha_one_sided": 0.05,
+      "budget": [
+        {
+          "replay_s": 30,
+          "solve_s": 600,
+          "units": 0,
+          "vcpu": 1
+        },
+        {
+          "replay_s": 60,
+          "solve_s": 600,
+          "units": 0,
+          "vcpu": 1
+        }
+      ],
+      "cert_n": 50,
+      "dev_n": 8,
+      "minimum_tier1": 48,
+      "minimum_tier3": 45,
+      "repeats": 2,
+      "replacement": "ND09 reference disagreement only, before submission, at most 20 extras",
+      "sample": "Independent PCG64 streams, equal structure probabilities per card",
+      "stage": 3,
+      "threads_per_worker": 1,
+      "wrong_accepts": 0
+    },
+    "platform": "Linux-5.15.0-140-generic-x86_64-with-glibc2.31",
+    "python": "3.12.13",
+    "scipy": "1.18.1",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "tier3": {
+      "ND01": "26e452bd3363eb628f1470985dd21130ad95c7023687fd2506cffe714746f076",
+      "ND09": "aceca3e93968a1dce781752f52cb0570a444d8c60270c2fc0bd5556ebe05af58"
+    },
+    "tree": "4124ea5dcd1c0ecc5f461345cfcba50e41a4aedf"
+  },
+  "preflight": "78bc9483963fcd88e949ded16858b60f5970ba118921ab4852cc73d621ebd8d9",
+  "timestamp": "2026-12-22T04:39:45.483059+00:00"
+}

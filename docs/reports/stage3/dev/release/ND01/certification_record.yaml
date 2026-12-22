@@ -1,0 +1,191 @@
+{
+  "audit": "identifiability_audit.json",
+  "configuration": "5890a0deee3f74ac15c32ba2ed7348f9448c82aac47060242f45f66a0740ec19",
+  "controls": "control_experiments.json",
+  "gates": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true
+  },
+  "intervals": "one-sided exact binomial 95% limits",
+  "methods": {
+    "euler": {
+      "agreement": {
+        "k": 8,
+        "lower95": 0.6876560219336321,
+        "n": 8,
+        "rate": 1.0,
+        "upper95": 1.0
+      },
+      "both": {
+        "k": 0,
+        "lower95": 0.0,
+        "n": 8,
+        "rate": 0.0,
+        "upper95": 0.3123439780663678
+      },
+      "either": {
+        "k": 0,
+        "lower95": 0.0,
+        "n": 8,
+        "rate": 0.0,
+        "upper95": 0.3123439780663678
+      }
+    },
+    "sign": {
+      "agreement": {
+        "k": 8,
+        "lower95": 0.6876560219336321,
+        "n": 8,
+        "rate": 1.0,
+        "upper95": 1.0
+      },
+      "both": {
+        "k": 0,
+        "lower95": 0.0,
+        "n": 8,
+        "rate": 0.0,
+        "upper95": 0.3123439780663678
+      },
+      "either": {
+        "k": 0,
+        "lower95": 0.0,
+        "n": 8,
+        "rate": 0.0,
+        "upper95": 0.3123439780663678
+      }
+    },
+    "swap": {
+      "agreement": {
+        "k": 8,
+        "lower95": 0.6876560219336321,
+        "n": 8,
+        "rate": 1.0,
+        "upper95": 1.0
+      },
+      "both": {
+        "k": 0,
+        "lower95": 0.0,
+        "n": 8,
+        "rate": 0.0,
+        "upper95": 0.3123439780663678
+      },
+      "either": {
+        "k": 0,
+        "lower95": 0.0,
+        "n": 8,
+        "rate": 0.0,
+        "upper95": 0.3123439780663678
+      }
+    },
+    "tier1": {
+      "agreement": {
+        "k": 8,
+        "lower95": 0.6876560219336321,
+        "n": 8,
+        "rate": 1.0,
+        "upper95": 1.0
+      },
+      "both": {
+        "k": 8,
+        "lower95": 0.6876560219336321,
+        "n": 8,
+        "rate": 1.0,
+        "upper95": 1.0
+      },
+      "either": {
+        "k": 8,
+        "lower95": 0.6876560219336321,
+        "n": 8,
+        "rate": 1.0,
+        "upper95": 1.0
+      }
+    },
+    "tier2": {
+      "agreement": {
+        "k": 8,
+        "lower95": 0.6876560219336321,
+        "n": 8,
+        "rate": 1.0,
+        "upper95": 1.0
+      },
+      "both": {
+        "k": 8,
+        "lower95": 0.6876560219336321,
+        "n": 8,
+        "rate": 1.0,
+        "upper95": 1.0
+      },
+      "either": {
+        "k": 8,
+        "lower95": 0.6876560219336321,
+        "n": 8,
+        "rate": 1.0,
+        "upper95": 1.0
+      }
+    },
+    "tier3": {
+      "agreement": {
+        "k": 8,
+        "lower95": 0.6876560219336321,
+        "n": 8,
+        "rate": 1.0,
+        "upper95": 1.0
+      },
+      "both": {
+        "k": 8,
+        "lower95": 0.6876560219336321,
+        "n": 8,
+        "rate": 1.0,
+        "upper95": 1.0
+      },
+      "either": {
+        "k": 8,
+        "lower95": 0.6876560219336321,
+        "n": 8,
+        "rate": 1.0,
+        "upper95": 1.0
+      }
+    },
+    "units": {
+      "agreement": {
+        "k": 8,
+        "lower95": 0.6876560219336321,
+        "n": 8,
+        "rate": 1.0,
+        "upper95": 1.0
+      },
+      "both": {
+        "k": 0,
+        "lower95": 0.0,
+        "n": 8,
+        "rate": 0.0,
+        "upper95": 0.3123439780663678
+      },
+      "either": {
+        "k": 0,
+        "lower95": 0.0,
+        "n": 8,
+        "rate": 0.0,
+        "upper95": 0.3123439780663678
+      }
+    }
+  },
+  "not_scored": [
+    "inverse recovery",
+    "specific method attribution",
+    "LLM ability"
+  ],
+  "passed": true,
+  "repeat_identical": 8,
+  "retained": 8,
+  "sample": 8,
+  "solver": "26e452bd3363eb628f1470985dd21130ad95c7023687fd2506cffe714746f076",
+  "split": "dev",
+  "stage": "development only",
+  "statistical_unit": "one independent matched system; both repeats must pass",
+  "template": "ND01",
+  "version": "d489c4fef60478ca6982fdadecd8c00132c428fa"
+}
