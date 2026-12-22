@@ -1,5 +1,7 @@
 # NeuroDyn-Bench 一页题卡模板与 F3 试点示范
 
+F3 的执行题卡为 [ND01](task_cards/ND01.md)、[ND09](task_cards/ND09.md)、[ND22](task_cards/ND22.md) 和 [ND28](task_cards/ND28.md)。以各题单一主目标和 [Gate 0 复核方案](f3_gate0.md) 为准。下方联合示例用于说明两题共享设计。
+
 > **使用规则**：编写任何模拟器或数据生成器之前，必须先完成对应模板的一页题卡并冻结主目标与推翻条件。
 
 ---
