@@ -6,7 +6,7 @@
 
 ## F3 试点
 
-Stage 0、1 已完成。[Gate 0 开发复核](docs/reports/f3_gate0.md)通过，尚未进行评测隔离或独立认证。[预注册方案](docs/f3_gate0.md)包含方程、抽样域、文献锚点和退回条件。
+Stage 0、1 已完成。[Gate 0 开发复核](docs/reports/f3_gate0.md)通过。[Stage 2 示例题复核](docs/reports/f3_stage2.md)覆盖计费、容器隔离和冻结复算。四题仍待独立认证。进度与待办见[进度记录](docs/reports/f3_pilot_status.md)。[预注册方案](docs/f3_gate0.md)包含方程、抽样域、文献锚点和退回条件。
 
 - [ND01](docs/task_cards/ND01.md) 实现三群体动力学
 - [ND09](docs/task_cards/ND09.md) 定位四类动力学区域
@@ -26,8 +26,17 @@ uv run --frozen python scripts/check_f3_baseline.py
 
 前一个脚本执行登记的检查，后一个脚本单独复算零查询对照。后者不参与放行。
 
+## Stage 2 检查
+
+普通 pytest 不启动 Docker。Linux 下用 Python 3.12 同步锁定环境，确认本机已有可信的 `python:3.12.14-slim` 镜像，再从仓库根目录运行以下两条命令。第二条命令使用全新临时目录，缺少容器运行环境时会失败。
+
+```sh
+uv run --frozen python scripts/stage2_image.py
+uv run --frozen python scripts/check_stage2.py --output "$(mktemp -d)/stage2.json"
+```
+
 ## 工程边界
 
 从[上游工程](https://github.com/wsuli615/NeuroDyn-Bench/tree/954896f13441744c83c71d3f1e05944d4097e488)仅借鉴 SimulatorGateway、BudgetLedger 及隔离执行协议。F3 不编译 F1/F2、不导入上游模拟器或特权求解器。后续私有探针按次收费，本地计算单独限制 CPU 与墙钟。
 
-开发调整只在 `tasks/dev/` 进行。冻结后才生成独立的 `tasks/cert/`，最终评测用 `tasks/test/`。所有任务的 `private/` 由 Git 排除。此规则只避免误提交。运行时隔离和计费仍须在 Stage 2 通过 Gate E 验证。当前仅运行本项目的受信参考实现。
+开发调整只在 `tasks/dev/` 进行。冻结后才生成独立的 `tasks/cert/`，最终评测用 `tasks/test/`。所有任务的 `private/` 由 Git 排除。此规则只避免误提交。运行时使用无宿主机目录挂载的断网容器。Stage 2 仅用开发示例测试工程流程。每个正式题型仍需在冻结配置下复核 Gate E。
