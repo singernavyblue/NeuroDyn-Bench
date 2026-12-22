@@ -1,0 +1,11 @@
+# Task truth and intervention records are never tracked.
+tasks/**/private/
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.DS_Store
