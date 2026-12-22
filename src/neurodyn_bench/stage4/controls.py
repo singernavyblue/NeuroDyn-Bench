@@ -102,6 +102,32 @@ def compare(system, keys, fits, trace=None):
     return controls
 
 
+def checked_state(net, rest, step, recoveries):
+    """Recheck witnesses only. Never substitute a different model or a new draw."""
+    try:
+        return cases.state(net, rest, step)
+    except ArithmeticError as failure:
+        if "Fixed point solver failed:" not in str(failure):
+            raise
+        from scipy.integrate import solve_ivp
+        from scipy.optimize import least_squares
+        drive = net.drive_for(rest)+step
+        r = least_squares(lambda y: net.residual(y, drive), rest, bounds=(0., np.inf),
+                          xtol=1e-14, ftol=1e-14, gtol=1e-14)
+        transient = solve_ivp(lambda _, y: net.rhs(y, drive), (0, 1500), rest,
+                              method="DOP853", atol=1e-12, rtol=1e-11)
+        delta = float(np.max(abs(transient.y[:, -1]-r.x)))
+        resid = float(np.max(abs(r.fun)))
+        m = cases.margin(net.jacobian(r.x, drive))
+        if not (r.success and transient.success and delta <= 1e-7 and resid <= 1e-9
+                and np.min(r.x) > 0 and m > 0):
+            raise
+        gain = np.linalg.solve(-net.paper_matrix(r.x), [1., 1., 0.])[0]
+        recoveries.append({"step": step, "reason": str(failure), "residual": resid,
+                           "transient_delta": delta})
+        return [*r.x.tolist(), float(gain), float(1/m)]
+
+
 def independent(system, keys, witness, *, readings=None, cell=.005):
     """Independent root + DOP853 and paper susceptibility matrix, no solver fit calls."""
     net = Circuit("H_both", Weights(**witness))
@@ -110,14 +136,15 @@ def independent(system, keys, witness, *, readings=None, cell=.005):
     if readings is None:
         readings = [system["readings"][k] for k in keys]
     worst = float(abs(seen-readings).max())
-    reference = np.asarray([cases.state(net, rest, u) for u in cases.JOINT])
+    recoveries = []
+    reference = np.asarray([checked_state(net, rest, u, recoveries) for u in cases.JOINT])
     delta = float(abs(reference-inverse.predict_targets(rest, witness, cases.JOINT)).max())
     effects = np.asarray(cases.block_effects(net, rest))
     check = solver.predict(witness, {"rest": rest, "kind": "block", "step": cases.STEPS["base"]})
     if worst > cell+1e-8 or delta > 1e-6 or np.max(abs(effects-check)) > 1e-7:
         raise ValueError("independent witness check failed")
     return {"public_max": worst, "target_max_delta": delta, "joint": reference.tolist(),
-            "effects": effects.tolist()}
+            "effects": effects.tolist(), "recoveries": recoveries}
 
 
 def gate(system, keys):

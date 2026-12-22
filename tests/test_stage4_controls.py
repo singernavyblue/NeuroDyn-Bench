@@ -66,3 +66,18 @@ def test_independent_counterexample():
     t = max(a["prediction"]["targets"], key=lambda r: r["accepted_low"]-r["accepted_high"])
     assert t["accepted_low"] > t["accepted_high"]
     assert all(str(t[k]) in a["recheck"] for k in ("low_id", "high_id"))
+
+
+def test_witness_recheck_only_for_failed_solve(monkeypatch):
+    sys = cases.generate(109, "HP")
+    net = cases.Circuit("H_both", cases.Weights(**sys["params"]))
+    rest = np.array(sys["rest"])
+    step = cases.JOINT[0]
+    expected = cases.state(net, rest, step)
+    def interrupt(*args, **kwargs):
+        raise ArithmeticError("Fixed point solver failed: simulated stagnation")
+    monkeypatch.setattr(cases, "state", interrupt)
+    log = []
+    actual = controls.checked_state(net, rest, step, log)
+    assert np.allclose(actual, expected, rtol=0, atol=1e-7)
+    assert len(log) == 1 and log[0]["residual"] < 1e-9 and log[0]["transient_delta"] < 1e-7

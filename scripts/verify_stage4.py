@@ -58,6 +58,7 @@ def verify(root, out, prec):
     assert list(fixed) == calibration["fixed"]
     seen, rows, gaps, fine_gaps, oracle, errors = set(), [], [], [], [], []
     weak = Counter()
+    recoveries = []
     counts = Counter()
     examples = {}
     for i in range(150):
@@ -68,6 +69,7 @@ def verify(root, out, prec):
         rows.append(row)
         for a in detail["audits"].values():
             gaps.append(gap(a, sys))
+            recoveries.extend(r for w in a["recheck"].values() for r in w["recoveries"])
         for name, keys in row["protocols"].items():
             a = detail["audits"][",".join(sorted(keys))]
             assert row["gate"][name] == characterize(a)
@@ -107,8 +109,8 @@ def verify(root, out, prec):
                 f, spec = ledger(out/"paired/dev"/res["case"])
                 assert f["purchased"] == res["protocols"] and f["arm"] == arm
                 counts["paired_units"] += len(f["purchased"])
-                pred = np.array([cases.state(cases.Circuit("H_both", cases.Weights(**f["params"])),
-                                             np.array(sys["rest"]), step) for step in cases.JOINT])
+                pred = np.array([controls.checked_state(cases.Circuit("H_both", cases.Weights(**f["params"])),
+                                             np.array(sys["rest"]), step, recoveries) for step in cases.JOINT])
                 target = np.array(sys["targets"])
                 tol = np.full_like(target, .05)
                 tol[:, 4] = 1+.02*target[:, 4]
@@ -146,6 +148,9 @@ def verify(root, out, prec):
             "paired_arms_recomputed": 350, "max_disjoint_interval_gaps": examples,
             "independent_disjoint_pairs": sum(v > 0 for v in gaps),
             "precision_disjoint_pairs": sum(v > 0 for v in fine_gaps),
+            "witness_root_recoveries": len(recoveries),
+            "max_fallback_residual": max((r["residual"] for r in recoveries), default=0.),
+            "max_fallback_transient_delta": max((r["transient_delta"] for r in recoveries), default=0.),
             "fewer_than_two_compatible_points": dict(weak)}
 
 

@@ -138,6 +138,8 @@ def main():
     p.add_argument("root", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("--precision", action="store_true")
+    p.add_argument("--repeat-analysis", type=Path,
+                   help="reuse all policy random streams after an interrupted audit")
     p.add_argument("--workers", type=int, default=4, choices=range(1, 7))
     args = p.parse_args()
     root, out = args.root.resolve(), args.out.resolve()
@@ -148,7 +150,13 @@ def main():
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     git = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     count = 72 if args.precision else 3*plan["n"]
-    seeds = [secrets.randbits(128) for _ in range(count)]
+    if args.repeat_analysis is not None:
+        previous = read(args.repeat_analysis/"analysis.json")
+        if args.precision or previous["plan"] != digest(plan) or len(previous["seeds"]) != count:
+            raise ValueError("wrong analysis plan")
+        seeds = previous["seeds"]
+    else:
+        seeds = [secrets.randbits(128) for _ in range(count)]
     all_seeds = seeds+plan["seeds"]+plan["calibration"]
     if len(set(all_seeds)) != len(all_seeds):
         raise ValueError("overlapping random draws")
