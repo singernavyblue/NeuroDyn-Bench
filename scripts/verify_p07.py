@@ -189,12 +189,16 @@ def verify(root, archive, workers):
     assert plan["n"] == 50 and len(set(plan["seeds"])) == 150 and plan["stage"] == "dev"
     assert plan["contract"] == report["contract"]
     policy = pv_crossed if plan["contract"] == "pv_crossed" else crossed
-    regression = load_gz(archive/"regression.json.gz")
-    for v in ("v2", "v3", "v4"):
-        k = key(regression["selected"][v])
-        a = regression["audits"][k]
-        assert a["summary"] == report["regression"][v]["summary"]
-        witnesses(a, regression["system"])
+    if report.get("historical_comparison") is False:
+        assert report["disjoint_draws"] == 150 and "regression" not in report
+    else:
+        assert report["disjoint_draws"] == (570 if policy is pv_crossed else 420)
+        regression = load_gz(archive/"regression.json.gz")
+        for v in ("v2", "v3", "v4"):
+            k = key(regression["selected"][v])
+            a = regression["audits"][k]
+            assert a["summary"] == report["regression"][v]["summary"]
+            witnesses(a, regression["system"])
     with ProcessPoolExecutor(workers) as pool:
         rows = list(pool.map(one, [(root, archive, i, plan) for i in range(150)]))
     assert len({s for r in rows for s in r["contexts"]}) == 600

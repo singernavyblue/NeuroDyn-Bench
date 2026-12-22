@@ -76,7 +76,7 @@ def summarize(rows):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
-    p.add_argument("previous", type=Path, help="parent of R06 candidate-05afde7")
+    p.add_argument("previous", type=Path, help="R06 archives, or - for a standalone fresh-dev run")
     p.add_argument("out", type=Path)
     p.add_argument("--workers", type=int, default=4, choices=range(1, 7))
     p.add_argument("--v3-root", type=Path, help="required for v4 to exclude prior development draws")
@@ -86,33 +86,41 @@ def main():
     if not (plan["stage"] == "dev" and plan["contract"] in ("crossed", "pv_crossed") and plan["n"] == 50
             and plan["solver"] == digest(crossed.source()) and len(plan["seeds"]) == 150):
         raise ValueError("incorrect dev plan")
-    old = previous/"candidate-05afde7"
-    base = read(previous/"6fbdfeb/plan.json")
-    seeds = (base["seeds"]+base["calibration"]+read(previous/"precision-ef6a4a3/analysis.json")["seeds"]
-             +read(old/"plan.json")["seeds"]+plan["seeds"])
-    if plan["contract"] == "pv_crossed":
-        if args.v3_root is None:
-            raise ValueError("v3 draw list required")
-        other = read(args.v3_root/"plan.json")
-        if other["contract"] != "crossed" or len(other["seeds"]) != 150:
-            raise ValueError("wrong v3 cohort")
-        seeds.extend(other["seeds"])
-    if len(set(seeds)) != len(seeds) or len(seeds) not in (420, 570):
-        raise ValueError("study overlap")
-    failures = [i for i in range(24) if read(old/f"{i:02}-active.json")["audit"]["prediction"]["n_conflicts"]]
-    if len(failures) != 1:
-        raise ValueError("unexpected historical record")
-    prior = failures[0]
+    standalone = args.previous == Path("-")
+    if standalone:
+        seeds = plan["seeds"]
+        if len(set(seeds)) != 150:
+            raise ValueError("study overlap")
+    else:
+        old = previous/"candidate-05afde7"
+        base = read(previous/"6fbdfeb/plan.json")
+        seeds = (base["seeds"]+base["calibration"]+read(previous/"precision-ef6a4a3/analysis.json")["seeds"]
+                 +read(old/"plan.json")["seeds"]+plan["seeds"])
+        if plan["contract"] == "pv_crossed":
+            if args.v3_root is None:
+                raise ValueError("v3 draw list required")
+            other = read(args.v3_root/"plan.json")
+            if other["contract"] != "crossed" or len(other["seeds"]) != 150:
+                raise ValueError("wrong v3 cohort")
+            seeds.extend(other["seeds"])
+        if len(set(seeds)) != len(seeds) or len(seeds) not in (420, 570):
+            raise ValueError("study overlap")
+        failures = [i for i in range(24) if read(old/f"{i:02}-active.json")["audit"]["prediction"]["n_conflicts"]]
+        if len(failures) != 1:
+            raise ValueError("unexpected historical record")
+        prior = failures[0]
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     git = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     info = dict(git=git, run=plan["git"], split="dev", plan=digest(plan), solver=plan["solver"],
                 disjoint_draws=len(seeds), contract=plan["contract"], n=150)
+    if standalone:
+        info["historical_comparison"] = False
     write(out/"audit.json", info)
-    jobs = [(out, "regression", read(old/"plan.json")["seeds"][prior], cases.STRUCTURES[prior%3])]
+    jobs = [] if standalone else [(out, "regression", read(old/"plan.json")["seeds"][prior], cases.STRUCTURES[prior%3])]
     jobs += [(out, f"{i:03}", seed, cases.STRUCTURES[i%3]) for i, seed in enumerate(plan["seeds"])]
     rows = []
     with ProcessPoolExecutor(args.workers) as pool:
-        for i, row in enumerate(pool.map(scan, jobs)):
+        for i, row in enumerate(pool.map(scan, jobs), start=int(standalone)):
             if i == 0:
                 if row["selected"]["v2"] != ["E+", "E-"]:
                     raise ValueError("wrong regression protocol")
@@ -123,7 +131,7 @@ def main():
                 continue
             rows.append(row)
             if i%15 == 0:
-                counts = summarize(rows)["crossed"]
+                counts = summarize(rows)[plan["contract"]]
                 print(i, "systems;", counts["status20"], counts["status22"],
                       "max normalized span", round(counts["max_span"], 4), flush=True)
     info.update(summarize(rows))
