@@ -19,11 +19,13 @@ def block_values(rest, points):
         alt[:, 2, j] = 0.
         # _fixed matches rest by construction, so undo that drive adjustment.
         input_step = step+(alt-w)@r
-        z = inv._fixed(r, alt, input_step[:, None, :])
+        # Singleton outer dimension distinguishes the one stimulus from N models.
+        z = inv._fixed(r, alt[None], input_step[None, :, None, :])[0]
         jac = np.eye(3)-np.sqrt(z[:, 0, :, None])*alt
         if np.min(np.linalg.eigvals(jac).real) <= 0:
             raise ArithmeticError("unstable cut")
-        changes.append(z[:, 0, 2]-y)
+        # A cut of an absent edge leaves the equation exactly unchanged.
+        changes.append(np.where(w[:, 2, j] == 0., 0., z[:, 0, 2]-y))
     return np.stack(changes, axis=1)
 
 
@@ -39,9 +41,9 @@ def ranges(values, blocks):
         positive, negative = high > 1e-10, low < -1e-10
         ok = (col >= left) & (col <= right)
         if positive:
-            ok &= col > 0
+            ok &= col > 1e-10
         if negative:
-            ok &= col < 0
+            ok &= col < -1e-10
         common22 &= ok
         conflict = left > right or (positive and right <= 0) or (negative and left >= 0) or (positive and negative)
         effects.append(dict(field=label, low=low, high=high, low_id=int(col.argmin()), high_id=int(col.argmax()),
@@ -101,10 +103,11 @@ def audit(system, pair, *, recheck=True):
         raise ValueError("inconsistent target or intervention")
     targets, effects, ok20, ok22 = ranges(values, blocks)
     active = {inv._support(p) for p in points}
+    residual = abs(inv.observations(r, points, x, n=64)-y).max(axis=(1, 2))
     def first(mask):
         # Never accept the appended generating reference as the common solution.
         ids = np.flatnonzero(mask[:-1])
-        return int(ids[0]) if len(ids) else None
+        return int(ids[residual[ids].argmin()]) if len(ids) else None
     c20, c22 = first(ok20), first(ok22)
     disjoint = [t for t in targets if t["conflict"]]
     cut_disjoint = any(t["conflict"] for t in effects)
@@ -137,7 +140,7 @@ def audit(system, pair, *, recheck=True):
                    reference_both=success(errors[0] & errors[1]),
                    reference_common20=success(ok20), reference_common22=success(ok22),
                    common20=c20 is not None, common22=c22 is not None, family=h,
-                   hull_errors=sum(m["linearizations"].count("hull_error") for m in meta["families"].values()))
+                   lp_fallbacks=meta["lp_fallbacks"], hull_errors=meta["hull_errors"])
     checks = {}
     if recheck:
         most = max(targets, key=lambda t: t["accepted_low"]-t["accepted_high"])
@@ -158,7 +161,7 @@ def aggregate(rows):
         result[key] = dict(Counter(r[key] for r in rows))
     for key in ("bands", "conflicts"):
         result[key] = dict(sum((Counter(r[key]) for r in rows), Counter()))
-    for key in ("enough", "block_conflict", "support_ambiguous", "common20", "common22", "hull_errors",
+    for key in ("enough", "block_conflict", "support_ambiguous", "common20", "common22", "hull_errors", "lp_fallbacks",
                 "reference_public", "reference_joint", "reference_both", "reference_common20", "reference_common22"):
         result[key] = sum(int(r[key]) for r in rows)
     for key in ("max_span", "max_block_span"):

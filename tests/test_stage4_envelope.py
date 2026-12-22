@@ -68,3 +68,37 @@ def test_repeatability_and_inconsistent_evidence():
     y[0, 2] += 1.
     _, empty, result = envelope.search(r, x, y)
     assert empty.shape == (0, 8) and result["compatible"] == 0
+
+
+def test_directional_lp_fallback_matches_extrema():
+    # An asymmetric polygon, including a repeated face and a flat objective.
+    a = np.array([[1., 0.], [0., 1.], [-1., 0.], [0., -1.], [1., 1.], [1., 1.]])
+    b = np.array([2., 3., 1., 2., 4., 4.])
+    obj = np.array([[1., 0.], [0., 1.], [1., 1.], [-3., 5.], [0., 0.]])
+    v, faces = envelope._lp_extrema(a, b, obj)
+    expected = envelope.HalfspaceIntersection(np.c_[a, -b], np.zeros(2)).intersections
+    np.testing.assert_allclose((v@obj.T).max(0), (expected@obj.T).max(0))
+    np.testing.assert_allclose((v@obj.T).min(0), (expected@obj.T).min(0))
+    assert faces.shape == v.shape
+
+
+def test_hull_failure_recovers_or_reports_incomplete_search(monkeypatch):
+    r, x, y = _sample("HE", ("E+", "SOM-"))
+    baseline, _, normal = envelope.search(r, x, y)
+    assert normal["lp_fallbacks"] == normal["hull_errors"] == 0
+
+    def unavailable(*args):
+        raise envelope.QhullError("forced degeneracy")
+
+    monkeypatch.setattr(envelope, "HalfspaceIntersection", unavailable)
+    fits, p, recovered = envelope.search(r, x, y)
+    assert fits == baseline and recovered["lp_fallbacks"] > 0
+    assert recovered["hull_errors"] == 0
+    assert np.max(abs(inv.observations(r, p, x, n=64)-y)) <= .00051
+    assert "lp_fallback" in recovered["families"]["HE"]["linearizations"]
+
+    monkeypatch.setattr(envelope, "_lp_extrema", lambda *args: None)
+    _, _, failed = envelope.search(r, x, y)
+    assert failed["lp_fallbacks"] == 0
+    assert failed["hull_errors"] == recovered["lp_fallbacks"]
+    assert "hull_error" in failed["families"]["HE"]["linearizations"]

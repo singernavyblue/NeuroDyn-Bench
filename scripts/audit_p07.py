@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 
 from neurodyn_bench.stage2.bundle import digest, encode
-from neurodyn_bench.stage4 import cases, candidate, crossed, design, p07
+from neurodyn_bench.stage4 import cases, candidate, crossed, design, p07, pv_crossed
 from audit_stage4 import read, write
 
 
@@ -15,7 +15,7 @@ def key(pair):
     return ",".join(sorted(pair))
 
 
-def choose(system, crossed_only):
+def choose(system, pairs):
     """Reproduce the public controller up to query 2, passing only requested data."""
     # Only this repository's trusted public reference, never a submitted program.
     namespace = {}
@@ -24,7 +24,7 @@ def choose(system, crossed_only):
     for _ in range(2):
         seen = sorted(["base", *selected])
         options = {k: cases.STEPS[k] for k in sorted(design.MENU)
-                   if k not in seen and (not crossed_only or not selected or selected[0][:-1] != k[:-1])}
+                   if k not in seen and (not selected or any({selected[0], k} == set(p) for p in pairs))}
         selected.append(namespace["select"](system["rest"], [cases.STEPS[k] for k in seen],
                                             [system["readings"][k] for k in seen], options))
     return selected
@@ -33,7 +33,8 @@ def choose(system, crossed_only):
 def scan(job):
     out, i, seed, h = job
     system = candidate.fine_system(cases.generate(seed, h))
-    selected = {"v2": choose(system, False), "v3": choose(system, True)}
+    selected = {"v2": choose(system, design.PAIRS), "v3": choose(system, crossed.PAIRS),
+                "v4": choose(system, pv_crossed.PAIRS)}
     results = {key(pair): p07.audit(system, pair) for pair in design.PAIRS}
     record = {"system": system, "selected": selected, "audits": results}
     with gzip.open(out/f"{i}.json.gz", "xt", compresslevel=3) as f:
@@ -50,7 +51,9 @@ def summarize(rows):
     valid = [key(p) for p in crossed.PAIRS]
     legacy = [key(p) for p in design.PAIRS if p not in crossed.PAIRS]
     result = {}
-    for group, keys in (("crossed", valid), ("same_channel", legacy)):
+    pv = [key(p) for p in pv_crossed.PAIRS]
+    for group, keys in (("crossed", valid), ("same_channel", legacy), ("pv_crossed", pv),
+                        ("no_pv_crossed", [k for k in valid if k not in pv])):
         items = [row["pairs"][k] for row in rows for k in keys]
         result[group] = p07.aggregate(items)
         for field in ("status20", "status22"):
@@ -58,10 +61,11 @@ def summarize(rows):
                 any(r["pairs"][k][field] != "no_conflict_under_search" for k in keys) for r in rows)
     result["by_pair"] = {k: p07.aggregate(r["pairs"][k] for r in rows) for k in valid+legacy}
     result["changed_pairs"] = sum(r["selected"]["v2"] != r["selected"]["v3"] for r in rows)
+    result["changed_v3_v4"] = sum(r["selected"]["v3"] != r["selected"]["v4"] for r in rows)
     cells = {}
     for j, h in enumerate(cases.STRUCTURES):
         group = rows[j::3]
-        for role in ("direct", "v2", "v3"):
+        for role in ("direct", "v2", "v3", "v4"):
             chosen = [r["pairs"][key(cases.DIRECT if role == "direct" else r["selected"][role])]
                       for r in group]
             cells[h+"_"+role] = p07.aggregate(chosen)
@@ -75,17 +79,25 @@ def main():
     p.add_argument("previous", type=Path, help="parent of R06 candidate-05afde7")
     p.add_argument("out", type=Path)
     p.add_argument("--workers", type=int, default=4, choices=range(1, 7))
+    p.add_argument("--v3-root", type=Path, help="required for v4 to exclude prior development draws")
     args = p.parse_args()
     root, previous, out = args.root.resolve(), args.previous.resolve(), args.out.resolve()
     plan = read(root/"plan.json")
-    if not (plan["stage"] == "dev" and plan["contract"] == "crossed" and plan["n"] == 50
+    if not (plan["stage"] == "dev" and plan["contract"] in ("crossed", "pv_crossed") and plan["n"] == 50
             and plan["solver"] == digest(crossed.source()) and len(plan["seeds"]) == 150):
         raise ValueError("incorrect dev plan")
     old = previous/"candidate-05afde7"
     base = read(previous/"6fbdfeb/plan.json")
     seeds = (base["seeds"]+base["calibration"]+read(previous/"precision-ef6a4a3/analysis.json")["seeds"]
              +read(old/"plan.json")["seeds"]+plan["seeds"])
-    if len(set(seeds)) != len(seeds) or len(seeds) != 420:
+    if plan["contract"] == "pv_crossed":
+        if args.v3_root is None:
+            raise ValueError("v3 draw list required")
+        other = read(args.v3_root/"plan.json")
+        if other["contract"] != "crossed" or len(other["seeds"]) != 150:
+            raise ValueError("wrong v3 cohort")
+        seeds.extend(other["seeds"])
+    if len(set(seeds)) != len(seeds) or len(seeds) not in (420, 570):
         raise ValueError("study overlap")
     failures = [i for i in range(24) if read(old/f"{i:02}-active.json")["audit"]["prediction"]["n_conflicts"]]
     if len(failures) != 1:
@@ -94,7 +106,7 @@ def main():
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     git = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     info = dict(git=git, run=plan["git"], split="dev", plan=digest(plan), solver=plan["solver"],
-                disjoint_draws=420, n=150)
+                disjoint_draws=len(seeds), contract=plan["contract"], n=150)
     write(out/"audit.json", info)
     jobs = [(out, "regression", read(old/"plan.json")["seeds"][prior], cases.STRUCTURES[prior%3])]
     jobs += [(out, f"{i:03}", seed, cases.STRUCTURES[i%3]) for i, seed in enumerate(plan["seeds"])]
