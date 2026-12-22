@@ -13,7 +13,7 @@ from audit_stage4 import read, report, summarize_gate, characterize
 
 
 def ledger(path):
-    with sqlite3.connect(path.as_uri()+"?mode=ro", uri=True) as db:
+    with sqlite3.connect((path/"private"/"audit.sqlite").as_uri()+"?mode=ro", uri=True) as db:
         identity, payload = db.execute("SELECT identity,submission FROM fixed").fetchone()
         events = db.execute("SELECT result,charged,protocol,detail FROM events ORDER BY seq").fetchall()
     frozen = json.loads(payload)
